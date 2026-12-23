@@ -23,3 +23,5 @@ Advanced AI training remains optional and can follow the strategic bot.
 Milestone 1 implemented. Next migrate the row model and legal placement actions, then connect the bot and portrait board and test keyboard/touch placement and card inspection.
 
 Milestone 2 implemented. Both sides use three scored rows and touch-accessible previews. Milestone 3 covers the opening mulligan and round draws.
+
+Milestone 3 implemented. Opening replacements precede timed play and hands carry over without round draws. Pending review.

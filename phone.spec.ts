@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 test("phone match and restart", async ({ page }) => {
   await page.goto("/");
+  await page.getByText("Confirm").tap();
   const card = page.locator(".card").first();
   await expect(card).toBeEnabled();
   await expect(page.locator(".lane")).toHaveCount(6);
@@ -23,11 +24,12 @@ test("phone match and restart", async ({ page }) => {
   );
   await page.getByText("Restart").tap();
   await expect(page.locator(".card")).toHaveCount(10);
-  await expect(page.locator("h2")).toHaveCount(0);
+  await expect(page.getByText("Opening hand")).toBeVisible();
 });
 test("timeout", async ({ page }) => {
   await page.clock.install();
   await page.goto("/");
+  await page.getByText("Confirm").tap();
   await expect(page.locator(".card").first()).toBeEnabled();
   await expect(page.getByText("Your turn", { exact: true })).toBeVisible();
   await page.clock.fastForward(61000);
@@ -36,6 +38,32 @@ test("timeout", async ({ page }) => {
 
 test("countdown stays outside turn announcements", async ({ page }) => {
   await page.goto("/");
+  await page.getByText("Confirm").tap();
   await expect(page.getByRole("timer")).toBeVisible();
   await expect(page.locator("[aria-live] time")).toHaveCount(0);
+});
+
+test("inspect select undo restart and confirm two", async ({ page }) => {
+  await page.goto("/");
+  const buttons = page.locator("[aria-pressed]");
+  await expect(buttons).toHaveCount(10);
+  await buttons.first().tap();
+  await page.getByText("Restart").tap();
+  await expect(page.locator("[aria-pressed=true]")).toHaveCount(0);
+  await page.locator(".card").first().tap();
+  await page.getByText("Close").tap();
+  await buttons.first().tap();
+  await buttons.nth(1).tap();
+  await expect(buttons.nth(2)).toBeDisabled();
+  await buttons.first().tap();
+  await expect(page.getByRole("status")).toContainText("1 replacement");
+  await buttons.nth(2).tap();
+  await expect(page.getByRole("timer")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    375,
+  );
+  await page.getByText("Confirm").tap();
+  await expect(page.getByRole("timer")).toBeVisible();
+  await expect(page.locator(".lane")).toHaveCount(6);
+  await expect(page.locator(".card")).toHaveCount(10);
 });

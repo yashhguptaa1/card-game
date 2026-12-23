@@ -15,6 +15,9 @@ export type Match = {
   players: [Player, Player];
   active: Side;
   starter: Side;
+  phase: "mulligan" | "playing" | "finished";
+  confirmed: [boolean, boolean];
+  seed: number;
   deadline: number | null;
   history: [number, number][];
   result: Side | "draw" | null;
@@ -49,11 +52,57 @@ export function start(seed: number, now: number): Match {
     players,
     starter,
     active: starter,
-    deadline: now + 60000,
+    deadline: null,
+    phase: "mulligan",
+    confirmed: [false, false],
+    seed,
     history: [],
     result: null,
     turn: 0,
   };
+}
+export function confirmOpening(
+  state: Match,
+  side: Side,
+  indices: number[],
+  seed: number,
+  now: number,
+): Match {
+  if (
+    state.phase !== "mulligan" ||
+    state.seed !== seed ||
+    state.confirmed[side] !== false
+  )
+    return state;
+  const { hand, pile } = state.players[side];
+  if (
+    !Array.isArray(indices) ||
+    indices.length > Math.min(2, pile.length) ||
+    new Set(indices).size !== indices.length ||
+    indices.some((i) => !Number.isInteger(i) || i < 0 || i >= hand.length)
+  )
+    return state;
+  const next = structuredClone(state);
+  const player = next.players[side];
+  if (indices.length) {
+    const slots = [...indices].sort((a, b) => a - b);
+    const held = slots.map((i) => player.hand[i]);
+    const replacements = player.pile.splice(0, slots.length);
+    slots.forEach((slot, i) => (player.hand[slot] = replacements[i]));
+    player.pile.push(...held);
+    let rng = seed ^ side;
+    for (let i = player.pile.length - 1; i > 0; i--) {
+      rng = (Math.imul(1664525, rng) + 1013904223) >>> 0;
+      const j = Math.floor((rng / 4294967296) * (i + 1));
+      [player.pile[i], player.pile[j]] = [player.pile[j], player.pile[i]];
+    }
+  }
+  next.confirmed[side] = true;
+  if (next.confirmed.every(Boolean)) {
+    next.phase = "playing";
+    next.deadline = now + 60000;
+  }
+  return next;
 }
 export function act(state: Match, a: Action, now: number) {
   const events: string[] = [];
@@ -106,6 +155,7 @@ export function act(state: Match, a: Action, now: number) {
     if (left.wins >= 2 || right.wins >= 2) {
       m.result =
         left.wins === right.wins ? "draw" : left.wins > right.wins ? 0 : 1;
+      m.phase = "finished";
       m.deadline = null;
       events.push("match ended");
       break;
@@ -113,7 +163,6 @@ export function act(state: Match, a: Action, now: number) {
     m.active = m.starter = x === y ? other(m.starter) : x > y ? 0 : 1;
     for (const player of m.players) {
       player.passed = false;
-      player.hand.push(...player.pile.splice(0, 3));
     }
   }
   return { state: m, events };
