@@ -1,0 +1,207 @@
+﻿# Wild Hunt reference audit
+
+Scope is the minigame in The Witcher 3: Wild Hunt including expansions. Standalone GWENT and tabletop editions are excluded. This is a partial verification report. All 185 records remain unverified as complete definitions.
+
+## Evidence and corrections
+
+The [Wild Hunt collection checklist](https://www.gwentcards.com/) is a community source. Its 250 checklist lines include repeated copies. For each workbook name, remove location suffixes from checklist labels, strip numbered copy markers, lowercase and compare only ASCII letters and digits. Count matching labels. Zero means no label match, including possible spelling variants and generated units. A match cannot establish identity across variants.
+
+168 raw counts agree, 3 differ and 14 names have no match. The site's own missing-card note explicitly accounts for a second Ballista, third Clear Weather and third Torrential Rain. These support the workbook counts. The same note identifies a **second Albrich** despite both the table and workbook listing one. Flag Albrich for a second source before correcting the raw export. No copy count here establishes a playable deck limit.
+
+## Rules evidence
+
+The [rules and tips on the checklist](https://www.gwentcards.com/) support the 22-unit minimum, ten-special maximum, round closure by mutual passes and playing a captured opposing Spy after Decoy. The last point conflicts with the current return-to-owner rule. The prototype's 60-second automatic pass is a house rule.
+
+[Live mapping differences](CATALOGUE_MAPPING.md) compare implementation to workbook only. Neither leader has been changed. The workbook describes Siege-only doubling for Foltest and playing weather from the deck for Eredin. Faction bonuses, ties, redraw timing, effect ordering and interactions still need independent verification. No gameplay, storage, CPU, artwork or availability changes in this audit.
+
+## Outstanding verification by workbook ID
+
+For every row below, faction, strength, row, abilities, linked groups and Hero status remain unchecked against independent sources. Count agrees means raw label count only. See exceptions above.
+
+| Workbook ID | Workbook copies | Checklist labels | Raw comparison |
+|---|---:|---:|---|
+| nr_foltest_king_of_temeria | 1 | 1 | count agrees |
+| nr_foltest_lord_commander_of_the_north | 1 | 1 | count agrees |
+| nr_foltest_son_of_medell | 1 | 1 | count agrees |
+| nr_foltest_the_siegemaster | 1 | 1 | count agrees |
+| nr_foltest_the_steel_forged | 1 | 1 | count agrees |
+| nr_esterad_thyssen | 1 | 1 | count agrees |
+| nr_john_natalis | 1 | 1 | count agrees |
+| nr_vernon_roche | 1 | 1 | count agrees |
+| nr_prince_stennis | 1 | 1 | count agrees |
+| nr_siegfried_of_denesle | 1 | 1 | count agrees |
+| nr_ves | 1 | 1 | count agrees |
+| nr_blue_stripes_commando | 3 | 3 | count agrees |
+| nr_sigismund_dijkstra | 1 | 1 | count agrees |
+| nr_yarpen_zigrin | 1 | 1 | count agrees |
+| nr_poor_fucking_infantry | 3 | 3 | count agrees |
+| nr_redanian_foot_soldier | 2 | 2 | count agrees |
+| nr_philippa_eilhart | 1 | 1 | count agrees |
+| nr_dethmold | 1 | 1 | count agrees |
+| nr_crinfrid_reavers_dragon_hunter | 3 | 3 | count agrees |
+| nr_keira_metz | 1 | 1 | count agrees |
+| nr_sile_de_tansarville | 1 | 0 | unmatched |
+| nr_sabrina_glevissig | 1 | 1 | count agrees |
+| nr_sheldon_skaggs | 1 | 1 | count agrees |
+| nr_catapult | 2 | 2 | count agrees |
+| nr_ballista | 2 | 1 | check count |
+| nr_siege_tower | 1 | 1 | count agrees |
+| nr_trebuchet | 2 | 2 | count agrees |
+| nr_dun_banner_medic | 1 | 1 | count agrees |
+| nr_kaedweni_siege_expert | 3 | 3 | count agrees |
+| nr_thaler | 1 | 1 | count agrees |
+| ng_emhyr_var_emreis_emperor_of_nilfgaard | 1 | 1 | count agrees |
+| ng_emhyr_var_emreis_his_imperial_majesty | 1 | 1 | count agrees |
+| ng_emhyr_var_emreis_invader_of_the_north | 1 | 1 | count agrees |
+| ng_emhyr_var_emreis_the_relentless | 1 | 1 | count agrees |
+| ng_emhyr_var_emreis_the_white_flame | 1 | 1 | count agrees |
+| ng_letho_of_gulet | 1 | 1 | count agrees |
+| ng_menno_coehoorn | 1 | 1 | count agrees |
+| ng_stefan_skellen | 1 | 1 | count agrees |
+| ng_shilard_fitz_oesterlen | 1 | 1 | count agrees |
+| ng_cahir_mawr_dyffryn_aep_ceallach | 1 | 1 | count agrees |
+| ng_young_emissary | 2 | 2 | count agrees |
+| ng_rainfarn | 1 | 1 | count agrees |
+| ng_vattier_de_rideaux | 1 | 1 | count agrees |
+| ng_impera_brigade_guard | 4 | 4 | count agrees |
+| ng_morteisen | 1 | 1 | count agrees |
+| ng_nausicaa_cavalry_rider | 3 | 3 | count agrees |
+| ng_vreemde | 1 | 1 | count agrees |
+| ng_black_infantry_archer | 2 | 2 | count agrees |
+| ng_tibor_eggebracht | 1 | 1 | count agrees |
+| ng_assire_var_anahid | 1 | 1 | count agrees |
+| ng_fringilla_vigo | 1 | 1 | count agrees |
+| ng_renuald_aep_matsen | 1 | 1 | count agrees |
+| ng_cynthia | 1 | 1 | count agrees |
+| ng_vanhemar | 1 | 1 | count agrees |
+| ng_puttkammer | 1 | 1 | count agrees |
+| ng_albrich | 1 | 1 | count agrees |
+| ng_sweers | 1 | 1 | count agrees |
+| ng_etolian_auxiliary_archers | 2 | 2 | count agrees |
+| ng_heavy_zerrikanian_fire_scorpion | 1 | 1 | count agrees |
+| ng_morvran_voorhis | 1 | 1 | count agrees |
+| ng_siege_engineer | 1 | 1 | count agrees |
+| ng_zerrikanian_fire_scorpion | 1 | 1 | count agrees |
+| ng_rotten_mangonel | 1 | 1 | count agrees |
+| ng_siege_technician | 1 | 1 | count agrees |
+| st_francesca_findabair_daisy_of_the_valley | 1 | 1 | count agrees |
+| st_francesca_findabair_hope_of_the_aen_seidhe | 1 | 1 | count agrees |
+| st_francesca_findabair_pureblood_elf | 1 | 1 | count agrees |
+| st_francesca_findabair_queen_of_dol_blathanna | 1 | 1 | count agrees |
+| st_francesca_findabair_the_beautiful | 1 | 1 | count agrees |
+| st_isengrim_faoiltiarna | 1 | 0 | unmatched |
+| st_dennis_cranmer | 1 | 1 | count agrees |
+| st_havekar_smuggler | 3 | 3 | count agrees |
+| st_mahakaman_defender | 5 | 5 | count agrees |
+| st_dwarven_skirmisher | 3 | 3 | count agrees |
+| st_eithne | 1 | 0 | unmatched |
+| st_iorveth | 1 | 1 | count agrees |
+| st_milva | 1 | 1 | count agrees |
+| st_saesenthessis | 1 | 1 | count agrees |
+| st_ida_emean_aep_sivney | 1 | 1 | count agrees |
+| st_dol_blathanna_archer | 1 | 1 | count agrees |
+| st_vrihedd_brigade_recruit | 1 | 1 | count agrees |
+| st_elven_skirmisher | 3 | 3 | count agrees |
+| st_toruviel | 1 | 1 | count agrees |
+| st_riordain | 1 | 1 | count agrees |
+| st_havekar_healer | 3 | 3 | count agrees |
+| st_schirru | 1 | 0 | unmatched |
+| st_barclay_els | 1 | 1 | count agrees |
+| st_dol_blathanna_scout | 3 | 3 | count agrees |
+| st_filavandrel_aen_fidhail | 1 | 0 | unmatched |
+| st_yaevinn | 1 | 1 | count agrees |
+| st_vrihedd_brigade_veteran | 2 | 2 | count agrees |
+| st_ciaran_aep_easnillien | 1 | 1 | count agrees |
+| mo_eredin_breacc_glas_the_treacherous | 1 | 0 | unmatched |
+| mo_eredin_bringer_of_death | 1 | 1 | count agrees |
+| mo_eredin_commander_of_the_red_riders | 1 | 1 | count agrees |
+| mo_eredin_destroyer_of_worlds | 1 | 1 | count agrees |
+| mo_eredin_king_of_the_wild_hunt | 1 | 1 | count agrees |
+| mo_draug | 1 | 1 | count agrees |
+| mo_imlerith | 1 | 1 | count agrees |
+| mo_crone_brewess | 1 | 1 | count agrees |
+| mo_crone_weavess | 1 | 1 | count agrees |
+| mo_crone_whispess | 1 | 1 | count agrees |
+| mo_fiend | 1 | 1 | count agrees |
+| mo_forktail | 1 | 1 | count agrees |
+| mo_frightener | 1 | 1 | count agrees |
+| mo_griffin | 1 | 1 | count agrees |
+| mo_plague_maiden | 1 | 1 | count agrees |
+| mo_vampire_katakan | 1 | 1 | count agrees |
+| mo_werewolf | 1 | 1 | count agrees |
+| mo_arachas | 3 | 3 | count agrees |
+| mo_botchling | 1 | 1 | count agrees |
+| mo_vampire_bruxa | 1 | 1 | count agrees |
+| mo_vampire_ekimmara | 1 | 1 | count agrees |
+| mo_vampire_fleder | 1 | 1 | count agrees |
+| mo_vampire_garkain | 1 | 1 | count agrees |
+| mo_foglet | 1 | 1 | count agrees |
+| mo_nekker | 3 | 3 | count agrees |
+| mo_ghoul | 3 | 3 | count agrees |
+| mo_leshen | 1 | 1 | count agrees |
+| mo_toad | 1 | 1 | count agrees |
+| mo_grave_hag | 1 | 1 | count agrees |
+| mo_cockatrice | 1 | 1 | count agrees |
+| mo_endrega | 1 | 1 | count agrees |
+| mo_gargoyle | 1 | 1 | count agrees |
+| mo_wyvern | 1 | 1 | count agrees |
+| mo_arachas_behemoth | 1 | 1 | count agrees |
+| mo_earth_elemental | 1 | 1 | count agrees |
+| mo_fire_elemental | 1 | 1 | count agrees |
+| mo_ice_giant | 1 | 1 | count agrees |
+| mo_kayran | 1 | 1 | count agrees |
+| mo_celaeno_harpy | 1 | 1 | count agrees |
+| mo_harpy | 1 | 1 | count agrees |
+| sk_crach_an_craite | 1 | 1 | count agrees |
+| sk_king_bran | 1 | 1 | count agrees |
+| sk_cerys | 1 | 1 | count agrees |
+| sk_blueboy_lugos | 1 | 1 | count agrees |
+| sk_clan_an_craite_warrior | 3 | 3 | count agrees |
+| sk_madman_lugos | 1 | 1 | count agrees |
+| sk_berserker | 1 | 1 | count agrees |
+| sk_clan_drummond_shield_maiden | 3 | 3 | count agrees |
+| sk_clan_heymaey_skald | 1 | 1 | count agrees |
+| sk_clan_tordarroch_armorsmith | 1 | 1 | count agrees |
+| sk_donar_an_hindar | 1 | 1 | count agrees |
+| sk_svanrige | 1 | 1 | count agrees |
+| sk_udalryk | 1 | 1 | count agrees |
+| sk_birna_bran | 1 | 1 | count agrees |
+| sk_kambi | 1 | 1 | count agrees |
+| sk_hjalmar | 1 | 1 | count agrees |
+| sk_ermion | 1 | 1 | count agrees |
+| sk_clan_brokvar_archer | 3 | 3 | count agrees |
+| sk_clan_dimun_pirate | 1 | 0 | unmatched |
+| sk_light_longship | 3 | 3 | count agrees |
+| sk_young_berserker | 3 | 3 | count agrees |
+| sk_war_longship | 3 | 3 | count agrees |
+| sk_holger_blackhand | 1 | 1 | count agrees |
+| sk_draig_bon_dhu | 1 | 1 | count agrees |
+| sk_olaf | 1 | 1 | count agrees |
+| sk_mardroeme | 3 | 3 | count agrees |
+| sk_transformed_vildkaarl | 0 | 0 | unmatched |
+| sk_hemdall | 0 | 0 | unmatched |
+| sk_transformed_young_vildkaarl | 0 | 0 | unmatched |
+| neu_cirilla_fiona_elen_riannon | 1 | 0 | unmatched |
+| neu_geralt_of_rivia | 1 | 1 | count agrees |
+| neu_triss_merigold | 1 | 1 | count agrees |
+| neu_villentretenmerth | 1 | 1 | count agrees |
+| neu_vesemir | 1 | 1 | count agrees |
+| neu_emiel_regis_rohellec_terzieff | 1 | 1 | count agrees |
+| neu_zoltan_chivay | 1 | 1 | count agrees |
+| neu_roach | 1 | 0 | unmatched |
+| neu_dandelion | 1 | 1 | count agrees |
+| neu_mysterious_elf | 1 | 0 | unmatched |
+| neu_yennefer_of_vengerberg | 1 | 1 | count agrees |
+| neu_gaunter_odimm_darkness | 3 | 3 | count agrees |
+| neu_cow | 1 | 1 | count agrees |
+| neu_gaunter_odimm | 1 | 1 | count agrees |
+| neu_olgierd_von_everec | 1 | 1 | count agrees |
+| neu_commanders_horn | 3 | 3 | count agrees |
+| neu_decoy | 3 | 3 | count agrees |
+| neu_scorch | 3 | 3 | count agrees |
+| neu_biting_frost | 3 | 3 | count agrees |
+| neu_impenetrable_fog | 3 | 3 | count agrees |
+| neu_torrential_rain | 3 | 2 | check count |
+| neu_clear_weather | 3 | 2 | check count |
+| neu_skellige_storm | 3 | 3 | count agrees |
+| neu_bovine_defense_force | 0 | 0 | unmatched |

@@ -51,3 +51,7 @@ Each comparison gives the live rule first and the workbook value second. CC mean
 ## Decisions requested
 
 Confirm the five aliases with extra live abilities (Trebuchet, Fiend, Wyvern, Ice Giant and Grave Hag), Dethmold's Agile placement, the other numerical and row differences and both leader variants. No gameplay change is implied by selecting a name. The live preview describes the current engine. Faction bonuses remain the Milestone 6 house rules.
+
+## Independent checks
+
+The [reference audit](RULES_AUDIT.md) covers all 185 names and copy counts and flags source omissions. Treat workbook mechanics as provisional. The decision to pursue authentic rules supersedes the alias approval question above. This audit leaves live behavior unchanged.
