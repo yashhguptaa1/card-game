@@ -1,11 +1,12 @@
-import { deck, type Row, type Card } from "../cards";
+import { deck, rows, weatherNames, type Row, type Card } from "../cards";
 export type Side = 0 | 1;
 export const other = (s: Side): Side => (s === 0 ? 1 : 0);
 export type Unit = Card & { row: Row };
 export function ordinaryTarget(card: Card) {
   return card.type === "unit" && !card.hero;
 }
-export function strength(board: Unit[], index: number) {
+export type Field = { board: Unit[]; weather: Row[]; horns: Row[] };
+export function strength(board: Unit[], index: number, field?: Field) {
   const unit = board[index];
   if (!ordinaryTarget(unit)) return unit.power;
   let morale = 0,
@@ -20,14 +21,19 @@ export function strength(board: Unit[], index: number) {
     )
       bonds++;
   });
-  return (unit.power + morale) * Math.max(1, bonds);
+  const base = field?.weather.includes(unit.row) ? 1 : unit.power;
+  return (
+    (base + morale) *
+    Math.max(1, bonds) *
+    (field?.horns.includes(unit.row) ? 2 : 1)
+  );
 }
-export const total = (board: Unit[]) =>
-  board.reduce((sum, _, i) => sum + strength(board, i), 0);
-export type Player = {
+export const total = (board: Unit[], field?: Field) =>
+  board.reduce((sum, _, i) => sum + strength(board, i, field), 0);
+export type Player = Field & {
   pile: Card[];
   hand: Card[];
-  board: Unit[];
+
   discard: Card[];
   wins: number;
   passed: boolean;
@@ -45,7 +51,8 @@ export type Match = {
   turn: number;
 };
 export type Action = { side: Side; turn: number } & (
-  { kind: "play"; index: number; row?: Row } | { kind: "pass" | "timeout" }
+  | { kind: "play"; index: number; target?: number; row?: Row }
+  | { kind: "pass" | "timeout" }
 );
 export function start(seed: number, now: number): Match {
   function random() {
@@ -62,6 +69,8 @@ export function start(seed: number, now: number): Match {
       pile,
       hand: pile.splice(0, 10),
       board: [],
+      weather: [],
+      horns: [],
       discard: [],
       wins: 0,
       passed: false,
@@ -125,6 +134,70 @@ export function confirmOpening(
   }
   return next;
 }
+export type Choice = { row?: Row; target?: number; label: string };
+export function choices(card: Card, field: Field): Choice[] {
+  if (card.special === "Decoy")
+    return field.board.flatMap((unit, target) =>
+      ordinaryTarget(unit)
+        ? [
+            {
+              target,
+              label:
+                "Return " + unit.name + " · " + unit.row + " #" + (target + 1),
+            },
+          ]
+        : [],
+    );
+  if (card.special === "Commander's Horn")
+    return rows
+      .filter((row) => !field.horns.includes(row))
+      .map((row) => ({ row, label: "Double " + row }));
+  if (card.special) return [{ label: "Play " + card.name }];
+  return card.eligibleRows.map((row) => ({ row, label: "Play to " + row }));
+}
+function unplace({ row, ...card }: Unit) {
+  return card;
+}
+// Only called with an engine-validated choice or a generated CPU candidate.
+export function resolve(card: Card, choice: Choice, own: Field, enemy: Field) {
+  const spent: Card[] = [],
+    removed: Card[] = [];
+  let returned: Card | undefined;
+  if (!card.special) own.board.push({ ...card, row: choice.row! });
+  else if (card.special === "Decoy") {
+    const unit = own.board[choice.target!];
+    returned = unplace(unit);
+    own.board[choice.target!] = { ...card, row: unit.row };
+  } else {
+    spent.push(card);
+    if (card.special === "Commander's Horn") own.horns.push(choice.row!);
+    else if (card.special === "Scorch") {
+      const fields = [own, enemy];
+      const values = fields.map((f) =>
+        f.board.map((unit, i) =>
+          ordinaryTarget(unit) ? strength(f.board, i, f) : -1,
+        ),
+      );
+      const max = Math.max(-1, ...values.flat());
+      if (max >= 0)
+        fields.forEach((f, s) => {
+          f.board = f.board.filter((unit, i) => {
+            if (values[s][i] !== max) return true;
+            (s === 0 ? spent : removed).push(unplace(unit));
+            return false;
+          });
+        });
+    } else
+      for (const f of [own, enemy]) {
+        if (card.special === "Clear Weather") f.weather = [];
+        else {
+          const row = rows.find((r) => weatherNames[r] === card.special)!;
+          if (!f.weather.includes(row)) f.weather.push(row);
+        }
+      }
+  }
+  return { spent, removed, returned };
+}
 export function act(state: Match, a: Action, now: number) {
   const events: string[] = [];
   const ignored = { state, events };
@@ -140,11 +213,21 @@ export function act(state: Match, a: Action, now: number) {
   const p = m.players[a.side];
   if (!expired && a.kind === "play") {
     if (!Number.isInteger(a.index) || !p.hand[a.index]) return ignored;
-    const eligible = p.hand[a.index].eligibleRows;
-    const row = a.row ?? (eligible.length === 1 ? eligible[0] : undefined);
-    if (!row || !eligible.includes(row)) return ignored;
-    const [card] = p.hand.splice(a.index, 1);
-    p.board.push({ ...card, row });
+    const card = p.hand[a.index];
+    const row =
+      a.row === undefined && card.eligibleRows.length === 1
+        ? card.eligibleRows[0]
+        : a.row;
+    const choice = choices(card, p).find(
+      (c) => c.row === row && c.target === a.target,
+    );
+    if (!choice) return ignored;
+    const enemy = m.players[other(a.side)];
+    p.hand.splice(a.index, 1);
+    const { spent, removed, returned } = resolve(card, choice, p, enemy);
+    p.discard.push(...spent);
+    enemy.discard.push(...removed);
+    if (returned) p.hand.push(returned);
     events.push("played " + card.name);
   } else {
     p.passed = true;
@@ -155,7 +238,10 @@ export function act(state: Match, a: Action, now: number) {
   const [left, right] = m.players;
   while (true) {
     for (const player of m.players) {
-      if (!player.passed && !player.hand.length) {
+      if (
+        !player.passed &&
+        !player.hand.some((card) => choices(card, player).length)
+      ) {
         player.passed = true;
         events.push("empty hand pass");
       }
@@ -165,8 +251,8 @@ export function act(state: Match, a: Action, now: number) {
       m.deadline = now + 60000;
       break;
     }
-    const x = total(left.board),
-      y = total(right.board);
+    const x = total(left.board, left),
+      y = total(right.board, right);
     m.history.push([x, y]);
     events.push("round ended");
     if (x >= y) left.wins++;
@@ -175,6 +261,10 @@ export function act(state: Match, a: Action, now: number) {
       player.discard.push(
         ...player.board.splice(0).map(({ row, ...card }) => card),
       );
+    for (const player of m.players) {
+      player.weather = [];
+      player.horns = [];
+    }
     if (left.wins >= 2 || right.wins >= 2) {
       m.result =
         left.wins === right.wins ? "draw" : left.wins > right.wins ? 0 : 1;

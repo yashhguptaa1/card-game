@@ -1,5 +1,13 @@
 import type { Card } from "../cards";
-import { total, type Unit, type Action, type Side } from "../game-engine";
+import {
+  total,
+  choices,
+  resolve,
+  type Field,
+  type Unit,
+  type Action,
+  type Side,
+} from "../game-engine";
 export function mulligan(hand: Card[], available: number) {
   return hand
     .map((card, index) => ({ index, power: card.power }))
@@ -14,28 +22,38 @@ export function choose(
   hand: Card[],
   lead: number,
   opponentPassed: boolean,
-  board: Unit[],
+  own: Field,
+  enemy: Field,
 ): Action {
+  const clone = (f: Field) => ({
+    board: [...f.board],
+    weather: [...f.weather],
+    horns: [...f.horns],
+  });
   const moves = hand
-    .map(
-      (card, index) =>
-        card.eligibleRows
-          .map((row) => ({
-            index,
-            row,
-            power: total([...board, { ...card, row }]) - total(board),
-          }))
-          .sort((a, b) => b.power - a.power)[0],
+    .flatMap((card, index) =>
+      choices(card, own).map((choice) => {
+        const a = clone(own),
+          b = clone(enemy);
+        resolve(card, choice, a, b);
+        return {
+          index,
+          ...choice,
+          power: total(a.board, a) - total(b.board, b) - lead,
+        };
+      }),
     )
-    .sort((a, b) => a.power - b.power);
+    .filter((move) => move.power > 0)
+    .sort((a, b) => b.power - a.power);
   if (!moves.length || (lead > 0 && opponentPassed) || lead >= 10)
     return { side, turn, kind: "pass" };
-  const move = moves.find((c) => lead + c.power > 0) ?? moves[moves.length - 1];
+  const move = moves[0];
   return {
     side,
     turn,
     kind: "play",
     index: move.index,
     row: move.row,
+    target: move.target,
   };
 }

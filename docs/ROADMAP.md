@@ -27,3 +27,5 @@ Milestone 2 implemented. Both sides use three scored rows and touch-accessible p
 Milestone 3 implemented. Opening replacements precede timed play and hands carry over without round draws. Pending review.
 
 Milestones 1–3 merged. Milestone 4 ready for review. Both decks now include Heroes, Agile, Tight Bond and Morale Boost.
+
+Milestone 4 merged. Milestone 5A implements weather, clearing, Horn, global Scorch and Decoy for review. Milestone 5B covers Spy, Medic and Muster.

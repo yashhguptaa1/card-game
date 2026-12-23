@@ -36,3 +36,5 @@ interaction details are proposed defaults for implementation and playtesting.
   without consuming the action. Define cancel behavior during selection.
 
 Milestone 4 examples for Aurora: Sora chooses Melee or Ranged, Kiri boosts other Melee units, two Nami in Siege score 20, and Iona is a Hero. With two Morale sources in the same row each matching strength-5 unit would score (5 + 2) × 2 = 14.
+
+Milestone 5A applies Frost to Melee, Fog to Ranged and Rain to Siege on both sides. Set ordinary base to 1, add other friendly Morale sources, multiply by matching Bond count, then double for one friendly Horn. Two bonded units with one Morale source under weather and Horn each score (1 + 1) × 2 × 2 = 8. Heroes retain printed power. Clear Weather removes all weather and preserves Horn. Scorch snapshots effective strengths before removing all strongest eligible ties. Decoy is a zero-point special and cannot itself be targeted. Round cleanup resets Horn and weather.

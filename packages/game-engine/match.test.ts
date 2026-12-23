@@ -96,6 +96,7 @@ test("ties alternate and end in a draw", () => {
 });
 test("last card automatically passes", () => {
   let m = step(start(3, 0));
+  m.players[m.active].hand = deck(m.active).slice(0, 10);
   for (let i = 0; i < 10; i++) m = step(m, 0);
   expect(m.history).toHaveLength(1);
 });
@@ -112,9 +113,10 @@ test("seeded bot matches finish and conserve cards", () => {
           s,
           m.turn,
           p.hand,
-          total(p.board) - total(q.board),
+          total(p.board, p) - total(q.board, q),
           q.passed,
-          p.board,
+          p,
+          q,
         ),
         0,
       ).state;
@@ -123,7 +125,7 @@ test("seeded bot matches finish and conserve cards", () => {
     }
     expect(m.result).not.toBeNull();
     for (const p of m.players)
-      expect(p.hand.length + p.discard.length + p.pile.length).toBe(24);
+      expect(p.hand.length + p.discard.length + p.pile.length).toBe(31);
   }
 });
 
@@ -239,7 +241,15 @@ test("Agile needs an eligible choice and CPU prefers a boosted row", () => {
       row,
     );
   expect(
-    choose(side, 0, [agile], 0, false, [{ ...deck(side)[9], row: "Ranged" }]),
+    choose(
+      side,
+      0,
+      [agile],
+      0,
+      false,
+      { board: [{ ...deck(side)[9], row: "Ranged" }], horns: [], weather: [] },
+      { board: [], weather: [], horns: [] },
+    ),
   ).toMatchObject({ row: "Ranged" });
 });
 test("round awards effective score and discards clean copies", () => {
@@ -251,4 +261,116 @@ test("round awards effective score and discards clean copies", () => {
   expect(m.history[0][side]).toBe(20);
   expect(m.players[side].board).toEqual([]);
   expect(m.players[side].discard).toEqual(p.hand.slice(0, 2));
+});
+
+function scenario() {
+  const m = start(275, 0);
+  m.active = 0;
+  m.players[0].hand = deck(0);
+  m.players[1].passed = true;
+  return m;
+}
+function cast(
+  m: Match,
+  id: string,
+  choice: { target?: number; row?: "Melee" | "Ranged" | "Siege" } = {},
+) {
+  return act(
+    m,
+    {
+      side: 0,
+      turn: m.turn,
+      kind: "play",
+      index: m.players[0].hand.findIndex((c) => c.id === id),
+      ...choice,
+    },
+    100,
+  ).state;
+}
+function placed(id: string, row: "Melee" | "Ranged" | "Siege" = "Melee") {
+  return { ...deck(0).find((c) => c.id === id)!, row };
+}
+test.each(["Melee", "Ranged", "Siege"] as const)(
+  "weather on both sides %s",
+  (row) => {
+    let m = scenario();
+    const id = { Melee: "frost", Ranged: "fog", Siege: "rain" }[row];
+    for (const p of m.players)
+      p.board = [placed("mira", row), placed("iona", row)];
+    m.players[0].hand.push(deck(0).find((c) => c.id === id)!);
+    m = cast(cast(m, id), id);
+    for (const p of m.players) {
+      expect(p.weather).toEqual([row]);
+      expect(total(p.board, p)).toBe(10);
+    }
+    const clear = cast(m, "clear");
+    for (const p of clear.players) expect(total(p.board, p)).toBe(12);
+    const next = step(m);
+    for (const p of next.players) expect(p.weather).toEqual([]);
+  },
+);
+test("weather then morale then bond then horn, immune hero and cleanup", () => {
+  let m = scenario();
+  m.players[0].board = [
+    placed("nami"),
+    placed("nami"),
+    placed("kiri"),
+    placed("iona"),
+  ];
+  m.players[0].hand.push(deck(0)[28]);
+  m = cast(cast(m, "frost"), "horn", { row: "Melee" });
+  const p = m.players[0];
+  expect(p.board.map((_, i) => strength(p.board, i, p))).toEqual([8, 8, 2, 9]);
+  expect(cast(m, "horn", { row: "Melee" })).toBe(m);
+  expect(step(m).players[0].horns).toEqual([]);
+});
+test("Scorch takes simultaneous strongest effective ties to owners", () => {
+  const m = scenario();
+  m.players[0].board = [placed("mira"), placed("iona")];
+  m.players[0].horns = ["Melee"];
+  m.players[1].board = [placed("sora"), placed("sora"), placed("nyra")];
+  const [a, b] = cast(m, "scorch").players;
+  expect(a.discard.map((c) => c.id)).toEqual(["scorch", "mira"]);
+  expect(b.discard.map((c) => c.id)).toEqual(["sora", "sora"]);
+  expect(a.board[0].hero).toBe(true);
+  expect(b.board[0].id).toBe("nyra");
+});
+test("Decoy validates friendly target and returns a clean card", () => {
+  const m = scenario();
+  m.players[0].board = [placed("iona"), placed("mira")];
+  for (const target of [undefined, -1, 0, 2, 1.5])
+    expect(cast(m, "decoy", { target })).toBe(m);
+  const p = cast(m, "decoy", { target: 1 }).players[0];
+  expect(p.hand.at(-1)).toEqual(deck(0)[0]);
+  expect(p.board[1]).toMatchObject({ id: "decoy", row: "Melee", power: 0 });
+  expect(p.hand.length).toBe(m.players[0].hand.length);
+});
+
+test("rejects missing abilities on an otherwise valid unit", () => {
+  const [first, ...rest] = deck(0);
+  const { abilities, ...missing } = first;
+  expect(valid([missing, ...rest])).toBe(false);
+});
+
+test.each([
+  { abilities: null },
+  { abilities: "" },
+  { abilities: { length: 0 } },
+  { abilities: ["Agile"] },
+  { eligibleRows: null },
+  { eligibleRows: "Melee" },
+  { eligibleRows: ["Siege"] },
+  { hero: true },
+  { faction: "Neutral" },
+])("rejects altered card fields %j", (change) => {
+  const [first, ...rest] = deck(0);
+  expect(valid([{ ...first, ...change }, ...rest])).toBe(false);
+});
+
+test("rejects malformed decks and entries before reading card fields", () => {
+  const rest = deck(0).slice(1);
+  for (const value of [null, undefined, 12, "card", {}]) {
+    expect(valid(value)).toBe(false);
+    expect(valid([value, ...rest])).toBe(false);
+  }
 });

@@ -1,7 +1,22 @@
 export const factions = ["Aurora", "Ember"] as const;
 export const rows = ["Melee", "Ranged", "Siege"] as const;
 export type Row = (typeof rows)[number];
+export const weatherNames = {
+  Melee: "Biting Frost",
+  Ranged: "Impenetrable Fog",
+  Siege: "Torrential Rain",
+};
+const specials = [
+  "Biting Frost",
+  "Impenetrable Fog",
+  "Torrential Rain",
+  "Clear Weather",
+  "Commander's Horn",
+  "Scorch",
+  "Decoy",
+] as const;
 export type Card = {
+  special?: (typeof specials)[number];
   id: string;
   name: string;
   faction: (typeof factions)[number] | "Neutral";
@@ -19,7 +34,7 @@ const names = [
   "Rhea Asha Kora Tala Fia Zuri Vera Lyra Juno Vela",
 ];
 export function deck(side: 0 | 1): Card[] {
-  return (names[side] + " Wren Iris").split(" ").flatMap((name, i) => {
+  const units = (names[side] + " Wren Iris").split(" ").flatMap((name, i) => {
     const rarity = (["common", "rare", "epic", "legendary"] as const)[
       Math.floor(i / 3)
     ];
@@ -47,16 +62,34 @@ export function deck(side: 0 | 1): Card[] {
     };
     return Array<Card>(limit).fill(card);
   });
+  return units.concat(
+    specials.map((special, i): Card => ({
+      id: ["frost", "fog", "rain", "clear", "horn", "scorch", "decoy"][i],
+      name: special,
+      special,
+      type: "special",
+      eligibleRows: [],
+      power: 0,
+      hero: false,
+      abilities: [],
+      limit: 1,
+      rarity: "rare",
+      faction: "Neutral",
+    })),
+  );
 }
 const catalogue = new Map(
   [...deck(0), ...deck(1)].map((card) => [card.id, card]),
 );
 
-export function valid(cards: Card[]) {
+export function valid(cards: unknown): cards is Card[] {
+  if (!Array.isArray(cards)) return false;
   for (const card of cards) {
+    if (!card || typeof card !== "object" || Array.isArray(card)) return false;
     const known = catalogue.get(card.id);
     if (
       !known ||
+      known.special !== card.special ||
       known.type !== card.type ||
       known.limit !== card.limit ||
       known.faction !== card.faction ||
@@ -68,6 +101,7 @@ export function valid(cards: Card[]) {
       known.eligibleRows.some((row, i) => row !== card.eligibleRows[i]) ||
       known.rarity !== card.rarity ||
       known.name !== card.name ||
+      !Array.isArray(card.abilities) ||
       card.abilities.length !== known.abilities.length ||
       !known.abilities.every((ability, i) => ability === card.abilities[i])
     )
