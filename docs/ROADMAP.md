@@ -31,3 +31,5 @@ Milestones 1–3 merged. Milestone 4 ready for review. Both decks now include Hero
 Milestone 4 merged. Milestone 5A implements weather, clearing, Horn, global Scorch and Decoy for review. Milestone 5B covers Spy, Medic and Muster.
 
 Milestone 5A merged. Milestone 5B adds Spy, Medic and Muster with ownership tracking, deterministic draws and mobile targeting. Pending review.
+
+Milestone 5B merged. Milestone 6 implements Aurora and Ember leaders, once-per-match activation, faction bonuses and portrait controls. Pending review.

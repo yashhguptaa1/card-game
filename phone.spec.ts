@@ -159,3 +159,49 @@ test("Spy draw, Muster and Medic selection on a phone", async ({ page }) => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.locator(".notices")).toContainText("timed out");
 });
+
+for (const timeout of [false, true])
+  test(
+    timeout
+      ? "leader expires during targeting"
+      : "select, cancel and activate leader",
+    async ({ page }) => {
+      await page.clock.install();
+      await page.addInitScript(() => {
+        Object.defineProperty(crypto, "getRandomValues", {
+          value: (a: Uint32Array) => {
+            a[0] = 17;
+            return a;
+          },
+        });
+      });
+      await page.goto("/");
+      await page.getByRole("combobox").selectOption("");
+      await expect(page.getByText("Confirm")).toBeDisabled();
+      await page.getByRole("combobox").selectOption("solenne");
+      await page.getByText("Confirm").tap();
+      const leader = page.getByRole("button", { name: /Solenne/ });
+      await expect(leader).toBeDisabled();
+      await page.locator(".card").filter({ hasText: "Mira" }).first().tap();
+      await page.getByText("Play to Melee").tap();
+      await leader.tap();
+      await page.getByText("Cancel").tap();
+      await expect(leader).toBeEnabled();
+      await leader.tap();
+      if (timeout) {
+        await page.clock.fastForward(61000);
+        await expect(page.locator(".notices")).toContainText("timed out");
+      } else {
+        await page.getByText("Double Melee").tap();
+        await expect(leader).toContainText("Used");
+        await expect(page.locator(".aurora .lane").first()).toContainText(
+          "Horn",
+        );
+      }
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(leader).toBeDisabled();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(375);
+    },
+  );

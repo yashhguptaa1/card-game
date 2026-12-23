@@ -81,7 +81,7 @@ test("passing, scoring, discard, carry and winner opens", () => {
   expect(r.active).toBe(winner);
   expect(r.players[winner]).toMatchObject({ wins: 1, board: [] });
   expect(r.players[winner].discard).toHaveLength(2);
-  expect(r.players[winner].hand).toHaveLength(8);
+  expect(r.players[winner].hand).toHaveLength(9);
   expect(step(step(step(r, 0)))).toMatchObject({
     result: winner,
     deadline: null,
@@ -282,8 +282,16 @@ test("round awards effective score and discards clean copies", () => {
   p.hand = [deck(side)[13], deck(side)[14], ...p.hand.slice(2)];
   m = step(step(step(m, 0), 0));
   expect(m.history[0][side]).toBe(20);
-  expect(m.players[side].board).toEqual([]);
-  expect(m.players[side].discard).toEqual(p.hand.slice(0, 2));
+  expect(m.players[side].board).toHaveLength(1);
+  expect(total(m.players[side].board)).toBe(5);
+  expect(m.players[side].discard).toHaveLength(1);
+  expect(
+    new Set(
+      [...m.players[side].board, ...m.players[side].discard].map(
+        (c) => c.instanceId,
+      ),
+    ),
+  ).toEqual(new Set(p.hand.slice(0, 2).map((c) => c.instanceId)));
 });
 
 function scenario() {
@@ -486,4 +494,111 @@ test("revived Muster pulls each matching copy exactly once and shuffles reproduc
   expect(after.pile).toHaveLength(6);
   expect(after.pile).not.toEqual(cards.slice(9, 15));
   expect(act(m, play, 60000).state.players[0].hand).toEqual(p.hand);
+});
+
+test("leader faction, legal targets, turn cost, stacking and match-wide use", () => {
+  const opening = deal(5, 0);
+  expect(confirmOpening(opening, 0, [], opening.seed, 1, "cinder")).toBe(
+    opening,
+  );
+  const m = scenario();
+  m.players[1].passed = false;
+  const a = {
+    side: 0 as const,
+    turn: m.turn,
+    kind: "leader" as const,
+    leader: "solenne" as const,
+    row: "Melee" as const,
+  };
+  expect(act(m, a, 5).state).toBe(m);
+  m.players[0].board = [placed("mira")];
+  expect(act(m, { ...a, leader: "cinder" }, 5).state).toBe(m);
+  expect(act(m, { ...a, row: undefined }, 5).state).toBe(m);
+  const n = act(m, a, 5).state;
+  expect(n).toMatchObject({ active: 1, turn: m.turn + 1, deadline: 60005 });
+  expect(total(n.players[0].board, n.players[0])).toBe(6);
+  const again = step(n);
+  expect(cast(again, "horn", { row: "Melee" })).toBe(again);
+  const next = step(again);
+  next.players[0].board = [placed("mira")];
+  expect(act(next, { ...a, turn: next.turn }, 10).state).toBe(next);
+  m.players[0].passed = true;
+  expect(act(m, a, 10).state).toBe(m);
+});
+test("Cinder requires weather and clears both sides, CPU chooses it", () => {
+  const m = scenario();
+  m.active = 1;
+  const [a, b] = m.players;
+  b.passed = false;
+  const action = {
+    side: 1 as const,
+    turn: m.turn,
+    kind: "leader" as const,
+    leader: "cinder" as const,
+  };
+  expect(act(m, action, 0).state).toBe(m);
+  a.weather = ["Melee"];
+  b.weather = ["Melee"];
+  b.board = [placed("eira")];
+  expect(choose(1, m.turn, [], 1, false, b, publicField(a))).toMatchObject(
+    action,
+  );
+  const n = act(m, action, 1).state;
+  expect(n.players.map((p) => p.weather)).toEqual([[], []]);
+  expect(n.players[1].used).toBe(true);
+});
+test("Aurora draws only for nonfinal outright wins with a card available", () => {
+  for (const mode of ["win", "tie", "empty", "final"]) {
+    const m = scenario(),
+      [a, b] = m.players;
+    a.board = [placed("mira")];
+    if (mode === "tie") b.board = [placed("mira")];
+    if (mode === "empty") a.pile = [];
+    if (mode === "final") {
+      a.wins = 1;
+      b.board = [placed("luma")];
+    }
+    const next = step(m);
+    expect(next.players[0].hand).toEqual(
+      mode === "win" ? [...a.hand, a.pile[0]] : a.hand,
+    );
+    expect(next.players[1].board.length).toBe(mode === "tie" ? 1 : 0);
+    if (mode === "final") expect(next.result).toBe(0);
+  }
+});
+test.each(["yuna", "nyra", "mira"])(
+  "Ember keeps %s without retriggering and clears effects",
+  (id) => {
+    const m = scenario(),
+      [a, b] = m.players;
+    b.board = [
+      placed("iona"),
+      placed("decoy"),
+      { ...placed("luma"), owner: 0 },
+      placed(id),
+    ];
+    b.horns = ["Melee"];
+    b.weather = ["Melee"];
+    b.discard = [deck(1)[0]];
+    const n = step(m),
+      ember = n.players[1];
+    expect(ember.board).toEqual([placed(id)]);
+    expect(ember.horns).toEqual([]);
+    expect(ember.weather).toEqual([]);
+    expect(total(ember.board, ember)).toBe(placed(id).power);
+    expect(ember.hand).toEqual(b.hand);
+    expect(ember.pile).toEqual(b.pile);
+    expect(n.players[0].discard.at(-1)?.id).toBe("luma");
+    expect(ember.discard.map((c) => c.id)).toEqual(["rhea", "iona", "decoy"]);
+  },
+);
+test("retention is seeded and Scorch eliminates candidates", () => {
+  const m = scenario();
+  m.players[1].board = [placed("mira"), placed("eira")];
+  expect(step(m)).toEqual(step(m));
+  expect(step(m).players[1].board).toHaveLength(1);
+  const burned = cast(m, "scorch");
+  expect(step(burned).players[1].board).toEqual([placed("mira")]);
+  m.players[1].board = [placed("decoy"), placed("iona")];
+  expect(step(m).players[1].board).toEqual([]);
 });
