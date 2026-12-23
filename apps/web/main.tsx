@@ -8,24 +8,32 @@ import {
   type Side,
 } from "../../packages/game-engine";
 import { choose } from "../../packages/bot";
-import { factions, type Card } from "../../packages/cards";
+import { factions, rows, type Card } from "../../packages/cards";
 import "./style.css";
 
 function fresh() {
   return start(crypto.getRandomValues(new Uint32Array(1))[0], Date.now());
 }
+const icons = { Melee: "⚔", Ranged: "➶", Siege: "♜" };
 function Unit({ card }: { card: Card }) {
   return (
     <>
       <strong>{card.power}</strong>
-      <span aria-hidden>{card.row === "Front" ? "⚔" : "✧"}</span>
+      <span aria-hidden>{icons[card.eligibleRows[0]]}</span>
       {card.name}
-      <small>{card.row}</small>
+      <small>{card.eligibleRows.join(" / ")}</small>
     </>
   );
 }
 function App() {
   const [m, set] = useState(fresh);
+  const [preview, inspect] = useState<{ card: Card; index?: number } | null>(
+    null,
+  );
+  const dialog = React.useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (preview) dialog.current?.showModal();
+  }, [preview]);
   const [now, tick] = useState(Date.now);
   const [you, cpu] = m.players;
   const { turn, active, deadline, result, history } = m;
@@ -78,9 +86,12 @@ function App() {
           <small>
             {live && p.passed ? "Passed" : p.hand.length + " cards"}
           </small>
+          <small>
+            Deck {p.pile.length} · Discard {p.discard.length}
+          </small>
           <strong>{total(p.board)}</strong>
         </div>
-        {(side ? ["Rear", "Front"] : ["Front", "Rear"]).map((row) => {
+        {(side ? [...rows].reverse() : rows).map((row) => {
           const cards = p.board.filter((c) => c.row === row);
           return (
             <div className="lane" key={row}>
@@ -90,9 +101,13 @@ function App() {
               </label>
               <div className="strip">
                 {cards.map((card, i) => (
-                  <div className="tile" key={i}>
+                  <button
+                    className="tile"
+                    key={i}
+                    onClick={() => inspect({ card })}
+                  >
                     {card.name} <b>{card.power}</b>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -136,7 +151,9 @@ function App() {
                   ? "You passed · CPU turn"
                   : "CPU turn"}
             </b>
-            <time role="timer" aria-label="Turn time remaining">{Math.max(0, Math.ceil((deadline! - now) / 1000))}s</time>
+            <time role="timer" aria-label="Turn time remaining">
+              {Math.max(0, Math.ceil((deadline! - now) / 1000))}s
+            </time>
             <button
               disabled={!ready}
               onClick={() => send({ side: 0, turn, kind: "pass" })}
@@ -155,22 +172,62 @@ function App() {
       {live && (
         <footer className="aurora">
           <p>
-            Your hand · Tap a card to play{" "}
-            <small>{you.pile.length} in deck</small>
+            Your hand · Tap to inspect <small>{you.pile.length} in deck</small>
           </p>
           <div className="strip">
             {you.hand.map((card, index) => (
               <button
                 className="card"
                 key={index}
-                disabled={!ready}
-                onClick={() => send({ side: 0, turn, kind: "play", index })}
+                onClick={() => inspect({ card, index })}
               >
                 <Unit card={card} />
               </button>
             ))}
           </div>
         </footer>
+      )}
+      {preview && (
+        <dialog
+          ref={dialog}
+          className="aurora"
+          aria-label="Card details"
+          onClose={() => inspect(null)}
+        >
+          <h2>{preview.card.name}</h2>
+          <div className="crest" aria-hidden>
+            {icons[preview.card.eligibleRows[0]]}
+          </div>
+          <p>
+            Strength {preview.card.power} ·{" "}
+            {preview.card.eligibleRows.join(" / ")}
+          </p>
+          <p>
+            {preview.card.abilities.join(", ") ||
+              "Standard unit. Adds its strength to its row."}
+          </p>
+          {preview.index !== undefined &&
+            preview.card.id === you.hand[preview.index]?.id &&
+            preview.card.eligibleRows.map((row) => (
+              <button
+                key={row}
+                disabled={!ready}
+                onClick={() => {
+                  send({
+                    side: 0,
+                    turn,
+                    kind: "play",
+                    index: preview.index!,
+                    row,
+                  });
+                  dialog.current?.close();
+                }}
+              >
+                Play to {row}
+              </button>
+            ))}
+          <button onClick={() => dialog.current?.close()}>Close</button>
+        </dialog>
       )}
     </main>
   );

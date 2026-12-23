@@ -1,10 +1,12 @@
 export const factions = ["Aurora", "Ember"] as const;
+export const rows = ["Melee", "Ranged", "Siege"] as const;
+export type Row = (typeof rows)[number];
 export type Card = {
   id: string;
   name: string;
   faction: (typeof factions)[number] | "Neutral";
   power: number;
-  row: "Front" | "Rear";
+  eligibleRows: Row[];
   type: "unit" | "special";
   rarity: "common" | "rare" | "epic" | "legendary";
   limit: number;
@@ -28,22 +30,34 @@ export function deck(side: 0 | 1): Card[] {
       abilities: [],
       faction: i >= 10 ? "Neutral" : factions[side],
       type: "unit",
-      row: i % 2 ? "Rear" : "Front",
+      eligibleRows: [rows[i % rows.length]],
       power: [3, 6, 4, 7, 2, 5, 8, 4, 6, 9, 5, 7][i],
     };
     return Array<Card>(limit).fill(card);
   });
 }
-const catalogue = new Map([...deck(0), ...deck(1)].map(card => [card.id, card]));
+const catalogue = new Map(
+  [...deck(0), ...deck(1)].map((card) => [card.id, card]),
+);
 
 export function valid(cards: Card[]) {
   for (const card of cards) {
     const known = catalogue.get(card.id);
-    if (!known || known.type !== card.type || known.limit !== card.limit ||
-        known.faction !== card.faction || known.power !== card.power ||
-        known.row !== card.row || known.rarity !== card.rarity ||
-        known.name !== card.name || card.abilities.length !== known.abilities.length ||
-        !known.abilities.every((ability, i) => ability === card.abilities[i])) return false;
+    if (
+      !known ||
+      known.type !== card.type ||
+      known.limit !== card.limit ||
+      known.faction !== card.faction ||
+      known.power !== card.power ||
+      !Array.isArray(card.eligibleRows) ||
+      known.eligibleRows.length !== card.eligibleRows.length ||
+      known.eligibleRows.some((row, i) => row !== card.eligibleRows[i]) ||
+      known.rarity !== card.rarity ||
+      known.name !== card.name ||
+      card.abilities.length !== known.abilities.length ||
+      !known.abilities.every((ability, i) => ability === card.abilities[i])
+    )
+      return false;
   }
   return (
     cards.filter((c) => c.type === "unit").length >= 22 &&

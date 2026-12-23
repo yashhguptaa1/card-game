@@ -28,3 +28,5 @@
   exceptions individually.
 
 Milestone 1 adopts winner-opens and alternates after ties. Two rows and the prototype round draws continue until milestones 2 and 3 respectively. Validate card definitions against a private starter catalogue. Announce turn status separately from the visual countdown.
+
+Milestone 2 distributes existing units cyclically across Melee, Ranged and Siege while preserving IDs and powers. Placement is stored on played units. Multi-row units require an explicit eligible row. Inspection leaves the turn clock running.

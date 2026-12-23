@@ -1,4 +1,4 @@
-﻿import type { Card } from "../cards";
+import type { Card } from "../cards";
 import type { Action, Side } from "../game-engine";
 export function choose(
   side: Side,
@@ -13,5 +13,11 @@ export function choose(
   if (!moves.length || (lead > 0 && opponentPassed) || lead >= 10)
     return { side, turn, kind: "pass" };
   const move = moves.find((c) => lead + c.power > 0) ?? moves[moves.length - 1];
-  return { side, turn, kind: "play", index: move.index };
+  return {
+    side,
+    turn,
+    kind: "play",
+    index: move.index,
+    row: hand[move.index].eligibleRows[0],
+  };
 }

@@ -1,4 +1,4 @@
-import { deck, type Card } from "../cards";
+import { deck, type Row, type Card } from "../cards";
 export type Side = 0 | 1;
 export const other = (s: Side): Side => (s === 0 ? 1 : 0);
 export const total = (cards: Card[]) =>
@@ -6,7 +6,7 @@ export const total = (cards: Card[]) =>
 export type Player = {
   pile: Card[];
   hand: Card[];
-  board: Card[];
+  board: (Card & { row: Row })[];
   discard: Card[];
   wins: number;
   passed: boolean;
@@ -21,7 +21,7 @@ export type Match = {
   turn: number;
 };
 export type Action = { side: Side; turn: number } & (
-  { kind: "play"; index: number } | { kind: "pass" | "timeout" }
+  { kind: "play"; index: number; row?: Row } | { kind: "pass" | "timeout" }
 );
 export function start(seed: number, now: number): Match {
   function random() {
@@ -70,8 +70,11 @@ export function act(state: Match, a: Action, now: number) {
   const p = m.players[a.side];
   if (!expired && a.kind === "play") {
     if (!Number.isInteger(a.index) || !p.hand[a.index]) return ignored;
+    const eligible = p.hand[a.index].eligibleRows;
+    const row = a.row ?? (eligible.length === 1 ? eligible[0] : undefined);
+    if (!row || !eligible.includes(row)) return ignored;
     const [card] = p.hand.splice(a.index, 1);
-    p.board.push(card);
+    p.board.push({ ...card, row });
     events.push("played " + card.name);
   } else {
     p.passed = true;

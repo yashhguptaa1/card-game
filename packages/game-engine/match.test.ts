@@ -18,8 +18,8 @@ function step(m: Match, index?: number) {
 test("starter constraints", () => {
   const a = deck(0);
   expect(valid(a) && valid(deck(1))).toBe(true);
-  for (const change of [{id:"unknown"}, {limit:99}, {power:99}]) {
-    expect(valid([{...a[0], ...change}, ...a.slice(1)])).toBe(false);
+  for (const change of [{ id: "unknown" }, { limit: 99 }, { power: 99 }]) {
+    expect(valid([{ ...a[0], ...change }, ...a.slice(1)])).toBe(false);
   }
   expect(valid(a.slice(3))).toBe(false);
   expect(valid([...a, a[0]])).toBe(false);
@@ -94,5 +94,29 @@ test("seeded bot matches finish and conserve cards", () => {
     expect(m.result).not.toBeNull();
     for (const p of m.players)
       expect(p.hand.length + p.discard.length + p.pile.length).toBe(24);
+  }
+});
+
+test("all three rows validate placement and score independently", () => {
+  const m = start(42, 0),
+    side = m.active;
+  const p = m.players[side];
+  p.hand = deck(side);
+  let current = m;
+  for (const row of ["Melee", "Ranged", "Siege"] as const) {
+    const index = current.players[side].hand.findIndex((c) =>
+      c.eligibleRows.includes(row),
+    );
+    const action = { side, turn: current.turn, kind: "play" as const, index };
+    expect(
+      act(current, { ...action, row: row === "Melee" ? "Siege" : "Melee" }, 0)
+        .state,
+    ).toBe(current);
+    const power = current.players[side].hand[index].power;
+    current = act(current, action, 0).state;
+    expect(
+      total(current.players[side].board.filter((c) => c.row === row)),
+    ).toBe(power);
+    if (current.active !== side) current = step(current);
   }
 });
