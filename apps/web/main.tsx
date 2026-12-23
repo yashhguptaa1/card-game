@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import {
   start,
   confirmOpening,
-  leaders,
+  leaderFor,
   leaderOptions,
   act,
   total,
@@ -13,11 +13,17 @@ import {
   type Side,
 } from "../../packages/game-engine";
 import { choose, mulligan, publicField } from "../../packages/bot";
-import { weatherNames, factions, rows, type Card } from "../../packages/cards";
+import { weatherNames, rows, type Card } from "../../packages/cards";
 import "./style.css";
 
-function fresh() {
-  return start(crypto.getRandomValues(new Uint32Array(1))[0], Date.now());
+import { Setup } from "./Setup";
+type Decks = [Card[], Card[]];
+function fresh(decks: Decks) {
+  return start(
+    crypto.getRandomValues(new Uint32Array(1))[0],
+    Date.now(),
+    decks,
+  );
 }
 const icons = { Melee: "⚔", Ranged: "➶", Siege: "♜" };
 const descriptions = {
@@ -41,7 +47,16 @@ function Unit({ card }: { card: Card }) {
   );
 }
 function App() {
-  const [m, set] = useState(fresh);
+  const [decks, play] = useState<Decks | null>(null);
+  return decks ? (
+    <Game decks={decks} exit={() => play(null)} />
+  ) : (
+    <Setup play={play} />
+  );
+}
+function Game({ decks, exit }: { decks: Decks; exit: () => void }) {
+  const [m, set] = useState(() => fresh(decks));
+  const leaders = m.players.map((p) => leaderFor(p.faction));
   const [preview, inspect] = useState<{
     card: Card;
     effective?: number;
@@ -57,7 +72,7 @@ function App() {
   const live = result === null;
   const [selected, select] = useState<number[]>([]);
   const ready = m.phase === "playing" && active === 0;
-  const [leader, setLeader] = useState<string>(leaders[0].id);
+  const leader = you.leader;
   const leaderDialog = React.useRef<HTMLDialogElement>(null);
   const options = leaderOptions(0, you);
   useEffect(() => {
@@ -121,10 +136,10 @@ function App() {
   function field(side: Side) {
     const p = m.players[side];
     return (
-      <section className={side ? "ember" : "aurora"}>
+      <section className={p.faction.toLowerCase()} data-side={side}>
         <div className="player">
           <b>
-            {factions[side]} · {side ? "CPU" : "You"}
+            {p.faction} · {side ? "CPU" : "You"}
           </b>
           <span>
             {"◆".repeat(p.wins)}
@@ -179,32 +194,29 @@ function App() {
           onClick={() => {
             tick(Date.now());
             select([]);
-            setLeader(leaders[0].id);
-            set(fresh());
+
+            set(fresh(decks));
           }}
         >
           Restart
         </button>
+        <button onClick={exit}>Setup</button>
       </header>
       {m.phase === "mulligan" ? (
-        <section className="aurora opening">
+        <section className={you.faction.toLowerCase() + " opening"}>
           <h1>Opening hand</h1>
           <div className="leaders">
-            <label>
-              Aurora leader{" "}
-              <select
-                value={leader}
-                onChange={(e) => setLeader(e.target.value)}
-              >
-                <option value="">Choose leader</option>
-                <option value={leaders[0].id}>Solenne</option>
-              </select>
-            </label>
+            <b>
+              {you.faction} · {leaders[0].name}
+            </b>
             <div>
               {leaders[0].ability} {leaders[0].bonus}
             </div>
             <div>
-              <b>Ember · Cinder</b> {leaders[1].ability} {leaders[1].bonus}
+              <b>
+                {cpu.faction} · {leaders[1].name}
+              </b>{" "}
+              {leaders[1].ability} {leaders[1].bonus}
             </div>
           </div>
           <p>Replace up to two cards before round 1.</p>
@@ -264,7 +276,7 @@ function App() {
               disabled={!ready || !options.length}
               onClick={() => leaderDialog.current?.showModal()}
             >
-              Solenne ·{" "}
+              {leaders[0].name} ·{" "}
               {you.used
                 ? "Used"
                 : you.passed
@@ -275,7 +287,7 @@ function App() {
             </button>
             <details>
               <summary>
-                Cinder ·{" "}
+                {leaders[1].name} ·{" "}
                 {cpu.used
                   ? "Used"
                   : cpu.passed
@@ -284,19 +296,22 @@ function App() {
                       ? "Ready"
                       : "No target"}
               </summary>
-              {leaders.map((l) => (
-                <div key={l.id}>
+              {leaders.map((l, i) => (
+                <div key={i}>
                   <b>{l.name}</b> · {l.ability} {l.bonus}
                 </div>
               ))}
             </details>
           </div>
-          <dialog ref={leaderDialog} aria-label="Solenne targeting">
-            <b>Solenne · Once per match</b>
+          <dialog
+            ref={leaderDialog}
+            aria-label={leaders[0].name + " targeting"}
+          >
+            <b>{leaders[0].name} · Once per match</b>
             <p>{leaders[0].ability}</p>
             {options.map((option) => (
               <button
-                key={option.row}
+                key={option.label}
                 onClick={() =>
                   send({
                     kind: "leader",
@@ -356,7 +371,7 @@ function App() {
             ))}
           </div>
           {live && (
-            <footer className="aurora">
+            <footer className={you.faction.toLowerCase()}>
               <p>
                 Your hand · Tap to inspect{" "}
                 <small>{you.pile.length} in deck</small>
@@ -379,7 +394,7 @@ function App() {
       {preview && (
         <dialog
           ref={dialog}
-          className="aurora"
+          className={you.faction.toLowerCase()}
           aria-label="Card details"
           onClose={() => inspect(null)}
         >

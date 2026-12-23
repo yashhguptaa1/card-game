@@ -33,3 +33,6 @@ Milestone 4 merged. Milestone 5A implements weather, clearing, Horn, global Scor
 Milestone 5A merged. Milestone 5B adds Spy, Medic and Muster with ownership tracking, deterministic draws and mobile targeting. Pending review.
 
 Milestone 5B merged. Milestone 6 implements Aurora and Ember leaders, once-per-match activation, faction bonuses and portrait controls. Pending review.
+
+## Milestone 7 review
+Milestone 6 merged. Milestone 7 adds local deck management, catalogue filters and independent deck choices for both sides. Aurora and Ember support all four pairings. Two future faction slots need original names, rosters, leaders, row distributions and independently tested bonus rules. Swarm and weather remain candidate themes.
