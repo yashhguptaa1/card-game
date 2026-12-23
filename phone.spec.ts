@@ -2,7 +2,10 @@ import { test, expect } from "@playwright/test";
 test("phone match and restart", async ({ page }) => {
   await page.goto("/");
   await page.getByText("Confirm").tap();
-  const card = page.locator(".card").filter({ hasNotText: "Special" }).first();
+  const card = page
+    .locator(".card")
+    .filter({ hasNotText: /Special|Luma|Nyra/ })
+    .first();
   await expect(card).toBeEnabled();
   await expect(page.locator(".lane")).toHaveCount(6);
   await card.tap();
@@ -121,4 +124,38 @@ test("cancel Horn while time runs and target a friendly row", async ({
   await page.getByText("Double Melee").tap();
   await expect(page.locator(".aurora .lane").first()).toContainText("Horn");
   await expect(page.locator(".card")).toHaveCount(9);
+});
+
+test("Spy draw, Muster and Medic selection on a phone", async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    Object.defineProperty(crypto, "getRandomValues", {
+      value: (a: Uint32Array) => {
+        a[0] = 17;
+        return a;
+      },
+    });
+  });
+  await page.goto("/");
+  await page.getByText("Confirm").tap();
+  const inspect = async (name: string) => {
+    await expect(page.locator("aside button")).toBeEnabled();
+    await page.locator(".card").filter({ hasText: name }).first().tap();
+  };
+  await inspect("Luma");
+  await page.getByText("Play to Ranged").tap();
+  await expect(page.locator(".notices")).toContainText("Drew 2");
+  await expect(page.locator(".card")).toHaveCount(11);
+  await inspect("Nyra");
+  await page.getByText("Play to Siege").tap();
+  await expect(page.locator(".notices")).toContainText("Summoned");
+  await page.locator("aside button").tap();
+  await inspect("Yuna");
+  const option = page.getByRole("button", { name: /Revive Luma/ }).first();
+  await expect(option).toBeVisible();
+  await page.getByText("Close").tap();
+  await inspect("Yuna");
+  await page.clock.fastForward(61000);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.locator(".notices")).toContainText("timed out");
 });

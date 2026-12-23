@@ -26,8 +26,12 @@ export type Card = {
   rarity: "common" | "rare" | "epic" | "legendary";
   limit: number;
   hero: boolean;
+  instanceId?: string;
+  musterGroup?: string;
   bondGroup?: string;
-  abilities: ("Tight Bond" | "Morale Boost" | "Agile")[];
+  abilities: (
+    "Spy" | "Medic" | "Muster" | "Tight Bond" | "Morale Boost" | "Agile"
+  )[];
 };
 const names = [
   "Mira Sora Nyra Kiri Luma Nami Eira Yuna Senna Iona",
@@ -47,14 +51,22 @@ export function deck(side: 0 | 1): Card[] {
       hero: i === 9,
       bondGroup:
         i === 5 ? ["aurora-battery", "ember-battery"][side] : undefined,
+      musterGroup:
+        i === 2 ? ["aurora-scouts", "ember-scouts"][side] : undefined,
       abilities:
-        i === 5
-          ? ["Tight Bond"]
-          : i === 3
-            ? ["Morale Boost"]
-            : i === 1
-              ? ["Agile"]
-              : [],
+        i === 2
+          ? ["Muster"]
+          : i === 4
+            ? ["Spy"]
+            : i === 7
+              ? ["Medic"]
+              : i === 5
+                ? ["Tight Bond"]
+                : i === 3
+                  ? ["Morale Boost"]
+                  : i === 1
+                    ? ["Agile"]
+                    : [],
       faction: i >= 10 ? "Neutral" : factions[side],
       type: "unit",
       eligibleRows: i === 1 ? ["Melee", "Ranged"] : [rows[i % rows.length]],
@@ -62,7 +74,7 @@ export function deck(side: 0 | 1): Card[] {
     };
     return Array<Card>(limit).fill(card);
   });
-  return units.concat(
+  const cards = units.concat(
     specials.map((special, i): Card => ({
       id: ["frost", "fog", "rain", "clear", "horn", "scorch", "decoy"][i],
       name: special,
@@ -77,6 +89,10 @@ export function deck(side: 0 | 1): Card[] {
       faction: "Neutral",
     })),
   );
+  return cards.map((card, index) => ({
+    ...card,
+    instanceId: side + "-" + index,
+  }));
 }
 const catalogue = new Map(
   [...deck(0), ...deck(1)].map((card) => [card.id, card]),
@@ -94,6 +110,7 @@ export function valid(cards: unknown): cards is Card[] {
       known.limit !== card.limit ||
       known.faction !== card.faction ||
       known.hero !== card.hero ||
+      known.musterGroup !== card.musterGroup ||
       known.bondGroup !== card.bondGroup ||
       known.power !== card.power ||
       !Array.isArray(card.eligibleRows) ||

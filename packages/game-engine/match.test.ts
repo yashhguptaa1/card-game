@@ -4,13 +4,14 @@ import {
   confirmOpening,
   act,
   total,
+  choices,
   strength,
   ordinaryTarget,
   other,
   type Match,
 } from "./index";
 import { deck, valid } from "../cards";
-import { choose, mulligan } from "../bot";
+import { choose, mulligan, publicField } from "../bot";
 function start(seed: number, now: number) {
   const m = deal(seed, now);
   return confirmOpening(
@@ -96,7 +97,9 @@ test("ties alternate and end in a draw", () => {
 });
 test("last card automatically passes", () => {
   let m = step(start(3, 0));
-  m.players[m.active].hand = deck(m.active).slice(0, 10);
+  m.players[m.active].hand = deck(m.active)
+    .filter((c) => !c.musterGroup && !c.abilities.includes("Spy"))
+    .slice(0, 10);
   for (let i = 0; i < 10; i++) m = step(m, 0);
   expect(m.history).toHaveLength(1);
 });
@@ -116,10 +119,20 @@ test("seeded bot matches finish and conserve cards", () => {
           total(p.board, p) - total(q.board, q),
           q.passed,
           p,
-          q,
+          publicField(q),
         ),
         0,
       ).state;
+      const ids = next.players.flatMap((player) =>
+        [
+          ...player.board,
+          ...player.hand,
+          ...player.pile,
+          ...player.discard,
+        ].map((c) => c.instanceId),
+      );
+      expect(ids).toHaveLength(62);
+      expect(new Set(ids).size).toBe(62);
       expect(next.turn).toBe(m.turn + 1);
       m = next;
     }
@@ -137,7 +150,10 @@ test("all three rows validate placement and score independently", () => {
   let current = m;
   for (const row of ["Melee", "Ranged", "Siege"] as const) {
     const index = current.players[side].hand.findIndex(
-      (c) => c.eligibleRows.length === 1 && c.eligibleRows.includes(row),
+      (c) =>
+        !c.abilities.length &&
+        c.eligibleRows.length === 1 &&
+        c.eligibleRows.includes(row),
     );
     const action = { side, turn: current.turn, kind: "play" as const, index };
     expect(
@@ -199,6 +215,13 @@ test("reject invalid, stale and unavailable swaps", () => {
 });
 test("split rounds carry both hands into round three", () => {
   const m = start(4, 0);
+  m.players.forEach((p) =>
+    p.hand.sort(
+      (a, b) =>
+        Number(b.type === "unit" && !b.abilities.length) -
+        Number(a.type === "unit" && !a.abilities.length),
+    ),
+  );
   const second = step(step(step(m, 0)));
   expect(second.players[m.active].hand).toEqual(
     m.players[m.active].hand.slice(1),
@@ -373,4 +396,94 @@ test("rejects malformed decks and entries before reading card fields", () => {
     expect(valid(value)).toBe(false);
     expect(valid([value, ...rest])).toBe(false);
   }
+});
+
+test.each([0, 1, 2])("Spy draws available cards from pile size %i", (size) => {
+  const m = scenario(),
+    p = m.players[0];
+  p.pile = p.pile.slice(0, size);
+  const next = cast(m, "luma");
+  expect(next.players[1].board[0]).toMatchObject({
+    owner: 0,
+    id: "luma",
+    row: "Ranged",
+  });
+  expect(next.players[0].hand.length).toBe(p.hand.length - 1 + size);
+  expect(step(next).players[0].discard[0].id).toBe("luma");
+});
+test("Spy ownership survives enemy Decoy or Scorch", () => {
+  const m = scenario();
+  m.players[1].passed = false;
+  m.players[1].hand = deck(1);
+  const spy = cast(m, "luma");
+  for (const [index, target, zone] of [
+    [30, 0, "hand"],
+    [29, undefined, "discard"],
+  ] as const) {
+    const n = act(
+      spy,
+      { side: 1, turn: spy.turn, kind: "play", index, target },
+      1,
+    ).state;
+    expect(n.players[0][zone].at(-1)?.instanceId).toBe("0-11");
+    expect(n.players[1].board.some((c) => c.id === "luma")).toBe(false);
+  }
+});
+test("Medic validates a full chain, revives another Medic and resolves Spy once", () => {
+  const m = scenario(),
+    p = m.players[0],
+    cards = deck(0);
+  p.hand = [cards[17], cards[0]];
+  p.discard = [cards[18], cards[11], cards[21], cards[29]];
+  const options = choices(p.hand[0], p);
+  expect(options).toHaveLength(2);
+  const play = {
+    side: 0 as const,
+    turn: m.turn,
+    kind: "play" as const,
+    index: 0,
+  };
+  for (const revival of [undefined, "bad", "[]"])
+    expect(act(m, { ...play, revival }, 0).state).toBe(m);
+  const next = act(
+    m,
+    { ...play, revival: options.find((c) => c.chain?.length === 2)!.revival },
+    0,
+  ).state;
+  expect(next.players[0].board).toHaveLength(2);
+  expect(next.players[1].board[0].id).toBe("luma");
+  expect(next.players[0].discard).toEqual(
+    cards.filter((c) => c.hero || c.id === "scorch"),
+  );
+  expect(next.players[0].hand).toHaveLength(3);
+  p.discard = [];
+  expect(step(m, 0).players[0].board).toHaveLength(1);
+});
+test("revived Muster pulls each matching copy exactly once and shuffles reproducibly", () => {
+  const m = scenario(),
+    p = m.players[0],
+    cards = deck(0);
+  p.hand = [cards[17], cards[6], cards[0]];
+  p.discard = [cards[7]];
+  p.pile = [cards[8], ...cards.slice(9, 15)];
+  const play = {
+    side: 0 as const,
+    turn: m.turn,
+    kind: "play" as const,
+    index: 0,
+    revival: choices(p.hand[0], p)[0].revival,
+  };
+  const next = act(m, play, 0).state;
+  expect(next).toEqual(act(m, play, 0).state);
+  const after = next.players[0];
+  expect(after.board.map((c) => c.instanceId).sort()).toEqual([
+    "0-17",
+    "0-6",
+    "0-7",
+    "0-8",
+  ]);
+  expect(after.hand).toEqual([cards[0]]);
+  expect(after.pile).toHaveLength(6);
+  expect(after.pile).not.toEqual(cards.slice(9, 15));
+  expect(act(m, play, 60000).state.players[0].hand).toEqual(p.hand);
 });

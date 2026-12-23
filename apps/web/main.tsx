@@ -10,7 +10,7 @@ import {
   type Action,
   type Side,
 } from "../../packages/game-engine";
-import { choose, mulligan } from "../../packages/bot";
+import { choose, mulligan, publicField } from "../../packages/bot";
 import { weatherNames, factions, rows, type Card } from "../../packages/cards";
 import "./style.css";
 
@@ -75,10 +75,14 @@ function App() {
     set((prev) => (prev === m ? act(prev, a, time).state : prev));
   }
   useEffect(() => {
-    if (deadline === null) return;
+    if (deadline === null) {
+      dialog.current?.close();
+      return;
+    }
     if (active === 1) dialog.current?.close();
     const timer = setInterval(() => {
       tick(Date.now());
+      if (Date.now() >= deadline) dialog.current?.close();
       if (Date.now() >= deadline) send({ side: active, turn, kind: "timeout" });
     }, 200);
     const bot =
@@ -93,7 +97,7 @@ function App() {
                   total(cpu.board, cpu) - total(you.board, you),
                   you.passed,
                   cpu,
-                  you,
+                  publicField(you),
                 ),
               ),
             700,
@@ -146,6 +150,7 @@ function App() {
                     }
                   >
                     {card.hero ? "★ " : ""}
+                    {card.owner !== undefined ? "Spy · " : ""}
                     {card.name} <b>{strength(cards, i, p)}</b>
                   </button>
                 ))}
@@ -256,6 +261,11 @@ function App() {
             )}
           </aside>
           {field(0)}
+          <div className="notices" aria-live="polite">
+            {m.notices.map((message, i) => (
+              <div key={i}>{message}</div>
+            ))}
+          </div>
           {live && (
             <footer className="aurora">
               <p>
@@ -310,6 +320,11 @@ function App() {
                     .map(
                       (a) =>
                         ({
+                          Spy: "Spy · Play on the opposing row. Draw up to two cards. Decoy returns this Spy to its owner.",
+                          Medic:
+                            "Medic · Revive a discarded non-Hero and resolve its ability. Choose a full sequence below.",
+                          Muster:
+                            "Muster · Summon matching units from hand and deck, then shuffle.",
                           Agile: "Agile · Choose one of the listed rows.",
                           "Tight Bond":
                             "Tight Bond · Multiply strength by matching units in this row.",
@@ -322,25 +337,28 @@ function App() {
           </p>
           {preview.index !== undefined &&
             preview.card.id === you.hand[preview.index]?.id &&
-            choices(preview.card, you).map(({ row, target, label }) => (
-              <button
-                key={label}
-                disabled={!ready}
-                onClick={() => {
-                  send({
-                    side: 0,
-                    turn,
-                    kind: "play",
-                    index: preview.index!,
-                    target,
-                    row,
-                  });
-                  dialog.current?.close();
-                }}
-              >
-                {label}
-              </button>
-            ))}
+            choices(preview.card, you).map(
+              ({ row, target, label, revival }) => (
+                <button
+                  key={label}
+                  disabled={!ready}
+                  onClick={() => {
+                    send({
+                      side: 0,
+                      turn,
+                      kind: "play",
+                      index: preview.index!,
+                      target,
+                      revival,
+                      row,
+                    });
+                    dialog.current?.close();
+                  }}
+                >
+                  {label}
+                </button>
+              ),
+            )}
           {preview.index !== undefined &&
             !choices(preview.card, you).length && <p>No eligible targets</p>}
           <button onClick={() => dialog.current?.close()}>Close</button>
