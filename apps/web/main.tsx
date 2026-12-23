@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import {
   start,
   confirmOpening,
+  leaders,
+  leaderOptions,
   act,
   total,
   strength,
@@ -55,15 +57,23 @@ function App() {
   const live = result === null;
   const [selected, select] = useState<number[]>([]);
   const ready = m.phase === "playing" && active === 0;
+  const [leader, setLeader] = useState<string>(leaders[0].id);
+  const leaderDialog = React.useRef<HTMLDialogElement>(null);
+  const options = leaderOptions(0, you);
+  useEffect(() => {
+    leaderDialog.current?.close();
+  }, [m]);
   function confirm() {
+    if (leader !== leaders[0].id) return;
     const time = Date.now();
-    const human = confirmOpening(m, 0, selected, m.seed, time);
+    const human = confirmOpening(m, 0, selected, m.seed, time, leader);
     const game = confirmOpening(
       human,
       1,
       mulligan(cpu.hand, cpu.pile.length),
       m.seed,
       time,
+      leaders[1].id,
     );
     set((prev) => (prev === m ? game : prev));
     tick(time);
@@ -169,6 +179,7 @@ function App() {
           onClick={() => {
             tick(Date.now());
             select([]);
+            setLeader(leaders[0].id);
             set(fresh());
           }}
         >
@@ -178,6 +189,24 @@ function App() {
       {m.phase === "mulligan" ? (
         <section className="aurora opening">
           <h1>Opening hand</h1>
+          <div className="leaders">
+            <label>
+              Aurora leader{" "}
+              <select
+                value={leader}
+                onChange={(e) => setLeader(e.target.value)}
+              >
+                <option value="">Choose leader</option>
+                <option value={leaders[0].id}>Solenne</option>
+              </select>
+            </label>
+            <div>
+              {leaders[0].ability} {leaders[0].bonus}
+            </div>
+            <div>
+              <b>Ember · Cinder</b> {leaders[1].ability} {leaders[1].bonus}
+            </div>
+          </div>
           <p>Replace up to two cards before round 1.</p>
           <div className="deal">
             {you.hand.map((card, i) => {
@@ -212,7 +241,9 @@ function App() {
             <span role="status">
               {2 - selected.length} replacements remaining
             </span>
-            <button onClick={confirm}>Confirm</button>
+            <button disabled={!leader} onClick={confirm}>
+              Confirm
+            </button>
           </p>
         </section>
       ) : (
@@ -228,6 +259,64 @@ function App() {
               ))}
             </small>
           </div>
+          <div className="command">
+            <button
+              disabled={!ready || !options.length}
+              onClick={() => leaderDialog.current?.showModal()}
+            >
+              Solenne ·{" "}
+              {you.used
+                ? "Used"
+                : you.passed
+                  ? "Passed"
+                  : options.length
+                    ? "Ready"
+                    : "No target"}
+            </button>
+            <details>
+              <summary>
+                Cinder ·{" "}
+                {cpu.used
+                  ? "Used"
+                  : cpu.passed
+                    ? "Passed"
+                    : leaderOptions(1, cpu).length
+                      ? "Ready"
+                      : "No target"}
+              </summary>
+              {leaders.map((l) => (
+                <div key={l.id}>
+                  <b>{l.name}</b> · {l.ability} {l.bonus}
+                </div>
+              ))}
+            </details>
+          </div>
+          <dialog ref={leaderDialog} aria-label="Solenne targeting">
+            <b>Solenne · Once per match</b>
+            <p>{leaders[0].ability}</p>
+            {options.map((option) => (
+              <button
+                key={option.row}
+                onClick={() =>
+                  send({
+                    kind: "leader",
+                    side: 0,
+                    turn,
+                    leader: you.leader,
+                    row: option.row,
+                  })
+                }
+              >
+                {option.label}
+              </button>
+            ))}
+            <button onClick={() => leaderDialog.current?.close()}>
+              Cancel
+            </button>
+          </dialog>
+          {m.bonuses.length > 0 && (
+            <small role="status">{m.bonuses.join(" · ")}</small>
+          )}
           {field(1)}
           <aside>
             {live ? (

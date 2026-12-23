@@ -1,6 +1,9 @@
 import type { Card } from "../cards";
 import {
   total,
+  leaderOptions,
+  retainable,
+  type Player,
   choices,
   resolve,
   deploy,
@@ -26,7 +29,7 @@ export function choose(
   hand: Card[],
   lead: number,
   opponentPassed: boolean,
-  own: Field & { pile?: Card[]; discard?: Card[] },
+  own: Field & Partial<Player>,
   enemy: Field,
 ): Action {
   const clone = (f: Field) => ({
@@ -34,6 +37,18 @@ export function choose(
     weather: [...f.weather],
     horns: [...f.horns],
   });
+  const bonus = (field: Field, margin: number) => {
+    if (side === 0)
+      return margin > 0 && own.pile?.length && own.wins === 0 ? 2 : 0;
+    const pool = field.board.filter(retainable);
+    return pool.length && !(margin > 0 && own.wins === 1)
+      ? (pool.reduce((sum, c) => sum + c.power, 0) / pool.length) * 0.3
+      : 0;
+  };
+  const score = (a: Field, b: Field) => {
+    const margin = total(a.board, a) - total(b.board, b);
+    return margin - lead + bonus(a, margin) - bonus(own, lead);
+  };
   const moves = hand
     .flatMap((card, index) =>
       choices(card, own).map((choice) => {
@@ -50,14 +65,44 @@ export function choose(
         return {
           index,
           ...choice,
-          power: total(a.board, a) - total(b.board, b) - lead + advantage * 4,
+          power: score(a, b) + advantage * 4,
         };
       }),
     )
     .filter((move) => move.power > 0)
     .sort((a, b) => b.power - a.power);
-  if (!moves.length || (lead > 0 && opponentPassed) || lead >= 10)
-    return { side, turn, kind: "pass" };
+  if (lead > 0 && opponentPassed) return { side, turn, kind: "pass" };
+  if (own.leader) {
+    let best = moves[0]?.power ?? 0;
+    let activation: Action | undefined;
+    for (const option of leaderOptions(side, {
+      ...own,
+      leader: own.leader,
+      used: !!own.used,
+      passed: !!own.passed,
+    })) {
+      const a = clone(own),
+        b = clone(enemy);
+      if (option.row) a.horns.push(option.row);
+      else {
+        a.weather = [];
+        b.weather = [];
+      }
+      const gain = score(a, b);
+      if (gain > 0 && gain + 2 > best) {
+        best = gain + 2;
+        activation = {
+          kind: "leader",
+          side,
+          turn,
+          leader: own.leader,
+          row: option.row,
+        };
+      }
+    }
+    if (activation) return activation;
+  }
+  if (!moves.length || lead >= 10) return { side, turn, kind: "pass" };
   const move = moves[0];
   return {
     side,

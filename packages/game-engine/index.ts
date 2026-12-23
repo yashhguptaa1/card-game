@@ -30,7 +30,25 @@ export function strength(board: Unit[], index: number, field?: Field) {
 }
 export const total = (board: Unit[], field?: Field) =>
   board.reduce((sum, _, i) => sum + strength(board, i, field), 0);
+export const leaders = [
+  {
+    id: "solenne",
+    name: "Solenne",
+    ability: "Double one friendly row with a non-Hero unit and no Horn.",
+    bonus: "Draw one after an outright win if the match continues.",
+  },
+  {
+    id: "cinder",
+    name: "Cinder",
+    ability: "Clear all active weather on both sides.",
+    bonus:
+      "Keep one random eligible Ember unit between rounds, even after a tie or loss.",
+  },
+] as const;
+export type LeaderId = (typeof leaders)[number]["id"];
 export type Player = Field & {
+  leader: LeaderId;
+  used: boolean;
   pile: Card[];
   hand: Card[];
 
@@ -47,6 +65,7 @@ export type Match = {
   seed: number;
   deadline: number | null;
   notices: string[];
+  bonuses: string[];
   history: [number, number][];
   result: Side | "draw" | null;
   turn: number;
@@ -59,6 +78,7 @@ export type Action = { side: Side; turn: number } & (
       target?: number;
       row?: Row;
     }
+  | { kind: "leader"; leader: LeaderId; row?: Row }
   | { kind: "pass" | "timeout" }
 );
 export function start(seed: number, now: number): Match {
@@ -73,6 +93,8 @@ export function start(seed: number, now: number): Match {
       [pile[i], pile[j]] = [pile[j], pile[i]];
     }
     return {
+      leader: leaders[side].id,
+      used: false,
       pile,
       hand: pile.splice(0, 10),
       board: [],
@@ -94,6 +116,7 @@ export function start(seed: number, now: number): Match {
     confirmed: [false, false],
     seed,
     notices: [],
+    bonuses: [],
     history: [],
     result: null,
     turn: 0,
@@ -105,8 +128,10 @@ export function confirmOpening(
   indices: number[],
   seed: number,
   now: number,
+  leader: LeaderId = leaders[side]?.id,
 ): Match {
   if (
+    leader !== leaders[side]?.id ||
     state.phase !== "mulligan" ||
     state.seed !== seed ||
     state.confirmed[side] !== false
@@ -135,6 +160,7 @@ export function confirmOpening(
       [player.pile[i], player.pile[j]] = [player.pile[j], player.pile[i]];
     }
   }
+  player.leader = leader;
   next.confirmed[side] = true;
   if (next.confirmed.every(Boolean)) {
     next.phase = "playing";
@@ -308,6 +334,39 @@ export function deploy(
     }
   }
 }
+export function leaderOptions(
+  side: Side,
+  p: Pick<Player, "leader" | "used" | "passed" | "board" | "horns" | "weather">,
+): Choice[] {
+  if (p.used || p.passed || p.leader !== leaders[side].id) return [];
+  if (side === 1) return p.weather.length ? [{ label: "Clear weather" }] : [];
+  return rows
+    .filter(
+      (row) =>
+        !p.horns.includes(row) &&
+        p.board.some((c) => c.row === row && ordinaryTarget(c)),
+    )
+    .map((row) => ({ row, label: "Double " + row }));
+}
+export function retainable(unit: Unit) {
+  return ordinaryTarget(unit) && (unit.owner === undefined || unit.owner === 1);
+}
+function betweenRounds(m: Match, auroraWon: boolean) {
+  const [aurora, ember] = m.players;
+  const bonuses: string[] = [];
+  if (auroraWon && aurora.pile.length) {
+    aurora.hand.push(aurora.pile.shift()!);
+    bonuses.push("Aurora drew 1");
+  }
+  const pool = ember.board.filter(retainable);
+  let random = m.seed;
+  for (let i = 0; i < m.history.length; i++)
+    random = (Math.imul(random, 1664525) + 1013904223) >>> 0;
+  const kept = pool[Math.floor((random / 4294967296) * pool.length)];
+  if (kept) bonuses.push("Ember kept " + kept.name);
+  m.bonuses = bonuses;
+  return kept;
+}
 export function act(state: Match, a: Action, now: number) {
   const events: string[] = [];
   const ignored = { state, events };
@@ -321,7 +380,15 @@ export function act(state: Match, a: Action, now: number) {
   if (!expired && a.kind === "timeout") return ignored;
   const m = structuredClone(state);
   const p = m.players[a.side];
-  if (!expired && a.kind === "play") {
+  if (p.passed) return ignored;
+  if (!expired && a.kind === "leader") {
+    const option = leaderOptions(a.side, p).find((c) => c.row === a.row);
+    if (!option || a.leader !== p.leader) return ignored;
+    if (option.row) p.horns.push(option.row);
+    else for (const player of m.players) player.weather = [];
+    p.used = true;
+    events.push(leaders[a.side].name + " · " + option.label);
+  } else if (!expired && a.kind === "play") {
     if (!Number.isInteger(a.index) || !p.hand[a.index]) return ignored;
     const card = p.hand[a.index];
     const row =
@@ -361,6 +428,7 @@ export function act(state: Match, a: Action, now: number) {
     for (const player of m.players) {
       if (
         !player.passed &&
+        !leaderOptions(player === left ? 0 : 1, player).length &&
         !player.hand.some((card) => choices(card, player).length)
       ) {
         player.passed = true;
@@ -378,8 +446,16 @@ export function act(state: Match, a: Action, now: number) {
     events.push("round ended");
     if (x >= y) left.wins++;
     if (y >= x) right.wins++;
+    const finished = left.wins >= 2 || right.wins >= 2;
+    m.bonuses = [];
+    const retained = finished ? undefined : betweenRounds(m, x > y);
+    events.push(...m.bonuses);
     for (const player of m.players)
       for (const unit of player.board.splice(0)) {
+        if (unit === retained) {
+          player.board.push(unit);
+          continue;
+        }
         (unit.owner === undefined
           ? player
           : m.players[unit.owner]
@@ -389,7 +465,7 @@ export function act(state: Match, a: Action, now: number) {
       player.weather = [];
       player.horns = [];
     }
-    if (left.wins >= 2 || right.wins >= 2) {
+    if (finished) {
       m.result =
         left.wins === right.wins ? "draw" : left.wins > right.wins ? 0 : 1;
       m.phase = "finished";

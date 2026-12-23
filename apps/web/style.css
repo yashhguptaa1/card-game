@@ -194,3 +194,7 @@ footer .card{min-width:90px}
 
 .notices{font-size:12px;color:#fde4ac;line-height:1.35;margin:4px 0;overflow-wrap:anywhere}
 dialog button{max-width:100%;white-space:normal}
+
+.leaders,.command{font-size:13px;line-height:1.4}.leaders div{margin-top:5px}.leaders select{background:#153741;color:white;padding:7px;border-radius:6px}
+.command{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:4px}.command button{font-size:13px;padding:6px 10px;min-height:38px;color:#8ce5d9;white-space:nowrap}.command summary{cursor:pointer;color:#ffbe98}.command details[open]{max-width:60%}
+@media(max-height:850px){.lane{height:45px}.player{height:35px}header{height:48px}.round{margin:3px 0}}
