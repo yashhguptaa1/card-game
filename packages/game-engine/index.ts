@@ -1,4 +1,13 @@
-import { deck, rows, weatherNames, type Row, type Card } from "../cards";
+import {
+  deck,
+  valid,
+  factionOf,
+  type Faction,
+  rows,
+  weatherNames,
+  type Row,
+  type Card,
+} from "../cards";
 export type Side = 0 | 1;
 export const other = (s: Side): Side => (s === 0 ? 1 : 0);
 export type Unit = Card & { row: Row; owner?: Side };
@@ -32,12 +41,14 @@ export const total = (board: Unit[], field?: Field) =>
   board.reduce((sum, _, i) => sum + strength(board, i, field), 0);
 export const leaders = [
   {
+    faction: "Aurora",
     id: "solenne",
     name: "Solenne",
     ability: "Double one friendly row with a non-Hero unit and no Horn.",
     bonus: "Draw one after an outright win if the match continues.",
   },
   {
+    faction: "Ember",
     id: "cinder",
     name: "Cinder",
     ability: "Clear all active weather on both sides.",
@@ -45,8 +56,14 @@ export const leaders = [
       "Keep one random eligible Ember unit between rounds, even after a tie or loss.",
   },
 ] as const;
+export function leaderFor(faction: Faction) {
+  const leader = leaders.find((l) => l.faction === faction);
+  if (!leader) throw new Error("Unknown faction");
+  return leader;
+}
 export type LeaderId = (typeof leaders)[number]["id"];
 export type Player = Field & {
+  faction: Faction;
   leader: LeaderId;
   used: boolean;
   pile: Card[];
@@ -81,19 +98,30 @@ export type Action = { side: Side; turn: number } & (
   | { kind: "leader"; leader: LeaderId; row?: Row }
   | { kind: "pass" | "timeout" }
 );
-export function start(seed: number, now: number): Match {
+export function start(
+  seed: number,
+  now: number,
+  decks: [Card[], Card[]] = [deck(0), deck(1)],
+): Match {
   function random() {
     seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
     return seed / 4294967296;
   }
   function player(side: Side): Player {
-    const pile = deck(side);
+    const source = decks[side];
+    if (!valid(source)) throw new Error("Invalid deck for side " + side);
+    const faction = factionOf(source);
+    const pile = structuredClone(source).map((card, i) => ({
+      ...card,
+      instanceId: side + "-" + i,
+    }));
     for (let i = pile.length - 1; i > 0; i--) {
       const j = Math.floor(random() * (i + 1));
       [pile[i], pile[j]] = [pile[j], pile[i]];
     }
     return {
-      leader: leaders[side].id,
+      faction,
+      leader: leaderFor(faction).id,
       used: false,
       pile,
       hand: pile.splice(0, 10),
@@ -128,10 +156,10 @@ export function confirmOpening(
   indices: number[],
   seed: number,
   now: number,
-  leader: LeaderId = leaders[side]?.id,
+  leader: LeaderId = state.players[side]?.leader,
 ): Match {
   if (
-    leader !== leaders[side]?.id ||
+    leader !== state.players[side]?.leader ||
     state.phase !== "mulligan" ||
     state.seed !== seed ||
     state.confirmed[side] !== false
@@ -336,10 +364,14 @@ export function deploy(
 }
 export function leaderOptions(
   side: Side,
-  p: Pick<Player, "leader" | "used" | "passed" | "board" | "horns" | "weather">,
+  p: Pick<
+    Player,
+    "faction" | "leader" | "used" | "passed" | "board" | "horns" | "weather"
+  >,
 ): Choice[] {
-  if (p.used || p.passed || p.leader !== leaders[side].id) return [];
-  if (side === 1) return p.weather.length ? [{ label: "Clear weather" }] : [];
+  if (p.used || p.passed || p.leader !== leaderFor(p.faction).id) return [];
+  if (p.leader === "cinder")
+    return p.weather.length ? [{ label: "Clear weather" }] : [];
   return rows
     .filter(
       (row) =>
@@ -348,23 +380,36 @@ export function leaderOptions(
     )
     .map((row) => ({ row, label: "Double " + row }));
 }
-export function retainable(unit: Unit) {
-  return ordinaryTarget(unit) && (unit.owner === undefined || unit.owner === 1);
+export function retainable(unit: Unit, side: Side) {
+  return (
+    ordinaryTarget(unit) && (unit.owner === undefined || unit.owner === side)
+  );
 }
-function betweenRounds(m: Match, auroraWon: boolean) {
-  const [aurora, ember] = m.players;
-  const bonuses: string[] = [];
-  if (auroraWon && aurora.pile.length) {
-    aurora.hand.push(aurora.pile.shift()!);
-    bonuses.push("Aurora drew 1");
+function betweenRounds(m: Match, scores: [number, number]) {
+  const kept = new Set<Unit>();
+  for (const side of [0, 1] as const) {
+    const player = m.players[side];
+    const who = (side ? "CPU" : "You") + " · " + player.faction;
+    if (
+      player.faction === "Aurora" &&
+      scores[side] > scores[other(side)] &&
+      player.pile.length
+    ) {
+      player.hand.push(player.pile.shift()!);
+      m.bonuses.push(who + " drew 1");
+    }
+    if (player.faction === "Ember") {
+      const pool = player.board.filter((unit) => retainable(unit, side));
+      let random = m.seed;
+      for (let i = 0; i < m.history.length * 2 + side; i++)
+        random = (Math.imul(random, 1664525) + 1013904223) >>> 0;
+      const unit = pool[Math.floor((random / 4294967296) * pool.length)];
+      if (unit) {
+        kept.add(unit);
+        m.bonuses.push(who + " kept " + unit.name);
+      }
+    }
   }
-  const pool = ember.board.filter(retainable);
-  let random = m.seed;
-  for (let i = 0; i < m.history.length; i++)
-    random = (Math.imul(random, 1664525) + 1013904223) >>> 0;
-  const kept = pool[Math.floor((random / 4294967296) * pool.length)];
-  if (kept) bonuses.push("Ember kept " + kept.name);
-  m.bonuses = bonuses;
   return kept;
 }
 export function act(state: Match, a: Action, now: number) {
@@ -387,7 +432,7 @@ export function act(state: Match, a: Action, now: number) {
     if (option.row) p.horns.push(option.row);
     else for (const player of m.players) player.weather = [];
     p.used = true;
-    events.push(leaders[a.side].name + " · " + option.label);
+    events.push(leaderFor(p.faction).name + " · " + option.label);
   } else if (!expired && a.kind === "play") {
     if (!Number.isInteger(a.index) || !p.hand[a.index]) return ignored;
     const card = p.hand[a.index];
@@ -448,11 +493,11 @@ export function act(state: Match, a: Action, now: number) {
     if (y >= x) right.wins++;
     const finished = left.wins >= 2 || right.wins >= 2;
     m.bonuses = [];
-    const retained = finished ? undefined : betweenRounds(m, x > y);
+    const retained = finished ? undefined : betweenRounds(m, [x, y]);
     events.push(...m.bonuses);
     for (const player of m.players)
       for (const unit of player.board.splice(0)) {
-        if (unit === retained) {
+        if (retained?.has(unit)) {
           player.board.push(unit);
           continue;
         }

@@ -38,9 +38,9 @@ export function choose(
     horns: [...f.horns],
   });
   const bonus = (field: Field, margin: number) => {
-    if (side === 0)
+    if (own.faction === "Aurora")
       return margin > 0 && own.pile?.length && own.wins === 0 ? 2 : 0;
-    const pool = field.board.filter(retainable);
+    const pool = field.board.filter((unit) => retainable(unit, side));
     return pool.length && !(margin > 0 && own.wins === 1)
       ? (pool.reduce((sum, c) => sum + c.power, 0) / pool.length) * 0.3
       : 0;
@@ -72,11 +72,12 @@ export function choose(
     .filter((move) => move.power > 0)
     .sort((a, b) => b.power - a.power);
   if (lead > 0 && opponentPassed) return { side, turn, kind: "pass" };
-  if (own.leader) {
+  if (own.leader && own.faction) {
     let best = moves[0]?.power ?? 0;
     let activation: Action | undefined;
     for (const option of leaderOptions(side, {
       ...own,
+      faction: own.faction,
       leader: own.leader,
       used: !!own.used,
       passed: !!own.passed,

@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 test("phone match and restart", async ({ page }) => {
   await page.goto("/");
+  await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
   const card = page
     .locator(".card")
@@ -35,6 +36,7 @@ test("phone match and restart", async ({ page }) => {
 test("timeout", async ({ page }) => {
   await page.clock.install();
   await page.goto("/");
+  await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
   await expect(page.locator(".card").first()).toBeEnabled();
   await expect(page.getByText("Your turn", { exact: true })).toBeVisible();
@@ -44,6 +46,7 @@ test("timeout", async ({ page }) => {
 
 test("countdown stays outside turn announcements", async ({ page }) => {
   await page.goto("/");
+  await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
   await expect(page.getByRole("timer")).toBeVisible();
   await expect(page.locator("[aria-live] time")).toHaveCount(0);
@@ -51,6 +54,7 @@ test("countdown stays outside turn announcements", async ({ page }) => {
 
 test("inspect select undo restart and confirm two", async ({ page }) => {
   await page.goto("/");
+  await page.getByText("Deal cards").tap();
   const buttons = page.locator("[aria-pressed]");
   await expect(buttons).toHaveCount(10);
   await buttons.first().tap();
@@ -84,6 +88,7 @@ test("Agile placement and effective bond strength", async ({ page }) => {
     });
   });
   await page.goto("/");
+  await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
   await page.locator(".card").filter({ hasText: "Sora" }).first().tap();
   await expect(page.getByRole("button", { name: /Play to/ })).toHaveCount(2);
@@ -112,6 +117,7 @@ test("cancel Horn while time runs and target a friendly row", async ({
     }),
   );
   await page.goto("/");
+  await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
   const horn = page.locator(".card").filter({ hasText: "Horn" });
   await horn.tap();
@@ -137,6 +143,7 @@ test("Spy draw, Muster and Medic selection on a phone", async ({ page }) => {
     });
   });
   await page.goto("/");
+  await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
   const inspect = async (name: string) => {
     await expect(page.locator("aside button")).toBeEnabled();
@@ -176,9 +183,10 @@ for (const timeout of [false, true])
         });
       });
       await page.goto("/");
-      await page.getByRole("combobox").selectOption("");
-      await expect(page.getByText("Confirm")).toBeDisabled();
-      await page.getByRole("combobox").selectOption("solenne");
+      await page.getByLabel("Your leader").selectOption("");
+      await expect(page.getByText("Deal cards")).toBeDisabled();
+      await page.getByLabel("Your leader").selectOption("solenne");
+      await page.getByText("Deal cards").tap();
       await page.getByText("Confirm").tap();
       const leader = page.getByRole("button", { name: /Solenne/ });
       await expect(leader).toBeDisabled();
@@ -205,3 +213,60 @@ for (const timeout of [false, true])
       ).toBe(375);
     },
   );
+
+test("deck builder on portrait", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Deck builder").tap();
+  await page.getByLabel("Search").fill("Mir");
+  await page.getByLabel("Faction").selectOption("Aurora");
+  await page.getByLabel("Rarity").selectOption("common");
+  await page.getByLabel("Row").selectOption("Melee");
+  await page.getByLabel("Ability").selectOption("Standard");
+  await expect(page.locator("article")).toHaveCount(1);
+  await page.locator(".entry").tap();
+  await expect(page.getByRole("dialog")).toContainText("Limit 3");
+  await page.getByText("Close").tap();
+  const remove = page.getByLabel("Remove Mira");
+  await expect(page.getByLabel("Add Mira")).toBeDisabled();
+  for (let i = 0; i < 3; i++) await remove.tap();
+  await expect(page.getByText(/22 minimum/)).toBeVisible();
+  await expect(page.getByText("Save deck")).toBeDisabled();
+  await page.getByLabel("Add Mira").tap();
+  await page.getByLabel("Deck name").fill("Dawn");
+  await page.getByText("Save deck").tap();
+  await expect(page.getByRole("status")).toContainText("Saved Dawn");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    375,
+  );
+  await page.reload();
+  await page.getByText("Deck builder").tap();
+  await page.getByLabel("Load deck").selectOption("2");
+  await expect(page.getByText(/22 units/)).toBeVisible();
+  await page.getByLabel("Deck name").fill("North");
+  await page.getByText("Save changes").tap();
+  await page.getByText("Match setup").tap();
+  await page.getByLabel("CPU deck").selectOption("2");
+  await expect(page.getByLabel("CPU leader")).toHaveValue("solenne");
+  await page.getByText("Deal cards").tap();
+  await page.getByText("Confirm").tap();
+  await expect(page.locator(".player").first()).toContainText("Aurora");
+  await expect(page.locator(".player").first()).toContainText("Deck 19");
+  await page.getByText("Setup", { exact: true }).tap();
+  await page.getByText("Deck builder").tap();
+  await page.getByLabel("Load deck").selectOption("2");
+  page.once("dialog", (d) => d.accept());
+  await page.getByText("Delete").tap();
+  await page.reload();
+  await expect(page.getByLabel("Your deck").locator("option")).toHaveCount(2);
+});
+test("damaged saved library leaves starters playable", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("game-gwent.decks", "{"));
+  await page.goto("/");
+  await expect(page.getByRole("alert")).toBeVisible();
+  await page.getByLabel("Your deck").selectOption("1");
+  await page.getByLabel("CPU deck").selectOption("0");
+  await page.getByText("Deal cards").tap();
+  await page.getByText("Confirm").tap();
+  await expect(page.locator(".player").last()).toContainText("Ember");
+  await expect(page.locator(".command button")).toContainText("Cinder");
+});

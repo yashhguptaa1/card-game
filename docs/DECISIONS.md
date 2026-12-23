@@ -42,3 +42,8 @@ Milestone 5B preserves each 31-card starter and assigns unique copy IDs at deck 
 ## Milestone 6 house rules
 Aurora draws one available card after an outright win only when another round follows. Ember retains one uniformly selected eligible unit after every nonfinal round including losses and ties. The match seed and completed round number determine selection. Only surviving Ember-owned non-Hero units on the Ember board qualify. Exclude Decoys and opposing Spies. Remove weather and Horn, discard other cards to their owners and derive fresh strength without replaying the retained unit. Neither bonus runs after the match ends.
 The single leader per faction is preselected at opening confirmation. A usable leader counts as a legal action even with an empty hand. The CPU estimates retention from average printed strength and values draw opportunities and positive leader score swings. Its one-turn estimates are provisional.
+
+## Milestone 7
+Decks are named, versioned lists of catalogue IDs stored under game-gwent.decks in this browser. Invalid entries are skipped with feedback. Only legal lists can be saved. Loading resolves current definitions, and the engine validates both lists again before shuffling. Each match assigns IDs from side and list position. Faction comes from the non-neutral cards and controls leader eligibility and bonuses. Both sides can choose the same saved list. Each faction currently has one eligible leader.
+
+The Version 1 character-name references still need a reviewed mapping and rights decisions. Catalogue display names, text symbols and artwork slots remain placeholders. Keep existing IDs stable when replacing display names. Development unlocks the complete catalogue.

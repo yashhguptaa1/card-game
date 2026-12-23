@@ -198,3 +198,21 @@ dialog button{max-width:100%;white-space:normal}
 .leaders,.command{font-size:13px;line-height:1.4}.leaders div{margin-top:5px}.leaders select{background:#153741;color:white;padding:7px;border-radius:6px}
 .command{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:4px}.command button{font-size:13px;padding:6px 10px;min-height:38px;color:#8ce5d9;white-space:nowrap}.command summary{cursor:pointer;color:#ffbe98}.command details[open]{max-width:60%}
 @media(max-height:850px){.lane{height:45px}.player{height:35px}header{height:48px}.round{margin:3px 0}}
+
+.workshop{max-width:660px;padding-bottom:36px}
+.workshop h1{font:30px Georgia;color:#ffda94}
+.workshop section{margin:14px 0;padding:16px}
+.workshop label{display:block;text-align:left;font:14px system-ui;color:#b6d6de;margin:6px 0;min-width:0}
+.workshop input,.workshop select{font:16px system-ui;color:#fff;background:#101b2b;border:1px solid #506278;padding:9px;border-radius:8px;width:100%;height:44px;display:block;margin-top:3px}
+.workshop .primary,.tools button:first-child{background:#98e5d8;color:#102537;font-weight:bold}
+.workshop .primary{width:100%}
+.tools,.workshop article{display:flex;align-items:center;gap:6px}.tools{flex-wrap:wrap;margin:10px 0}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.counts{position:sticky;top:0;padding:8px;background:#142538;color:#97e8d7;font-size:14px;border-radius:8px}
+.counts button{float:right;padding:6px 10px}.counts div{min-height:24px;color:#ffda94}
+.workshop article{margin:7px 0}.workshop article button{padding:8px;min-width:42px}
+.workshop .entry{text-align:left;flex:1;overflow-wrap:anywhere}.entry small{display:block}
+.workshop [role=status]{color:#ffda94}
+
+
+@media(max-width:440px){main:not(.workshop) header{font-size:12px;letter-spacing:.05em}main:not(.workshop) header button{padding:7px 10px}}

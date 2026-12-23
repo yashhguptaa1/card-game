@@ -48,3 +48,6 @@ Milestone 5A applies Frost to Melee, Fog to Ranged and Rain to Siege on both sid
 
 ## Milestone 6 leaders
 Solenne (Aurora) activates the existing Horn effect on one friendly row containing an ordinary unit and lacking a Horn. The row doubles eligible strength through round end. A Horn card and Solenne share the same limit. Cinder (Ember) clears active weather on both sides and requires at least one active weather row. Each consumes one turn and becomes unavailable for the rest of the match. Passing blocks activation for the round. Cancelling spends nothing and targeting uses the current 60-second deadline.
+
+## Milestone 7 catalogue
+The builder searches display names and filters faction, rarity, eligible row and ability. Hero, standard units and each special are separately filterable. Both starter lists keep their existing abilities. Lists contain at least 22 units and at most 10 specials with one faction plus neutrals and printed copy limits. Leaders remain separate. In mirrors each player has independent leader usage and retention candidates. A Spy belongs to its original side even when both sides share a faction.

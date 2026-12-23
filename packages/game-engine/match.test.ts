@@ -105,7 +105,17 @@ test("last card automatically passes", () => {
 });
 test("seeded bot matches finish and conserve cards", () => {
   for (let seed = 0; seed < 80; seed++) {
-    let m = start(seed, 0);
+    const first = deal(seed, 0, [
+      deck(seed % 2 === 0 ? 0 : 1),
+      deck(seed % 4 < 2 ? 0 : 1),
+    ]);
+    let m = confirmOpening(
+      confirmOpening(first, 0, [], first.seed, 0),
+      1,
+      [],
+      first.seed,
+      0,
+    );
     while (m.result === null && m.turn < 60) {
       const s = m.active,
         p = m.players[s],

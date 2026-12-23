@@ -1,4 +1,5 @@
 export const factions = ["Aurora", "Ember"] as const;
+export type Faction = (typeof factions)[number];
 export const rows = ["Melee", "Ranged", "Siege"] as const;
 export type Row = (typeof rows)[number];
 export const weatherNames = {
@@ -37,7 +38,11 @@ const names = [
   "Mira Sora Nyra Kiri Luma Nami Eira Yuna Senna Iona",
   "Rhea Asha Kora Tala Fia Zuri Vera Lyra Juno Vela",
 ];
-export function deck(side: 0 | 1): Card[] {
+export function deck(side: 0 | 1) {
+  return starterDeck(factions[side]);
+}
+export function starterDeck(faction: Faction): Card[] {
+  const side = factions.indexOf(faction);
   const units = (names[side] + " Wren Iris").split(" ").flatMap((name, i) => {
     const rarity = (["common", "rare", "epic", "legendary"] as const)[
       Math.floor(i / 3)
@@ -95,14 +100,51 @@ export function deck(side: 0 | 1): Card[] {
   }));
 }
 const catalogue = new Map(
-  [...deck(0), ...deck(1)].map((card) => [card.id, card]),
+  factions.flatMap(starterDeck).map((card) => [card.id, card]),
 );
 
+export function availableCards(): Card[] {
+  return structuredClone([...catalogue.values()]).map(
+    ({ instanceId, ...card }) => card,
+  );
+}
+export function factionOf(cards: Card[]): Faction {
+  const faction = cards.find((c) => c.faction !== "Neutral")?.faction;
+  if (!faction || faction === "Neutral") throw new Error("Choose a faction");
+  return faction;
+}
+export function deckErrors(cards: Card[]) {
+  const errors: string[] = [];
+  const units = cards.filter((c) => c.type === "unit").length;
+  if (units < 22)
+    errors.push("Add " + (22 - units) + " more units (22 minimum).");
+  if (cards.length - units > 10)
+    errors.push("Remove specials above the limit of 10.");
+  const factionsUsed = new Set(
+    cards.map((c) => c.faction).filter((f) => f !== "Neutral"),
+  );
+  if (factionsUsed.size !== 1)
+    errors.push("Choose units from one faction plus Neutral.");
+  const counts = new Map<string, number>();
+  for (const card of cards) {
+    const count = (counts.get(card.id) ?? 0) + 1;
+    counts.set(card.id, count);
+    if (count === card.limit + 1)
+      errors.push(card.name + " exceeds its limit of " + card.limit + ".");
+  }
+  return errors;
+}
 export function valid(cards: unknown): cards is Card[] {
   if (!Array.isArray(cards)) return false;
   for (const card of cards) {
     if (!card || typeof card !== "object" || Array.isArray(card)) return false;
     const known = catalogue.get(card.id);
+    if (
+      Object.keys(card).some(
+        (key) => key !== "instanceId" && (!known || !Object.hasOwn(known, key)),
+      )
+    )
+      return false;
     if (
       !known ||
       known.special !== card.special ||
@@ -124,11 +166,5 @@ export function valid(cards: unknown): cards is Card[] {
     )
       return false;
   }
-  return (
-    cards.filter((c) => c.type === "unit").length >= 22 &&
-    cards.filter((c) => c.type === "special").length <= 10 &&
-    new Set(cards.map((c) => c.faction).filter((f) => f !== "Neutral")).size ===
-      1 &&
-    cards.every((c) => cards.filter((x) => x.id === c.id).length <= c.limit)
-  );
+  return deckErrors(cards).length === 0;
 }

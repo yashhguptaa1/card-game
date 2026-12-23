@@ -11,3 +11,5 @@ Play Aurora against Ember. Tap a card to inspect it and use Replace or Undo to c
 - `npm run e2e` uses installed Microsoft Edge and starts Vite on port 5173. Stop any development server using that port first.
 
 See docs/GAME_RULES.md and docs/DECISIONS.md for prototype rules and assumptions.
+
+In Match setup, select a starter or saved deck for each side. Each deck selects its faction and eligible leader. Deal cards opens the mulligan. To create a deck, open Deck builder, edit a starter or clear its cards, enter a name and save. Load a saved deck to rename it with Save changes, save a copy under another name, or delete it. Saves belong to the current browser and site. Restart deals the same matchup again. Setup returns to deck selection.
