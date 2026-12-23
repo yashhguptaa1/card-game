@@ -82,8 +82,10 @@ const catalogue = new Map(
   [...deck(0), ...deck(1)].map((card) => [card.id, card]),
 );
 
-export function valid(cards: Card[]) {
+export function valid(cards: unknown): cards is Card[] {
+  if (!Array.isArray(cards)) return false;
   for (const card of cards) {
+    if (!card || typeof card !== "object" || Array.isArray(card)) return false;
     const known = catalogue.get(card.id);
     if (
       !known ||
@@ -99,6 +101,7 @@ export function valid(cards: Card[]) {
       known.eligibleRows.some((row, i) => row !== card.eligibleRows[i]) ||
       known.rarity !== card.rarity ||
       known.name !== card.name ||
+      !Array.isArray(card.abilities) ||
       card.abilities.length !== known.abilities.length ||
       !known.abilities.every((ability, i) => ability === card.abilities[i])
     )

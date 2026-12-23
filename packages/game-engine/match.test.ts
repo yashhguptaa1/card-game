@@ -345,3 +345,32 @@ test("Decoy validates friendly target and returns a clean card", () => {
   expect(p.board[1]).toMatchObject({ id: "decoy", row: "Melee", power: 0 });
   expect(p.hand.length).toBe(m.players[0].hand.length);
 });
+
+test("rejects missing abilities on an otherwise valid unit", () => {
+  const [first, ...rest] = deck(0);
+  const { abilities, ...missing } = first;
+  expect(valid([missing, ...rest])).toBe(false);
+});
+
+test.each([
+  { abilities: null },
+  { abilities: "" },
+  { abilities: { length: 0 } },
+  { abilities: ["Agile"] },
+  { eligibleRows: null },
+  { eligibleRows: "Melee" },
+  { eligibleRows: ["Siege"] },
+  { hero: true },
+  { faction: "Neutral" },
+])("rejects altered card fields %j", (change) => {
+  const [first, ...rest] = deck(0);
+  expect(valid([{ ...first, ...change }, ...rest])).toBe(false);
+});
+
+test("rejects malformed decks and entries before reading card fields", () => {
+  const rest = deck(0).slice(1);
+  for (const value of [null, undefined, 12, "card", {}]) {
+    expect(valid(value)).toBe(false);
+    expect(valid([value, ...rest])).toBe(false);
+  }
+});
