@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "name": "@game/game-engine",
+  "type": "module"
+}

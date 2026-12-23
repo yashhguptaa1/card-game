@@ -1,0 +1,45 @@
+﻿export const factions = ["Aurora", "Ember"] as const;
+export type Card = {
+  id: string;
+  name: string;
+  faction: (typeof factions)[number] | "Neutral";
+  power: number;
+  row: "Front" | "Rear";
+  type: "unit" | "special";
+  rarity: "common" | "rare" | "epic" | "legendary";
+  limit: number;
+  abilities: string[];
+};
+const names = [
+  "Mira Sora Nyra Kiri Luma Nami Eira Yuna Senna Iona",
+  "Rhea Asha Kora Tala Fia Zuri Vera Lyra Juno Vela",
+];
+export function deck(side: 0 | 1): Card[] {
+  return (names[side] + " Wren Iris").split(" ").flatMap((name, i) => {
+    const rarity = (["common", "rare", "epic", "legendary"] as const)[
+      Math.floor(i / 3)
+    ];
+    const limit = { common: 3, rare: 2, epic: 2, legendary: 1 }[rarity];
+    const card: Card = {
+      id: name.toLowerCase(),
+      name,
+      rarity,
+      limit,
+      abilities: [],
+      faction: i >= 10 ? "Neutral" : factions[side],
+      type: "unit",
+      row: i % 2 ? "Rear" : "Front",
+      power: [3, 6, 4, 7, 2, 5, 8, 4, 6, 9, 5, 7][i],
+    };
+    return Array<Card>(limit).fill(card);
+  });
+}
+export function valid(cards: Card[]) {
+  return (
+    cards.filter((c) => c.type === "unit").length >= 22 &&
+    cards.filter((c) => c.type === "special").length <= 10 &&
+    new Set(cards.map((c) => c.faction).filter((f) => f !== "Neutral")).size ===
+      1 &&
+    cards.every((c) => cards.filter((x) => x.id === c.id).length <= c.limit)
+  );
+}

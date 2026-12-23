@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "name": "@game/web",
+  "type": "module",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

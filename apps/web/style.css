@@ -1,0 +1,169 @@
+﻿* {
+  box-sizing: border-box;
+}
+body {
+  background: radial-gradient(ellipse at top, #233046, #0b101c 75%);
+  color: #f9f6eb;
+  font: 16px system-ui;
+  min-height: 100vh;
+}
+main {
+  max-width: 960px;
+  margin: auto;
+  padding: 0 12px 18px;
+}
+header,
+.player,
+aside,
+.round,
+p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+header {
+  letter-spacing: 0.14em;
+  color: #ffda94;
+  height: 60px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: #202c40;
+  border: 1px solid #536075;
+  border-radius: 9px;
+  padding: 10px 16px;
+  cursor: pointer;
+  min-height: 44px;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+button:enabled:hover {
+  border-color: white;
+  filter: brightness(1.18);
+}
+.round {
+  margin: 5px 0 10px;
+  flex-wrap: wrap;
+}
+small {
+  color: #bdc7d6;
+  font-size: 12px;
+}
+.ember {
+  --ink: #ffab82;
+  --base: #39252b;
+}
+.aurora {
+  --ink: #7fe3dc;
+  --base: #14353e;
+}
+section {
+  border-radius: 14px;
+  padding: 4px 8px 8px;
+  background: linear-gradient(115deg, var(--base), #182234);
+}
+.player {
+  color: var(--ink);
+  height: 42px;
+}
+strong {
+  font: bold 26px Georgia;
+}
+.lane {
+  display: flex;
+  align-items: center;
+  background: #080e1880;
+  border-radius: 8px;
+  margin-top: 4px;
+  height: clamp(52px, 8vh, 82px);
+}
+label {
+  text-align: center;
+  min-width: 54px;
+  font-size: 12px;
+  color: #bec4cf;
+}
+label b {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+}
+.strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 3px;
+}
+.tile,
+.card {
+  flex: none;
+  background: linear-gradient(135deg, var(--base), #111a2d);
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+}
+.tile {
+  padding: 8px;
+  font-size: 14px;
+}
+.tile b,
+.card strong,
+.card span {
+  color: var(--ink);
+}
+aside {
+  padding: 8px;
+  color: #ffda94;
+}
+aside button {
+  background: #ffd68a;
+  color: #191e28;
+  font-weight: bold;
+  min-width: 88px;
+}
+time {
+  font-variant-numeric: tabular-nums;
+}
+h2 {
+  margin: 8px auto;
+}
+p {
+  margin: 12px 0 5px;
+  font-size: 14px;
+}
+.card {
+  display: grid;
+  width: 82px;
+  padding: 5px;
+  justify-items: center;
+  font-family: Georgia;
+  font-size: 17px;
+}
+.card strong {
+  justify-self: start;
+}
+.card span {
+  font-size: 30px;
+  line-height: 32px;
+}
+.card small {
+  font-family: system-ui;
+}
+@media (max-height: 720px) {
+  header {
+    height: 48px;
+  }
+  .player {
+    height: 34px;
+  }
+  .lane {
+    height: 48px;
+  }
+  .card span {
+    display: none;
+  }
+}
