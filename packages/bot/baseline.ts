@@ -38,7 +38,7 @@ export function choose(
     horns: [...f.horns],
   });
   const bonus = (field: Field, margin: number) => {
-    if (own.faction === "Aurora")
+    if (own.faction === "Northern Realms")
       return margin > 0 && own.pile?.length && own.wins === 0 ? 2 : 0;
     const pool = field.board.filter((unit) => retainable(unit, side));
     return pool.length && !(margin > 0 && own.wins === 1)

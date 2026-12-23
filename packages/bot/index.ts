@@ -125,12 +125,12 @@ function candidates(side: Side, turn: number, p: Own, q: Public) {
     const future =
       (p.wins && lead > 0) || (q.wins && lead < 0)
         ? 0
-        : (p.faction === "Ember"
+        : (p.faction === "Monsters"
             ? retention(a, side)
             : lead > 0 && p.remaining.length
               ? 4
               : 0) -
-          (q.faction === "Ember"
+          (q.faction === "Monsters"
             ? retention(b, other(side))
             : lead < 0
               ? 3

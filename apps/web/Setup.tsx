@@ -6,6 +6,7 @@ import {
   factionOf,
   factions,
   rows,
+  rowName,
   valid,
   type Card,
 } from "../../packages/cards";
@@ -133,7 +134,10 @@ export function Setup({
             leader = leaderFor(faction),
             who = i ? "CPU" : "Your";
           return (
-            <section className={faction.toLowerCase()} key={i}>
+            <section
+              className={faction === "Northern Realms" ? "aurora" : "ember"}
+              key={i}
+            >
               <label>
                 {who} deck
                 <select
@@ -271,7 +275,9 @@ export function Setup({
             >
               <option value="">All</option>
               {filters[key].map((x) => (
-                <option key={x}>{x}</option>
+                <option key={x} value={x}>
+                  {x === "Melee" ? "Close Combat" : x}
+                </option>
               ))}
             </select>
           </label>
@@ -344,7 +350,7 @@ export function Setup({
               "Strength " +
                 preview.power +
                 " · " +
-                preview.eligibleRows.join(" / ")}
+                preview.eligibleRows.map(rowName).join(" / ")}
           </p>
           <p>
             {tags(preview).join(", ")} · Limit {preview.limit}

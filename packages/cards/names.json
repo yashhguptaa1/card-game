@@ -1,0 +1,126 @@
+﻿{
+  "mira": {
+    "referenceId": "nr_yarpen_zigrin",
+    "name": "Yarpen Zigrin"
+  },
+  "sora": {
+    "referenceId": "nr_dethmold",
+    "name": "Dethmold"
+  },
+  "nyra": {
+    "referenceId": "nr_trebuchet",
+    "name": "Trebuchet"
+  },
+  "kiri": {
+    "referenceId": "nr_kaedweni_siege_expert",
+    "name": "Kaedweni Siege Expert"
+  },
+  "luma": {
+    "referenceId": "nr_thaler",
+    "name": "Thaler"
+  },
+  "nami": {
+    "referenceId": "nr_catapult",
+    "name": "Catapult"
+  },
+  "eira": {
+    "referenceId": "nr_ves",
+    "name": "Ves"
+  },
+  "yuna": {
+    "referenceId": "nr_dun_banner_medic",
+    "name": "Dun Banner Medic"
+  },
+  "senna": {
+    "referenceId": "nr_ballista",
+    "name": "Ballista"
+  },
+  "iona": {
+    "referenceId": "nr_vernon_roche",
+    "name": "Vernon Roche"
+  },
+  "rhea": {
+    "referenceId": "mo_botchling",
+    "name": "Botchling"
+  },
+  "asha": {
+    "referenceId": "mo_harpy",
+    "name": "Harpy"
+  },
+  "kora": {
+    "referenceId": "mo_arachas",
+    "name": "Arachas"
+  },
+  "tala": {
+    "referenceId": "mo_fiend",
+    "name": "Fiend"
+  },
+  "fia": {
+    "referenceId": "mo_wyvern",
+    "name": "Wyvern"
+  },
+  "zuri": {
+    "referenceId": "mo_ice_giant",
+    "name": "Ice Giant"
+  },
+  "vera": {
+    "referenceId": "mo_werewolf",
+    "name": "Werewolf"
+  },
+  "lyra": {
+    "referenceId": "mo_grave_hag",
+    "name": "Grave Hag"
+  },
+  "juno": {
+    "referenceId": "mo_earth_elemental",
+    "name": "Earth Elemental"
+  },
+  "vela": {
+    "referenceId": "mo_imlerith",
+    "name": "Imlerith"
+  },
+  "wren": {
+    "referenceId": "neu_zoltan_chivay",
+    "name": "Zoltan Chivay"
+  },
+  "iris": {
+    "referenceId": "neu_vesemir",
+    "name": "Vesemir"
+  },
+  "frost": {
+    "referenceId": "neu_biting_frost",
+    "name": "Biting Frost"
+  },
+  "fog": {
+    "referenceId": "neu_impenetrable_fog",
+    "name": "Impenetrable Fog"
+  },
+  "rain": {
+    "referenceId": "neu_torrential_rain",
+    "name": "Torrential Rain"
+  },
+  "clear": {
+    "referenceId": "neu_clear_weather",
+    "name": "Clear Weather"
+  },
+  "horn": {
+    "referenceId": "neu_commanders_horn",
+    "name": "Commander\u0027s Horn"
+  },
+  "scorch": {
+    "referenceId": "neu_scorch",
+    "name": "Scorch"
+  },
+  "decoy": {
+    "referenceId": "neu_decoy",
+    "name": "Decoy"
+  },
+  "solenne": {
+    "referenceId": "nr_foltest_the_siegemaster",
+    "name": "Foltest: The Siegemaster"
+  },
+  "cinder": {
+    "referenceId": "mo_eredin_king_of_the_wild_hunt",
+    "name": "Eredin: King of the Wild Hunt"
+  }
+}

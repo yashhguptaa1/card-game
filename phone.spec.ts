@@ -14,14 +14,14 @@ test("phone match and restart", async ({ page }) => {
   await page.getByText("Confirm").tap();
   const card = page
     .locator(".card")
-    .filter({ hasNotText: /Special|Luma|Nyra/ })
+    .filter({ hasNotText: /Special|Thaler|Trebuchet/ })
     .first();
   await expect(card).toBeEnabled();
   await expect(page.locator(".lane")).toHaveCount(6);
   await card.tap();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.locator(".card")).toHaveCount(10);
-  await page.getByRole("button", { name: "Close" }).tap();
+  await page.getByRole("button", { name: "Close", exact: true }).tap();
   await expect(page.locator(".aurora .tile")).toHaveCount(0);
   await card.tap();
   await page
@@ -70,7 +70,7 @@ test("inspect select undo restart and confirm two", async ({ page }) => {
   await page.getByText("Restart").tap();
   await expect(page.locator("[aria-pressed=true]")).toHaveCount(0);
   await page.locator(".card").first().tap();
-  await page.getByText("Close").tap();
+  await page.getByRole("button", { name: "Close", exact: true }).tap();
   await buttons.first().tap();
   await buttons.nth(1).tap();
   await expect(buttons.nth(2)).toBeDisabled();
@@ -99,12 +99,12 @@ test("Agile placement and effective bond strength", async ({ page }) => {
   await page.goto("/");
   await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
-  await page.locator(".card").filter({ hasText: "Sora" }).first().tap();
+  await page.locator(".card").filter({ hasText: "Dethmold" }).first().tap();
   await expect(page.getByRole("button", { name: /Play to/ })).toHaveCount(2);
   await page.getByText("Play to Ranged").tap();
-  await expect(page.locator(".aurora .lane").nth(1)).toContainText("Sora");
+  await expect(page.locator(".aurora .lane").nth(1)).toContainText("Dethmold");
   for (let i = 0; i < 2; i++) {
-    await page.locator(".card").filter({ hasText: "Nami" }).first().tap();
+    await page.locator(".card").filter({ hasText: "Catapult" }).first().tap();
     await page.getByText("Play to Siege").tap();
   }
   const siege = page.locator(".aurora .lane").last();
@@ -133,10 +133,10 @@ test("cancel Horn while time runs and target a friendly row", async ({
   await expect(page.getByRole("button", { name: /Double/ })).toHaveCount(3);
   await page.clock.fastForward(3000);
   await expect(page.getByRole("timer")).not.toHaveText("60s");
-  await page.getByText("Close").tap();
+  await page.getByRole("button", { name: "Close", exact: true }).tap();
   await expect(page.locator(".card")).toHaveCount(10);
   await horn.tap();
-  await page.getByText("Double Melee").tap();
+  await page.getByText("Double Close Combat").tap();
   await expect(page.locator(".aurora .lane").first()).toContainText("Horn");
   await expect(page.locator(".card")).toHaveCount(9);
 });
@@ -158,19 +158,19 @@ test("Spy draw, Muster and Medic selection on a phone", async ({ page }) => {
     await expect(page.locator("aside button")).toBeEnabled();
     await page.locator(".card").filter({ hasText: name }).first().tap();
   };
-  await inspect("Luma");
+  await inspect("Thaler");
   await page.getByText("Play to Ranged").tap();
   await expect(page.locator(".notices")).toContainText("Drew 2");
   await expect(page.locator(".card")).toHaveCount(11);
-  await inspect("Nyra");
+  await inspect("Trebuchet");
   await page.getByText("Play to Siege").tap();
   await expect(page.locator(".notices")).toContainText("Summoned");
   await page.locator("aside button").tap();
-  await inspect("Yuna");
-  const option = page.getByRole("button", { name: /Revive Luma/ }).first();
+  await inspect("Dun Banner Medic");
+  const option = page.getByRole("button", { name: /Revive Thaler/ }).first();
   await expect(option).toBeVisible();
-  await page.getByText("Close").tap();
-  await inspect("Yuna");
+  await page.getByRole("button", { name: "Close", exact: true }).tap();
+  await inspect("Dun Banner Medic");
   await page.clock.fastForward(61000);
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.locator(".notices")).toContainText("timed out");
@@ -197,10 +197,14 @@ for (const timeout of [false, true])
       await page.getByLabel("Your leader").selectOption("solenne");
       await page.getByText("Deal cards").tap();
       await page.getByText("Confirm").tap();
-      const leader = page.getByRole("button", { name: /Solenne/ });
+      const leader = page.getByRole("button", { name: /Foltest/ });
       await expect(leader).toBeDisabled();
-      await page.locator(".card").filter({ hasText: "Mira" }).first().tap();
-      await page.getByText("Play to Melee").tap();
+      await page
+        .locator(".card")
+        .filter({ hasText: "Yarpen Zigrin" })
+        .first()
+        .tap();
+      await page.getByText("Play to Close Combat").tap();
       await leader.tap();
       await page.getByText("Cancel").tap();
       await expect(leader).toBeEnabled();
@@ -209,7 +213,7 @@ for (const timeout of [false, true])
         await page.clock.fastForward(61000);
         await expect(page.locator(".notices")).toContainText("timed out");
       } else {
-        await page.getByText("Double Melee").tap();
+        await page.getByText("Double Close Combat").tap();
         await expect(leader).toContainText("Used");
         await expect(page.locator(".aurora .lane").first()).toContainText(
           "Horn",
@@ -226,21 +230,21 @@ for (const timeout of [false, true])
 test("deck builder on portrait", async ({ page }) => {
   await page.goto("/");
   await page.getByText("Deck builder").tap();
-  await page.getByLabel("Search").fill("Mir");
-  await page.getByLabel("Faction").selectOption("Aurora");
+  await page.getByLabel("Search").fill("Yarp");
+  await page.getByLabel("Faction").selectOption("Northern Realms");
   await page.getByLabel("Rarity").selectOption("common");
-  await page.getByLabel("Row").selectOption("Melee");
+  await page.getByLabel("Row").selectOption({ label: "Close Combat" });
   await page.getByLabel("Ability").selectOption("Standard");
   await expect(page.locator("article")).toHaveCount(1);
   await page.locator(".entry").tap();
   await expect(page.getByRole("dialog")).toContainText("Limit 3");
-  await page.getByText("Close").tap();
-  const remove = page.getByLabel("Remove Mira");
-  await expect(page.getByLabel("Add Mira")).toBeDisabled();
+  await page.getByRole("button", { name: "Close", exact: true }).tap();
+  const remove = page.getByLabel("Remove Yarpen Zigrin");
+  await expect(page.getByLabel("Add Yarpen Zigrin")).toBeDisabled();
   for (let i = 0; i < 3; i++) await remove.tap();
   await expect(page.getByText(/22 minimum/)).toBeVisible();
   await expect(page.getByText("Save deck")).toBeDisabled();
-  await page.getByLabel("Add Mira").tap();
+  await page.getByLabel("Add Yarpen Zigrin").tap();
   await page.getByLabel("Deck name").fill("Dawn");
   await page.getByText("Save deck").tap();
   await expect(page.getByRole("status")).toContainText("Saved Dawn");
@@ -258,7 +262,9 @@ test("deck builder on portrait", async ({ page }) => {
   await expect(page.getByLabel("CPU leader")).toHaveValue("solenne");
   await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
-  await expect(page.locator(".player").first()).toContainText("Aurora");
+  await expect(page.locator(".player").first()).toContainText(
+    "Northern Realms",
+  );
   await expect(page.locator(".player").first()).toContainText("Deck 19");
   await page.getByText("Setup", { exact: true }).tap();
   await page.getByText("Deck builder").tap();
@@ -276,8 +282,8 @@ test("damaged saved library leaves starters playable", async ({ page }) => {
   await page.getByLabel("CPU deck").selectOption("0");
   await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
-  await expect(page.locator(".player").last()).toContainText("Ember");
-  await expect(page.locator(".command button")).toContainText("Cinder");
+  await expect(page.locator(".player").last()).toContainText("Monsters");
+  await expect(page.locator(".command button")).toContainText("Eredin");
 });
 
 test("difficulty defaults to Normal and preserves selected decks", async ({
@@ -290,7 +296,9 @@ test("difficulty defaults to Normal and preserves selected decks", async ({
   await selector.selectOption("Easy");
   await selector.selectOption("Hard");
   await page.getByText("Deal cards").tap();
-  await expect(page.getByText(/Aurora .* Solenne .* Hard/)).toBeVisible();
+  await expect(
+    page.getByText(/Northern Realms .* Foltest.*Hard/),
+  ).toBeVisible();
   await page.getByText("Confirm").tap();
   await expect(page.locator(".lane")).toHaveCount(6);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(

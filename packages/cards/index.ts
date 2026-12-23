@@ -1,7 +1,21 @@
-export const factions = ["Aurora", "Ember"] as const;
+import bindings from "./names.json";
+export const factions = ["Northern Realms", "Monsters"] as const;
+export const futureFactions = [
+  "Nilfgaardian Empire",
+  "Scoia'tael",
+  "Skellige",
+] as const;
+export function naming(id: string) {
+  if (!Object.hasOwn(bindings, id))
+    throw Error("Missing catalogue reference for " + id);
+  return bindings[id as keyof typeof bindings];
+}
 export type Faction = (typeof factions)[number];
 export const rows = ["Melee", "Ranged", "Siege"] as const;
 export type Row = (typeof rows)[number];
+export function rowName(row: Row) {
+  return row === "Melee" ? "Close Combat" : row;
+}
 export const weatherNames = {
   Melee: "Biting Frost",
   Ranged: "Impenetrable Fog",
@@ -19,6 +33,7 @@ const specials = [
 export type Card = {
   special?: (typeof specials)[number];
   id: string;
+  referenceId: string;
   name: string;
   faction: (typeof factions)[number] | "Neutral";
   power: number;
@@ -34,23 +49,24 @@ export type Card = {
     "Spy" | "Medic" | "Muster" | "Tight Bond" | "Morale Boost" | "Agile"
   )[];
 };
-const names = [
-  "Mira Sora Nyra Kiri Luma Nami Eira Yuna Senna Iona",
-  "Rhea Asha Kora Tala Fia Zuri Vera Lyra Juno Vela",
+const unitIds = [
+  "mira sora nyra kiri luma nami eira yuna senna iona",
+  "rhea asha kora tala fia zuri vera lyra juno vela",
 ];
+const specialIds = ["frost", "fog", "rain", "clear", "horn", "scorch", "decoy"];
 export function deck(side: 0 | 1) {
   return starterDeck(factions[side]);
 }
 export function starterDeck(faction: Faction): Card[] {
   const side = factions.indexOf(faction);
-  const units = (names[side] + " Wren Iris").split(" ").flatMap((name, i) => {
+  const units = (unitIds[side] + " wren iris").split(" ").flatMap((id, i) => {
     const rarity = (["common", "rare", "epic", "legendary"] as const)[
       Math.floor(i / 3)
     ];
     const limit = { common: 3, rare: 2, epic: 2, legendary: 1 }[rarity];
     const card: Card = {
-      id: name.toLowerCase(),
-      name,
+      id,
+      ...naming(id),
       rarity,
       limit,
       hero: i === 9,
@@ -81,8 +97,8 @@ export function starterDeck(faction: Faction): Card[] {
   });
   const cards = units.concat(
     specials.map((special, i): Card => ({
-      id: ["frost", "fog", "rain", "clear", "horn", "scorch", "decoy"][i],
-      name: special,
+      id: specialIds[i],
+      ...naming(specialIds[i]),
       special,
       type: "special",
       eligibleRows: [],
@@ -160,6 +176,7 @@ export function valid(cards: unknown): cards is Card[] {
       known.eligibleRows.some((row, i) => row !== card.eligibleRows[i]) ||
       known.rarity !== card.rarity ||
       known.name !== card.name ||
+      known.referenceId !== card.referenceId ||
       !Array.isArray(card.abilities) ||
       card.abilities.length !== known.abilities.length ||
       !known.abilities.every((ability, i) => ability === card.abilities[i])

@@ -74,3 +74,8 @@ Of 2,542 turns skipping search, 1,689 followed an opponent pass (663 secured res
 Hard considers newly scorched Medic targets and public leader counters. In the regression position, Frost gives Normal a temporary lead but Cinder clears it and leaves Normal eight behind. Hard plays Iona and leads by one after the same reply. The test checks the immediate response through the engine, not the final winner.
 
 Search remains capped at six shortlisted actions, two hypothetical hands, one reply, 64 scored candidates per list and 12 targets per card. Hard selection took 0.401 ms at p95 and 3.816 ms maximum in the direct Node run, excluding view construction and UI delay. Physical phone timing remains unmeasured. Run npx vitest run packages/bot/review.test.ts --reporter=verbose --silent=false to repeat the direct audit.
+
+## Milestone 9.1 naming
+Northern Realms replaces Aurora and Monsters replaces Ember in Version 1. Both keep the existing faction bonuses. Neutral remains shared. The internal Melee identifier displays as Close Combat. Reserve Vanguard, Arcana and Sovereign for future Gwenime versions. Nilfgaardian Empire, Scoia'tael and Skellige are reference-only. These choices supersede earlier faction naming proposals.
+
+The workbook supplies display names and reference metadata. Internal IDs continue to identify playable cards and leaders. Version 1 saves already store ordered IDs, so loading reuses the existing format without rewriting user data. The mapping table identifies provisional choices including Foltest and Eredin. The browser loads only the bindings. All reference records remain disabled as independent definitions.

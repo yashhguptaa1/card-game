@@ -2,6 +2,8 @@ import {
   deck,
   valid,
   factionOf,
+  naming,
+  rowName,
   type Faction,
   rows,
   weatherNames,
@@ -41,19 +43,19 @@ export const total = (board: Unit[], field?: Field) =>
   board.reduce((sum, _, i) => sum + strength(board, i, field), 0);
 export const leaders = [
   {
-    faction: "Aurora",
+    faction: "Northern Realms",
     id: "solenne",
-    name: "Solenne",
+    ...naming("solenne"),
     ability: "Double one friendly row with a non-Hero unit and no Horn.",
     bonus: "Draw one after an outright win if the match continues.",
   },
   {
-    faction: "Ember",
+    faction: "Monsters",
     id: "cinder",
-    name: "Cinder",
+    ...naming("cinder"),
     ability: "Clear all active weather on both sides.",
     bonus:
-      "Keep one random eligible Ember unit between rounds, even after a tie or loss.",
+      "Keep one random eligible Monsters unit between rounds, even after a tie or loss.",
   },
 ] as const;
 export function leaderFor(faction: Faction) {
@@ -225,7 +227,7 @@ function revivalOptions(discard: Card[], chain: Revival[] = []): Choice[] {
             " #" +
             (step.index + 1) +
             " · " +
-            step.row,
+            rowName(step.row),
         )
         .join(" → ");
       options.push({
@@ -255,7 +257,12 @@ export function choices(
             {
               target,
               label:
-                "Return " + unit.name + " · " + unit.row + " #" + (target + 1),
+                "Return " +
+                unit.name +
+                " · " +
+                rowName(unit.row) +
+                " #" +
+                (target + 1),
             },
           ]
         : [],
@@ -263,9 +270,12 @@ export function choices(
   if (card.special === "Commander's Horn")
     return rows
       .filter((row) => !field.horns.includes(row))
-      .map((row) => ({ row, label: "Double " + row }));
+      .map((row) => ({ row, label: "Double " + rowName(row) }));
   if (card.special) return [{ label: "Play " + card.name }];
-  return card.eligibleRows.map((row) => ({ row, label: "Play to " + row }));
+  return card.eligibleRows.map((row) => ({
+    row,
+    label: "Play to " + rowName(row),
+  }));
 }
 function unplace({ row, owner, ...card }: Unit) {
   return card;
@@ -378,7 +388,7 @@ export function leaderOptions(
         !p.horns.includes(row) &&
         p.board.some((c) => c.row === row && ordinaryTarget(c)),
     )
-    .map((row) => ({ row, label: "Double " + row }));
+    .map((row) => ({ row, label: "Double " + rowName(row) }));
 }
 export function retainable(unit: Unit, side: Side) {
   return (
@@ -391,14 +401,14 @@ function betweenRounds(m: Match, scores: [number, number]) {
     const player = m.players[side];
     const who = (side ? "CPU" : "You") + " · " + player.faction;
     if (
-      player.faction === "Aurora" &&
+      player.faction === "Northern Realms" &&
       scores[side] > scores[other(side)] &&
       player.pile.length
     ) {
       player.hand.push(player.pile.shift()!);
       m.bonuses.push(who + " drew 1");
     }
-    if (player.faction === "Ember") {
+    if (player.faction === "Monsters") {
       const pool = player.board.filter((unit) => retainable(unit, side));
       let random = m.seed;
       for (let i = 0; i < m.history.length * 2 + side; i++)

@@ -96,9 +96,9 @@ for (const a of [0, 1] as const)
             act(s, { side: s.active, turn: s.turn, kind: "pass" }, 0).state;
           const next = pass(pass(m));
           next.players.forEach((p, i) => {
-            expect(p.board.length).toBe(p.faction === "Ember" ? 1 : 0);
+            expect(p.board.length).toBe(p.faction === "Monsters" ? 1 : 0);
             expect(p.hand.length).toBe(
-              p.faction === "Aurora" && i === winner ? 11 : 10,
+              p.faction === "Northern Realms" && i === winner ? 11 : 10,
             );
             expect(
               [...p.board, ...p.hand, ...p.discard, ...p.pile].every((c) =>
