@@ -47,3 +47,30 @@ The single leader per faction is preselected at opening confirmation. A usable l
 Decks are named, versioned lists of catalogue IDs stored under game-gwent.decks in this browser. Invalid entries are skipped with feedback. Only legal lists can be saved. Loading resolves current definitions, and the engine validates both lists again before shuffling. Each match assigns IDs from side and list position. Faction comes from the non-neutral cards and controls leader eligibility and bonuses. Both sides can choose the same saved list. Each faction currently has one eligible leader.
 
 The Version 1 character-name references still need a reviewed mapping and rights decisions. Catalogue display names, text symbols and artwork slots remain placeholders. Keep existing IDs stable when replacing display names. Development unlocks the complete catalogue.
+
+## Milestone 8 strategy
+Default Normal values the current score, match wins, hand advantage, card costs, Aurora draws and expected Ember retention. It can concede a costly deficit when ahead in rounds, take an efficient win after a pass and preserve strong recovery plays. It rewards early Spy draws and Medic reuse with Decoy. Easy uses the previous opening policy and simple legal plays.
+
+The strategy receives public opposing fields, discard, leader status, wins, pass status and hand count. It receives its own remaining pool sorted by ID. Simulations use draw counts and group membership. Hard samples two possible opposing hands of up to four cards from the faction starter pool after subtracting visible copies. Sampling is deterministic by turn. It rescales the top six moves using one opposing reply per scenario. Each candidate list evaluates at most 64 choices, sampling at most 12 targets per distinct hand card. The engine enumerates legal revival paths first. The current two-Medic limit bounds this cost.
+
+The search approximates unknown deck composition and immediate board changes. It can miss a longer combination or a discarded target outside the sample. Hard and Normal tied on wins in the paired comparison. Timings and methodology are in README.md.
+## Direct difficulty review
+
+Hard won 376, drew 23 and lost 401 against Normal. The original Hard at 9de05b0 scored 381/27/392 on the same deals. The revision changed decisions more often and improved a specific counterplay case, but its aggregate record was slightly worse. These results do not establish a Hard advantage.
+
+The development comparison used seeds 200–219. The separate evaluation used 1000–1099, with every seed played twice for each ordered faction pair, swapping difficulty assignments. Scores below are Hard wins, draws and losses. Seats identify the deal, not the difficulty.
+
+| Seat 0 | Seat 1 | W / D / L |
+|---|---|---|
+| Aurora | Aurora | 87 / 8 / 105 |
+| Aurora | Ember | 95 / 7 / 98 |
+| Ember | Aurora | 95 / 1 / 104 |
+| Ember | Ember | 99 / 7 / 94 |
+
+On every Hard turn the audit also asked Normal for an action from the same visible position. Hard differed on 1,145 of 11,112 turns (10.3%), all among 8,570 searched positions (13.4%). Original Hard differed on 477 of 11,115 turns (4.3%). Different actions change subsequent positions.
+
+Of 2,542 turns skipping search, 1,689 followed an opponent pass (663 secured results, 353 immediate winning plays, 9 ties and 664 other choices). Another 468 had one candidate, 274 protected a lead and 111 conceded. No empty move lists occurred. Early Spies now compete with other moves on Hard. Normal retains the early Spy rule.
+
+Hard considers newly scorched Medic targets and public leader counters. In the regression position, Frost gives Normal a temporary lead but Cinder clears it and leaves Normal eight behind. Hard plays Iona and leads by one after the same reply. The test checks the immediate response through the engine, not the final winner.
+
+Search remains capped at six shortlisted actions, two hypothetical hands, one reply, 64 scored candidates per list and 12 targets per card. Hard selection took 0.401 ms at p95 and 3.816 ms maximum in the direct Node run, excluding view construction and UI delay. Physical phone timing remains unmeasured. Run npx vitest run packages/bot/review.test.ts --reporter=verbose --silent=false to repeat the direct audit.

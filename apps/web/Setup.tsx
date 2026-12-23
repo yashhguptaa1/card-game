@@ -9,6 +9,7 @@ import {
   valid,
   type Card,
 } from "../../packages/cards";
+import { levels, type Level } from "../../packages/bot";
 import { leaderFor } from "../../packages/game-engine";
 import { loadDecks, saveDecks, type Saved } from "./storage";
 const starters = factions.map((f) => ({
@@ -31,7 +32,12 @@ const filters = {
   Ability: [...new Set(catalogue.flatMap(tags))],
 };
 type Filter = keyof typeof filters;
-export function Setup({ play }: { play: (decks: [Card[], Card[]]) => void }) {
+export function Setup({
+  play,
+}: {
+  play: (decks: [Card[], Card[]], difficulty: Level) => void;
+}) {
+  const [difficulty, setDifficulty] = useState<Level>("Normal");
   const [library, setLibrary] = useState(() => loadDecks());
   const [editing, edit] = useState(false);
   const [picks, pick] = useState([0, 1]);
@@ -165,12 +171,25 @@ export function Setup({ play }: { play: (decks: [Card[], Card[]]) => void }) {
             </section>
           );
         })}
+        <label>
+          CPU difficulty
+          <select
+            value={difficulty}
+            onChange={(e) => setDifficulty(e.target.value as Level)}
+          >
+            {levels.map((level) => (
+              <option key={level}>{level}</option>
+            ))}
+          </select>
+        </label>
         <button
           className="primary"
           disabled={
             !chosen.every(Boolean) || !picks.every((i) => valid(all[i].cards))
           }
-          onClick={() => play([all[picks[0]].cards, all[picks[1]].cards])}
+          onClick={() =>
+            play([all[picks[0]].cards, all[picks[1]].cards], difficulty)
+          }
         >
           Deal cards
         </button>

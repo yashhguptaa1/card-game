@@ -1,5 +1,14 @@
 import { test, expect } from "@playwright/test";
 test("phone match and restart", async ({ page }) => {
+  // Start on the human turn so an opening CPU Spy cannot affect the placement count.
+  await page.addInitScript(() => {
+    Object.defineProperty(crypto, "getRandomValues", {
+      value: (a: Uint32Array) => {
+        a[0] = 17;
+        return a;
+      },
+    });
+  });
   await page.goto("/");
   await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
@@ -269,4 +278,22 @@ test("damaged saved library leaves starters playable", async ({ page }) => {
   await page.getByText("Confirm").tap();
   await expect(page.locator(".player").last()).toContainText("Ember");
   await expect(page.locator(".command button")).toContainText("Cinder");
+});
+
+test("difficulty defaults to Normal and preserves selected decks", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const selector = page.getByLabel("CPU difficulty");
+  await expect(selector).toHaveValue("Normal");
+  await page.getByLabel("CPU deck").selectOption("0");
+  await selector.selectOption("Easy");
+  await selector.selectOption("Hard");
+  await page.getByText("Deal cards").tap();
+  await expect(page.getByText(/Aurora .* Solenne .* Hard/)).toBeVisible();
+  await page.getByText("Confirm").tap();
+  await expect(page.locator(".lane")).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    375,
+  );
 });
