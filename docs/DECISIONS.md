@@ -34,3 +34,5 @@ Milestone 2 distributes existing units cyclically across Melee, Ranged and Siege
 Milestone 3 uses an untimed opening. The CPU replaces up to two weakest units of strength four or below. Selected slots receive replacements in ascending order before held cards return to a seeded shuffle. Identical copies may appear. Round transitions never draw. Future effects must request draws explicitly.
 
 Milestone 4 derives strength per friendly row. Heroes use printed power. Other units gain one per other Morale source before multiplication by matching non-Hero group size including self. CPU evaluates each eligible placement by net score change and breaks row ties in catalogue order. Ordinary targeting excludes Heroes for future weather, Scorch and revival.
+
+Milestone 5A adds one of each of seven neutral specials to each 24-unit deck. Played specials go to discard immediately except Decoy, which occupies the exchanged slot until cleanup. Horn can target an empty friendly row. Repeated weather consumes a card and keeps one effect. The CPU evaluates immediate net advantage on public boards and skips nonpositive moves, so it saves Decoy rather than planning a later replay.

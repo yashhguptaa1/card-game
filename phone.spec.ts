@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 test("phone match and restart", async ({ page }) => {
   await page.goto("/");
   await page.getByText("Confirm").tap();
-  const card = page.locator(".card").first();
+  const card = page.locator(".card").filter({ hasNotText: "Special" }).first();
   await expect(card).toBeEnabled();
   await expect(page.locator(".lane")).toHaveCount(6);
   await card.tap();
@@ -75,7 +75,7 @@ test("Agile placement and effective bond strength", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(crypto, "getRandomValues", {
       value: (a: Uint32Array) => {
-        a[0] = 3;
+        a[0] = 11;
         return a;
       },
     });
@@ -94,4 +94,31 @@ test("Agile placement and effective bond strength", async ({ page }) => {
   await expect(siege.locator("label")).toContainText("20");
   await siege.locator(".tile").first().tap();
   await expect(page.getByRole("dialog")).toContainText("Effective strength 10");
+});
+
+test("cancel Horn while time runs and target a friendly row", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.addInitScript(() =>
+    Object.defineProperty(crypto, "getRandomValues", {
+      value: (a: Uint32Array) => {
+        a[0] = 275;
+        return a;
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.getByText("Confirm").tap();
+  const horn = page.locator(".card").filter({ hasText: "Horn" });
+  await horn.tap();
+  await expect(page.getByRole("button", { name: /Double/ })).toHaveCount(3);
+  await page.clock.fastForward(3000);
+  await expect(page.getByRole("timer")).not.toHaveText("60s");
+  await page.getByText("Close").tap();
+  await expect(page.locator(".card")).toHaveCount(10);
+  await horn.tap();
+  await page.getByText("Double Melee").tap();
+  await expect(page.locator(".aurora .lane").first()).toContainText("Horn");
+  await expect(page.locator(".card")).toHaveCount(9);
 });

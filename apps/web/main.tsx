@@ -6,25 +6,35 @@ import {
   act,
   total,
   strength,
+  choices,
   type Action,
   type Side,
 } from "../../packages/game-engine";
 import { choose, mulligan } from "../../packages/bot";
-import { factions, rows, type Card } from "../../packages/cards";
+import { weatherNames, factions, rows, type Card } from "../../packages/cards";
 import "./style.css";
 
 function fresh() {
   return start(crypto.getRandomValues(new Uint32Array(1))[0], Date.now());
 }
 const icons = { Melee: "⚔", Ranged: "➶", Siege: "♜" };
+const descriptions = {
+  "Biting Frost": "Melee",
+  "Impenetrable Fog": "Ranged",
+  "Torrential Rain": "Siege",
+  "Clear Weather": "Clear weather from both sides.",
+  "Commander's Horn": "Double non-Hero strength in one friendly row.",
+  Scorch: "Destroy all strongest non-Hero units on both sides.",
+  Decoy: "Return a friendly non-Hero to hand. Leave a zero-strength Decoy.",
+};
 function Unit({ card }: { card: Card }) {
   return (
     <>
-      <strong>{card.power}</strong>
+      <strong>{card.special ? "✦" : card.power}</strong>
       <span aria-hidden>{icons[card.eligibleRows[0]]}</span>
       {card.hero ? "★ " : ""}
       {card.name}
-      <small>{card.eligibleRows.join(" / ")}</small>
+      <small>{card.special ? "Special" : card.eligibleRows.join(" / ")}</small>
     </>
   );
 }
@@ -66,6 +76,7 @@ function App() {
   }
   useEffect(() => {
     if (deadline === null) return;
+    if (active === 1) dialog.current?.close();
     const timer = setInterval(() => {
       tick(Date.now());
       if (Date.now() >= deadline) send({ side: active, turn, kind: "timeout" });
@@ -79,9 +90,10 @@ function App() {
                   1,
                   turn,
                   cpu.hand,
-                  total(cpu.board) - total(you.board),
+                  total(cpu.board, cpu) - total(you.board, you),
                   you.passed,
-                  cpu.board,
+                  cpu,
+                  you,
                 ),
               ),
             700,
@@ -110,15 +122,19 @@ function App() {
           <small>
             Deck {p.pile.length} · Discard {p.discard.length}
           </small>
-          <strong>{total(p.board)}</strong>
+          <strong>{total(p.board, p)}</strong>
         </div>
         {(side ? [...rows].reverse() : rows).map((row) => {
           const cards = p.board.filter((c) => c.row === row);
           return (
             <div className="lane" key={row}>
               <label>
+                {p.weather.includes(row) && (
+                  <small className="weather">{weatherNames[row]}</small>
+                )}
+                {p.horns.includes(row) && <small> Horn ×2 </small>}
                 {row}
-                <b aria-live="polite">{total(cards)}</b>
+                <b aria-live="polite">{total(cards, p)}</b>
               </label>
               <div className="strip">
                 {cards.map((card, i) => (
@@ -126,11 +142,11 @@ function App() {
                     className={card.hero ? "tile hero" : "tile"}
                     key={i}
                     onClick={() =>
-                      inspect({ card, effective: strength(cards, i) })
+                      inspect({ card, effective: strength(cards, i, p) })
                     }
                   >
                     {card.hero ? "★ " : ""}
-                    {card.name} <b>{strength(cards, i)}</b>
+                    {card.name} <b>{strength(cards, i, p)}</b>
                   </button>
                 ))}
               </div>
@@ -166,9 +182,7 @@ function App() {
                   <button
                     className="card"
                     aria-label={"Inspect " + card.name}
-                    onClick={() =>
-                      inspect({ card })
-                    }
+                    onClick={() => inspect({ card })}
                   >
                     <Unit card={card} />
                   </button>
@@ -285,26 +299,32 @@ function App() {
             {preview.card.eligibleRows.join(" / ")}
           </p>
           <p>
-            {preview.card.hero
-              ? "Immune to ordinary effects. Keeps printed strength."
-              : preview.card.abilities
-                  .map(
-                    (a) =>
-                      ({
-                        Agile: "Agile · Choose one of the listed rows.",
-                        "Tight Bond":
-                          "Tight Bond · Multiply strength by matching units in this row.",
-                        "Morale Boost":
-                          "Morale Boost · Other non-Hero units in this row gain 1.",
-                      })[a],
-                  )
-                  .join(" ") || "Standard unit. Adds its strength to its row."}
+            {preview.card.special
+              ? descriptions[preview.card.special] +
+                (Object.values(weatherNames).includes(preview.card.special)
+                  ? " · Both sides use base 1 except Heroes."
+                  : "")
+              : preview.card.hero
+                ? "Immune to ordinary effects. Keeps printed strength."
+                : preview.card.abilities
+                    .map(
+                      (a) =>
+                        ({
+                          Agile: "Agile · Choose one of the listed rows.",
+                          "Tight Bond":
+                            "Tight Bond · Multiply strength by matching units in this row.",
+                          "Morale Boost":
+                            "Morale Boost · Other non-Hero units in this row gain 1.",
+                        })[a],
+                    )
+                    .join(" ") ||
+                  "Standard unit. Adds its strength to its row."}
           </p>
           {preview.index !== undefined &&
             preview.card.id === you.hand[preview.index]?.id &&
-            preview.card.eligibleRows.map((row) => (
+            choices(preview.card, you).map(({ row, target, label }) => (
               <button
-                key={row}
+                key={label}
                 disabled={!ready}
                 onClick={() => {
                   send({
@@ -312,14 +332,17 @@ function App() {
                     turn,
                     kind: "play",
                     index: preview.index!,
+                    target,
                     row,
                   });
                   dialog.current?.close();
                 }}
               >
-                Play to {row}
+                {label}
               </button>
             ))}
+          {preview.index !== undefined &&
+            !choices(preview.card, you).length && <p>No eligible targets</p>}
           <button onClick={() => dialog.current?.close()}>Close</button>
         </dialog>
       )}

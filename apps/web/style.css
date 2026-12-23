@@ -185,3 +185,9 @@ dialog button{margin:12px 6px 0 0}
 .hero{color:#ffda85;border-color:#ffda85}
 dialog p{flex-wrap:wrap}
 .deal small{font-size:11px;overflow-wrap:anywhere}
+
+.card,.tile{overflow-wrap:anywhere}.tile{max-width:120px;line-height:1.05}.card:has(small){min-width:0}.deal .card{width:100%}
+.lane label{flex:0 0 82px;line-height:1.05}.lane label small{display:block;font-size:10px;color:#ffd68a}.lane:has(.weather){background:#234661}
+dialog{max-height:90dvh;overflow:auto}
+footer .card{min-width:90px}
+
