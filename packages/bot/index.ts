@@ -1,5 +1,13 @@
 import type { Card } from "../cards";
 import type { Action, Side } from "../game-engine";
+export function mulligan(hand: Card[], available: number) {
+  return hand
+    .map((card, index) => ({ index, power: card.power }))
+    .filter((c) => c.power <= 4)
+    .sort((a, b) => a.power - b.power)
+    .slice(0, Math.min(2, available))
+    .map((c) => c.index);
+}
 export function choose(
   side: Side,
   turn: number,

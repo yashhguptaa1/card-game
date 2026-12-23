@@ -2,12 +2,13 @@ import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   start,
+  confirmOpening,
   act,
   total,
   type Action,
   type Side,
 } from "../../packages/game-engine";
-import { choose } from "../../packages/bot";
+import { choose, mulligan } from "../../packages/bot";
 import { factions, rows, type Card } from "../../packages/cards";
 import "./style.css";
 
@@ -38,7 +39,22 @@ function App() {
   const [you, cpu] = m.players;
   const { turn, active, deadline, result, history } = m;
   const live = result === null;
-  const ready = live && active === 0;
+  const [selected, select] = useState<number[]>([]);
+  const ready = m.phase === "playing" && active === 0;
+  function confirm() {
+    const time = Date.now();
+    const human = confirmOpening(m, 0, selected, m.seed, time);
+    const game = confirmOpening(
+      human,
+      1,
+      mulligan(cpu.hand, cpu.pile.length),
+      m.seed,
+      time,
+    );
+    set((prev) => (prev === m ? game : prev));
+    tick(time);
+    select([]);
+  }
   function send(a: Action) {
     const time = Date.now();
     tick(time);
@@ -123,69 +139,119 @@ function App() {
         <button
           onClick={() => {
             tick(Date.now());
+            select([]);
             set(fresh());
           }}
         >
           Restart
         </button>
       </header>
-      <div className="round">
-        Round {history.length + Number(live)}{" "}
-        <small>
-          {history.map(([a, b], i) => (
-            <span key={i}>
-              {" "}
-              R{i + 1} · You {a}–{b} CPU{" "}
-            </span>
-          ))}
-        </small>
-      </div>
-      {field(1)}
-      <aside>
-        {live ? (
-          <>
-            <b aria-live="polite">
-              {ready
-                ? "Your turn"
-                : you.passed
-                  ? "You passed · CPU turn"
-                  : "CPU turn"}
-            </b>
-            <time role="timer" aria-label="Turn time remaining">
-              {Math.max(0, Math.ceil((deadline! - now) / 1000))}s
-            </time>
-            <button
-              disabled={!ready}
-              onClick={() => send({ side: 0, turn, kind: "pass" })}
-            >
-              Pass
-            </button>
-          </>
-        ) : (
-          <h2 role="status">
-            {result === "draw" ? "Draw" : result === 0 ? "You win" : "CPU wins"}{" "}
-            · {you.wins}–{cpu.wins}
-          </h2>
-        )}
-      </aside>
-      {field(0)}
-      {live && (
-        <footer className="aurora">
-          <p>
-            Your hand · Tap to inspect <small>{you.pile.length} in deck</small>
-          </p>
-          <div className="strip">
-            {you.hand.map((card, index) => (
-              <button
-                className="card"
-                key={index}
-                onClick={() => inspect({ card, index })}
-              >
-                <Unit card={card} />
-              </button>
-            ))}
+      {m.phase === "mulligan" ? (
+        <section className="aurora opening">
+          <h1>Opening hand</h1>
+          <p>Replace up to two cards before round 1.</p>
+          <div className="deal">
+            {you.hand.map((card, i) => {
+              const marked = selected.includes(i);
+              return (
+                <div key={i}>
+                  <button
+                    className="card"
+                    aria-label={"Inspect " + card.name}
+                    onClick={() => inspect({ card })}
+                  >
+                    <Unit card={card} />
+                  </button>
+                  <button
+                    aria-pressed={marked}
+                    disabled={!marked && selected.length === 2}
+                    onClick={() =>
+                      select(
+                        marked
+                          ? selected.filter((n) => n !== i)
+                          : [...selected, i],
+                      )
+                    }
+                  >
+                    {marked ? "Undo" : "Replace"}
+                  </button>
+                </div>
+              );
+            })}
           </div>
-        </footer>
+          <p>
+            <span role="status">
+              {2 - selected.length} replacements remaining
+            </span>
+            <button onClick={confirm}>Confirm</button>
+          </p>
+        </section>
+      ) : (
+        <>
+          <div className="round">
+            Round {history.length + Number(live)}{" "}
+            <small>
+              {history.map(([a, b], i) => (
+                <span key={i}>
+                  {" "}
+                  R{i + 1} · You {a}–{b} CPU{" "}
+                </span>
+              ))}
+            </small>
+          </div>
+          {field(1)}
+          <aside>
+            {live ? (
+              <>
+                <b aria-live="polite">
+                  {ready
+                    ? "Your turn"
+                    : you.passed
+                      ? "You passed · CPU turn"
+                      : "CPU turn"}
+                </b>
+                <time role="timer" aria-label="Turn time remaining">
+                  {Math.max(0, Math.ceil((deadline! - now) / 1000))}s
+                </time>
+                <button
+                  disabled={!ready}
+                  onClick={() => send({ side: 0, turn, kind: "pass" })}
+                >
+                  Pass
+                </button>
+              </>
+            ) : (
+              <h2 role="status">
+                {result === "draw"
+                  ? "Draw"
+                  : result === 0
+                    ? "You win"
+                    : "CPU wins"}{" "}
+                · {you.wins}–{cpu.wins}
+              </h2>
+            )}
+          </aside>
+          {field(0)}
+          {live && (
+            <footer className="aurora">
+              <p>
+                Your hand · Tap to inspect{" "}
+                <small>{you.pile.length} in deck</small>
+              </p>
+              <div className="strip">
+                {you.hand.map((card, index) => (
+                  <button
+                    className="card"
+                    key={index}
+                    onClick={() => inspect({ card, index })}
+                  >
+                    <Unit card={card} />
+                  </button>
+                ))}
+              </div>
+            </footer>
+          )}
+        </>
       )}
       {preview && (
         <dialog

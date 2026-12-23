@@ -1,7 +1,24 @@
 import { test, expect } from "vitest";
-import { start, act, total, other, type Match } from "./index";
+import {
+  start as deal,
+  confirmOpening,
+  act,
+  total,
+  other,
+  type Match,
+} from "./index";
 import { deck, valid } from "../cards";
-import { choose } from "../bot";
+import { choose, mulligan } from "../bot";
+function start(seed: number, now: number) {
+  const m = deal(seed, now);
+  return confirmOpening(
+    confirmOpening(m, 0, [], m.seed, now),
+    1,
+    [],
+    m.seed,
+    now,
+  );
+}
 function step(m: Match, index?: number) {
   return act(
     m,
@@ -57,7 +74,7 @@ test("passing, scoring, discard, carry and winner opens", () => {
   expect(r.active).toBe(winner);
   expect(r.players[winner]).toMatchObject({ wins: 1, board: [] });
   expect(r.players[winner].discard).toHaveLength(2);
-  expect(r.players[winner].hand).toHaveLength(11);
+  expect(r.players[winner].hand).toHaveLength(8);
   expect(step(step(step(r, 0)))).toMatchObject({
     result: winner,
     deadline: null,
@@ -119,4 +136,62 @@ test("all three rows validate placement and score independently", () => {
     ).toBe(power);
     if (current.active !== side) current = step(current);
   }
+});
+
+test.each([0, 1, 2])("replace %i cards deterministically", (count) => {
+  const m = deal(5, 0),
+    slots = [0, 1].slice(0, count);
+  const first = confirmOpening(m, 0, slots, m.seed, 500);
+  expect(first.deadline).toBeNull();
+  expect(first).toEqual(confirmOpening(deal(5, 0), 0, slots, m.seed, 500));
+  expect(first.players[0].hand).toEqual([
+    ...m.players[0].pile.slice(0, count),
+    ...m.players[0].hand.slice(count),
+  ]);
+  expect(confirmOpening(first, 0, [], m.seed, 501)).toBe(first);
+  const cpu = m.players[1];
+  const picks = mulligan(cpu.hand, cpu.pile.length);
+  expect(picks.map((i) => cpu.hand[i].power)).toEqual(
+    cpu.hand
+      .map((c) => c.power)
+      .filter((x) => x <= 4)
+      .sort((a, b) => a - b)
+      .slice(0, 2),
+  );
+  const game = confirmOpening(first, 1, picks, m.seed, 900);
+  expect(game.deadline).toBe(60900);
+  expect(confirmOpening(game, 1, [], m.seed, 910)).toBe(game);
+  game.players.forEach((p, i) =>
+    expect([...p.hand, ...p.pile].map((c) => c.id).sort()).toEqual(
+      deck(i === 0 ? 0 : 1)
+        .map((c) => c.id)
+        .sort(),
+    ),
+  );
+});
+test("reject invalid, stale and unavailable swaps", () => {
+  const m = deal(3, 0);
+  expect(step(m)).toBe(m);
+  for (const ids of [[0, 0], [-1], [10], [1.2], [1, 2, 3]])
+    expect(confirmOpening(m, 0, ids, m.seed, 0)).toBe(m);
+  expect(confirmOpening(m, 0, [], m.seed + 1, 0)).toBe(m);
+  m.players[0].pile.length = 1;
+  expect(confirmOpening(m, 0, [1, 2], m.seed, 0)).toBe(m);
+  expect(confirmOpening(m, 0, [1], m.seed, 0).players[0].pile).toHaveLength(1);
+  m.players[0].pile = [];
+  expect(confirmOpening(m, 0, [1], m.seed, 0)).toBe(m);
+  expect(confirmOpening(m, 0, [], m.seed, 0).confirmed[0]).toBe(true);
+});
+test("split rounds carry both hands into round three", () => {
+  const m = start(4, 0);
+  const second = step(step(step(m, 0)));
+  expect(second.players[m.active].hand).toEqual(
+    m.players[m.active].hand.slice(1),
+  );
+  const third = step(step(step(second), 0));
+  expect(third.history).toHaveLength(2);
+  third.players.forEach((p, i) => {
+    expect(p.hand).toEqual(m.players[i].hand.slice(1));
+    expect(p.pile).toEqual(m.players[i].pile);
+  });
 });
