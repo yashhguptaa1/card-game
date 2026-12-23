@@ -1,4 +1,4 @@
-﻿import { deck, type Card } from "../cards";
+import { deck, type Card } from "../cards";
 export type Side = 0 | 1;
 export const other = (s: Side): Side => (s === 0 ? 1 : 0);
 export const total = (cards: Card[]) =>
@@ -107,7 +107,7 @@ export function act(state: Match, a: Action, now: number) {
       events.push("match ended");
       break;
     }
-    m.active = m.starter = x === y ? other(m.starter) : x < y ? 0 : 1;
+    m.active = m.starter = x === y ? other(m.starter) : x > y ? 0 : 1;
     for (const player of m.players) {
       player.passed = false;
       player.hand.push(...player.pile.splice(0, 3));

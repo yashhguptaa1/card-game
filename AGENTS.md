@@ -1,19 +1,14 @@
 # Game Gwent
 
-Read docs/PROJECT_VISION.md, docs/GAME_RULES.md, docs/ARCHITECTURE.md,
-docs/ROADMAP.md and docs/DECISIONS.md before implementation. The current
-milestone is the single-player browser prototype.
+Read docs/PROJECT_VISION.md, docs/GAME_RULES.md, docs/CARD_ABILITIES.md,
+docs/FACTIONS.md, docs/ARCHITECTURE.md, docs/ROADMAP.md and docs/DECISIONS.md.
+Use FIRST_PROMPT.md for the next task.
 
 ## Working practices
-- Use TypeScript with strict checking. Keep the rules independent of React,
-  networking, persistence and rendering.
-- Implement small, testable increments. Explain changes in plain language
-  and show commands to run the app and tests.
-- Treat rules marked proposed as defaults for the prototype. Record changes
-  in docs/DECISIONS.md. Ask about consequential ambiguities before locking
-  in permanent product decisions.
-- Test scoring, legal moves, passing, timers and match outcomes.
-- Use original or placeholder art and names. Keep asset references replaceable.
-- Never commit secrets. Avoid adding infrastructure before it is needed.
-- Preserve future support for server-authoritative multiplayer and bots.
-- Update the roadmap and relevant documents as work progresses.
+- Inspect the existing repository and tests before editing. Preserve working
+  functionality and the standalone TypeScript engine.
+- Implement one roadmap milestone at a time. Run tests and build after changes.
+- Keep rules deterministic, independent of React and explicit about time and seeds.
+- Keep hidden information out of bot views and future multiplayer client views.
+- Use replaceable placeholder assets. Track rights and provenance before release.
+- Document assumptions and changed behavior. Never commit secrets.

@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   start,
@@ -86,7 +86,7 @@ function App() {
             <div className="lane" key={row}>
               <label>
                 {row}
-                <b>{total(cards)}</b>
+                <b aria-live="polite">{total(cards)}</b>
               </label>
               <div className="strip">
                 {cards.map((card, i) => (
@@ -126,17 +126,17 @@ function App() {
         </small>
       </div>
       {field(1)}
-      <aside aria-live="polite">
+      <aside>
         {live ? (
           <>
-            <b>
+            <b aria-live="polite">
               {ready
                 ? "Your turn"
                 : you.passed
                   ? "You passed · CPU turn"
                   : "CPU turn"}
             </b>
-            <time>{Math.max(0, Math.ceil((deadline! - now) / 1000))}s</time>
+            <time role="timer" aria-label="Turn time remaining">{Math.max(0, Math.ceil((deadline! - now) / 1000))}s</time>
             <button
               disabled={!ready}
               onClick={() => send({ side: 0, turn, kind: "pass" })}
@@ -145,7 +145,7 @@ function App() {
             </button>
           </>
         ) : (
-          <h2>
+          <h2 role="status">
             {result === "draw" ? "Draw" : result === 0 ? "You win" : "CPU wins"}{" "}
             · {you.wins}–{cpu.wins}
           </h2>

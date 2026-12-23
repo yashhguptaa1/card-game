@@ -1,4 +1,4 @@
-﻿export const factions = ["Aurora", "Ember"] as const;
+export const factions = ["Aurora", "Ember"] as const;
 export type Card = {
   id: string;
   name: string;
@@ -34,7 +34,17 @@ export function deck(side: 0 | 1): Card[] {
     return Array<Card>(limit).fill(card);
   });
 }
+const catalogue = new Map([...deck(0), ...deck(1)].map(card => [card.id, card]));
+
 export function valid(cards: Card[]) {
+  for (const card of cards) {
+    const known = catalogue.get(card.id);
+    if (!known || known.type !== card.type || known.limit !== card.limit ||
+        known.faction !== card.faction || known.power !== card.power ||
+        known.row !== card.row || known.rarity !== card.rarity ||
+        known.name !== card.name || card.abilities.length !== known.abilities.length ||
+        !known.abilities.every((ability, i) => ability === card.abilities[i])) return false;
+  }
   return (
     cards.filter((c) => c.type === "unit").length >= 22 &&
     cards.filter((c) => c.type === "special").length <= 10 &&

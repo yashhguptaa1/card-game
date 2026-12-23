@@ -1,0 +1,36 @@
+# Card abilities
+
+The full traditional ability set is in Version 1 scope. The following
+interaction details are proposed defaults for implementation and playtesting.
+
+| Ability | Behavior |
+|---|---|
+| Agile | Choose one of the card's eligible rows before placement. |
+| Tight Bond | Matching eligible units in the same row multiply their strength by the number of matching units. |
+| Morale Boost | Add 1 to other eligible non-Hero units in the same row. |
+| Muster | Play matching group cards from hand and deck into their assigned rows, then shuffle the deck. |
+| Spy | Place on the opponent's eligible row and draw up to two cards from your deck. |
+| Medic | Choose one eligible non-Hero unit from your discard and play it, resolving its ability. Skip revival if none exist. |
+| Weather | Set affected non-Hero units in the matching row on both sides to base strength 1 while active. |
+| Clear Weather | Remove active weather from all rows. |
+| Commander's Horn | Double eligible non-Hero row strength. Limit to one Horn effect per row. |
+| Scorch | Remove strongest eligible non-Hero units across the board, including ties. |
+| Row Scorch | A card-specific effect targeting the strongest eligible units in a specified enemy row when its strength meets the card's threshold. |
+| Decoy | Exchange the Decoy for an eligible non-Hero unit on your side, returning the unit to hand. |
+| Hero | Immune to ordinary card effects, including weather, Horn, Scorch, Decoy and Medic. |
+| Leader | Once-per-match faction ability with its own explicit targeting and resolution rules. |
+
+## Resolution and open interactions
+- Apply weather to base strength, then additive boosts, then Tight Bond and
+  Horn multipliers as a proposed ordering. Test and review this ordering
+  against intended classic behavior before freezing it.
+- Exclude Heroes from ordinary effect targets and boosts. Explicit exceptions
+  require a documented card rule.
+- Resolve one action atomically, including choices and triggered abilities.
+  Prevent duplicate card instances and recursive revival loops.
+- Define group IDs for Muster and Tight Bond. Store unique instance IDs
+  separately from catalogue IDs.
+- Specify Scorch eligibility, thresholds, tie handling and any leader
+  exceptions in card definitions. Review card-specific exceptions separately.
+- Present selectable targets and explanations in the UI. Reject invalid targets
+  without consuming the action. Define cancel behavior during selection.

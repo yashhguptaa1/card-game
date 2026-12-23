@@ -1,4 +1,4 @@
-﻿import { test, expect } from "vitest";
+import { test, expect } from "vitest";
 import { start, act, total, other, type Match } from "./index";
 import { deck, valid } from "../cards";
 import { choose } from "../bot";
@@ -18,6 +18,9 @@ function step(m: Match, index?: number) {
 test("starter constraints", () => {
   const a = deck(0);
   expect(valid(a) && valid(deck(1))).toBe(true);
+  for (const change of [{id:"unknown"}, {limit:99}, {power:99}]) {
+    expect(valid([{...a[0], ...change}, ...a.slice(1)])).toBe(false);
+  }
   expect(valid(a.slice(3))).toBe(false);
   expect(valid([...a, a[0]])).toBe(false);
   expect(valid([...a, deck(1)[0]])).toBe(false);
@@ -41,7 +44,7 @@ test("only current legal plays and one expiration", () => {
     next.state,
   );
 });
-test("passing, scoring, discard, carry and loser opens", () => {
+test("passing, scoring, discard, carry and winner opens", () => {
   const m = start(1, 0),
     loser = m.active,
     winner = other(loser);
@@ -51,11 +54,11 @@ test("passing, scoring, discard, carry and loser opens", () => {
     total(m.players[winner].hand.slice(0, 2)),
   );
   const r = step(n);
-  expect(r.active).toBe(loser);
+  expect(r.active).toBe(winner);
   expect(r.players[winner]).toMatchObject({ wins: 1, board: [] });
   expect(r.players[winner].discard).toHaveLength(2);
   expect(r.players[winner].hand).toHaveLength(11);
-  expect(step(step(step(r), 0))).toMatchObject({
+  expect(step(step(step(r, 0)))).toMatchObject({
     result: winner,
     deadline: null,
   });

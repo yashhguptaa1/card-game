@@ -25,3 +25,9 @@ test("timeout", async ({ page }) => {
   await page.clock.fastForward(61000);
   await expect(page.locator(".aurora .player")).toContainText("Passed");
 });
+
+test("countdown stays outside turn announcements", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("timer")).toBeVisible();
+  await expect(page.locator("[aria-live] time")).toHaveCount(0);
+});

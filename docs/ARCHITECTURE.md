@@ -1,52 +1,24 @@
 # Architecture
 
-## Stack
-- React and TypeScript for the player interface, Vite for development and builds.
-- Responsive CSS for the initial interface. Tailwind and Motion are optional
-  additions when useful for styling and animation.
-- TypeScript packages for the deterministic game engine, card definitions,
-  shared types and computer opponents.
-- Vitest for engine tests, Playwright for browser flows.
-- Node.js with Fastify and WebSockets for later online rooms and APIs.
-- PostgreSQL with Prisma for later accounts, collections and persistent decks.
-- Git for version control. Choose hosting when deployment is in scope.
-- Consider a progressive web app after the responsive browser experience works.
-
-## Proposed repository
-```text
-game-gwent/
-  AGENTS.md
-  docs/
-  apps/web/
-  apps/server/       # later
-  apps/admin/        # later
-  packages/game-engine/
-  packages/cards/
-  packages/bot/
-  packages/shared/
-```
-
-Use a TypeScript workspace with a single package manager, such as npm
-workspaces. Start only the packages needed for the first milestone. Record the
-chosen Node LTS version and package manager in the README.
+Retain the existing React, TypeScript, Vite, cards, bot and game-engine
+workspace. Migrate incrementally from the current two-row prototype.
 
 ## Boundaries
-The engine accepts a match state and an action, validates it and returns a new
-state with events. Keep random seeds and time inputs explicit. UI components
-render state and submit actions. Bots receive only information available to
-their player and return legal actions. Card definitions carry stable IDs,
-faction, rarity, power, type and ability identifiers.
-
-For online games, the server owns state, deadlines, randomization and move
-validation. Send each client only its permitted view of hidden information.
-Persist match events or snapshots as needed. Reconnection must restore the
-correct player view. Do not trust client scores or clocks.
+- cards: trusted catalogue, stable IDs, faction, type, base power, eligible
+  rows, ability definitions, copy limits and replaceable asset references.
+- game-engine: deterministic state transitions, legal actions, effect
+  resolution, derived scores, turn deadlines and round outcomes.
+- bot: receive a player-visible state and legal actions. Evaluate score,
+  remaining cards, wins, ability value and pass decisions.
+- web: render player views, card selection, row/target choices, mulligan,
+  previews, countdown and round feedback.
+- Later server: authoritative validation, hidden information, deadlines,
+  reconnection and private rooms. Add Fastify and WebSockets when needed.
+- Later persistence: PostgreSQL and Prisma for accounts, decks and inventory.
 
 ## Testing
-Test engine transitions and edge cases without a browser. Test the bot across
-seeded matches. Add browser tests for playing, passing, timer expiry and restart.
-Use fake timers and fixed seeds for reproducibility.
-
-## Phase 1 layout
-
-npm workspaces contain apps/web and packages/cards, packages/game-engine and packages/bot. Shared types live beside their definitions. The web app supplies seeds, timestamps and turn numbers. The engine returns state and events. The bot takes its hand, public score difference, opponent pass status and turn identity. Match state lives in memory only.
+Use Vitest with seeded simulations and injected time. Cover each ability
+and interactions with heroes, weather, passing and round cleanup. Use
+Playwright for phone portrait, keyboard controls, target selection, timer
+expiry and restart. Validate deck IDs and limits against trusted catalogue
+entries. Run npm test, npm run build and npm run e2e where available.
