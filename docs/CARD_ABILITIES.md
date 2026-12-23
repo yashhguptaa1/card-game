@@ -34,3 +34,5 @@ interaction details are proposed defaults for implementation and playtesting.
   exceptions in card definitions. Review card-specific exceptions separately.
 - Present selectable targets and explanations in the UI. Reject invalid targets
   without consuming the action. Define cancel behavior during selection.
+
+Milestone 4 examples for Aurora: Sora chooses Melee or Ranged, Kiri boosts other Melee units, two Nami in Siege score 20, and Iona is a Hero. With two Morale sources in the same row each matching strength-5 unit would score (5 + 2) × 2 = 14.

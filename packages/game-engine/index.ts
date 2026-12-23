@@ -1,12 +1,33 @@
 import { deck, type Row, type Card } from "../cards";
 export type Side = 0 | 1;
 export const other = (s: Side): Side => (s === 0 ? 1 : 0);
-export const total = (cards: Card[]) =>
-  cards.reduce((sum, c) => sum + c.power, 0);
+export type Unit = Card & { row: Row };
+export function ordinaryTarget(card: Card) {
+  return card.type === "unit" && !card.hero;
+}
+export function strength(board: Unit[], index: number) {
+  const unit = board[index];
+  if (!ordinaryTarget(unit)) return unit.power;
+  let morale = 0,
+    bonds = 0;
+  board.forEach((ally, i) => {
+    if (ally.row !== unit.row) return;
+    if (i !== index && ally.abilities.includes("Morale Boost")) morale++;
+    if (
+      unit.bondGroup &&
+      unit.bondGroup === ally.bondGroup &&
+      ordinaryTarget(ally)
+    )
+      bonds++;
+  });
+  return (unit.power + morale) * Math.max(1, bonds);
+}
+export const total = (board: Unit[]) =>
+  board.reduce((sum, _, i) => sum + strength(board, i), 0);
 export type Player = {
   pile: Card[];
   hand: Card[];
-  board: (Card & { row: Row })[];
+  board: Unit[];
   discard: Card[];
   wins: number;
   passed: boolean;
@@ -151,7 +172,9 @@ export function act(state: Match, a: Action, now: number) {
     if (x >= y) left.wins++;
     if (y >= x) right.wins++;
     for (const player of m.players)
-      player.discard.push(...player.board.splice(0));
+      player.discard.push(
+        ...player.board.splice(0).map(({ row, ...card }) => card),
+      );
     if (left.wins >= 2 || right.wins >= 2) {
       m.result =
         left.wins === right.wins ? "draw" : left.wins > right.wins ? 0 : 1;

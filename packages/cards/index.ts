@@ -10,7 +10,9 @@ export type Card = {
   type: "unit" | "special";
   rarity: "common" | "rare" | "epic" | "legendary";
   limit: number;
-  abilities: string[];
+  hero: boolean;
+  bondGroup?: string;
+  abilities: ("Tight Bond" | "Morale Boost" | "Agile")[];
 };
 const names = [
   "Mira Sora Nyra Kiri Luma Nami Eira Yuna Senna Iona",
@@ -27,10 +29,20 @@ export function deck(side: 0 | 1): Card[] {
       name,
       rarity,
       limit,
-      abilities: [],
+      hero: i === 9,
+      bondGroup:
+        i === 5 ? ["aurora-battery", "ember-battery"][side] : undefined,
+      abilities:
+        i === 5
+          ? ["Tight Bond"]
+          : i === 3
+            ? ["Morale Boost"]
+            : i === 1
+              ? ["Agile"]
+              : [],
       faction: i >= 10 ? "Neutral" : factions[side],
       type: "unit",
-      eligibleRows: [rows[i % rows.length]],
+      eligibleRows: i === 1 ? ["Melee", "Ranged"] : [rows[i % rows.length]],
       power: [3, 6, 4, 7, 2, 5, 8, 4, 6, 9, 5, 7][i],
     };
     return Array<Card>(limit).fill(card);
@@ -48,6 +60,8 @@ export function valid(cards: Card[]) {
       known.type !== card.type ||
       known.limit !== card.limit ||
       known.faction !== card.faction ||
+      known.hero !== card.hero ||
+      known.bondGroup !== card.bondGroup ||
       known.power !== card.power ||
       !Array.isArray(card.eligibleRows) ||
       known.eligibleRows.length !== card.eligibleRows.length ||
