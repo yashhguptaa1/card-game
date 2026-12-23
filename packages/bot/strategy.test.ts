@@ -177,3 +177,42 @@ test("Hard looks past an exposed high-strength play and returns a legal choice",
   expect(action.kind).toBe("play");
   expect(decide(p, q, "Hard")).toEqual(action);
 });
+
+test("Hard keeps a lead against the public Clear Weather reply", () => {
+  const m = start(8, 0);
+  m.phase = "playing";
+  m.deadline = 60000;
+  m.active = 0;
+  const [p, q] = m.players;
+  p.used = true;
+  p.hand = [card("frost"), card("iona")];
+  p.board = deck(0)
+    .filter((c) => c.id === "nyra")
+    .slice(0, 2)
+    .map((c) => ({ ...c, row: "Siege" }));
+  q.hand = [];
+  q.board = deck(1)
+    .filter((c) => c.id === "vera")
+    .map((c) => ({ ...c, row: "Melee" }));
+  // Existing fog keeps Cinder available even before the Frost play.
+  p.weather = ["Ranged"];
+  q.weather = ["Ranged"];
+  function afterReply(level: Level) {
+    const action = choose(0, 0, ownView(p), publicField(q, 0), level);
+    const first = act(m, action, 1).state;
+    expect(first.active).toBe(1);
+    const reply = act(
+      first,
+      { side: 1, turn: 1, kind: "leader", leader: "cinder" },
+      2,
+    ).state;
+    expect(reply.players[1].used).toBe(true);
+    const [a, b] = reply.players;
+    return { action, lead: total(a.board, a) - total(b.board, b) };
+  }
+  expect(afterReply("Normal")).toMatchObject({
+    action: { index: 0 },
+    lead: -8,
+  });
+  expect(afterReply("Hard")).toMatchObject({ action: { index: 1 }, lead: 1 });
+});

@@ -26,3 +26,5 @@ Run npm test -- --reporter=verbose --silent=false to print the paired comparison
 | Hard | 110 | 3 | 47 | 0.113 | 0.350 | 2.311 |
 
 Local Node measurements include preparing the decision view. Rendering, mulligan time and the 700 ms CPU presentation delay are excluded. Device speed and test load affect timings. These results cover starter decks and a single baseline. The two strategic levels tied on aggregate wins.
+
+The table above records the initial Milestone 8 comparison. See [the direct difficulty review](docs/DECISIONS.md#direct-difficulty-review) for the subsequent paired Hard versus Normal results and search bypass counts.

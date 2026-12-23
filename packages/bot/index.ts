@@ -106,7 +106,7 @@ function retention(board: Field, side: Side) {
 type Candidate = {
   action: Action;
   field: Field;
-  enemy: Field;
+  enemy: Field & { discard: Card[] };
   lead: number;
   cost: number;
   value: number;
@@ -114,7 +114,13 @@ type Candidate = {
 function candidates(side: Side, turn: number, p: Own, q: Public) {
   const moves: Candidate[] = [];
   const final = p.wins === 1 && q.wins === 1;
-  function add(action: Action, a: Field, b: Field, cost: number, reuse = 0) {
+  function add(
+    action: Action,
+    a: Field,
+    b: Field & { discard: Card[] },
+    cost: number,
+    reuse = 0,
+  ) {
     const lead = margin(a, b);
     const future =
       (p.wins && lead > 0) || (q.wins && lead < 0)
@@ -139,7 +145,7 @@ function candidates(side: Side, turn: number, p: Own, q: Public) {
   }
   for (const { row } of leaderOptions(side, p)) {
     const a = copy(p),
-      b = copy(q);
+      b = { ...copy(q), discard: q.discard };
     if (row) a.horns.push(row);
     else {
       a.weather = [];
@@ -158,11 +164,19 @@ function candidates(side: Side, turn: number, p: Own, q: Public) {
       const choice = targets[Math.floor((i * targets.length) / limit)];
       const { row, target, revival } = choice;
       const a = copy(p),
-        b = copy(q);
+        b = { ...copy(q), discard: q.discard };
       let cost = 1,
         reuse = 0;
       if (card.special) {
-        const { returned } = resolve(card, choice, a, b);
+        const { returned, spent, removed } = resolve(card, choice, a, b);
+        // A reply can revive newly scorched units, including a Spy on our side.
+        if (card.special === "Scorch") {
+          b.discard = [
+            ...q.discard,
+            ...spent.filter((c) => c.owner === other(side)),
+            ...removed.filter((c) => c.owner !== side),
+          ];
+        }
         if (returned) {
           if (returned.owner !== undefined && returned.owner !== side) cost++;
           else {
@@ -221,16 +235,34 @@ function sampleReplies(
   }
   return { ...q, hand: pool.splice(0, Math.min(4, q.cards)), remaining: pool };
 }
+export type DecisionPath =
+  | "secured"
+  | "no moves"
+  | "winning play"
+  | "tie"
+  | "spy"
+  | "protect lead"
+  | "concede"
+  | "passed opponent"
+  | "single option"
+  | "search"
+  | "direct";
 export function choose(
   side: Side,
   turn: number,
   p: Own,
   q: Public,
   level: Level = "Normal",
+  trace?: (path: DecisionPath) => void,
 ): Action {
+  const finish = (path: DecisionPath, action: Action) => {
+    trace?.(path);
+    return action;
+  };
   const pass: Action = { side, turn, kind: "pass" };
   const lead = margin(p, q);
-  if (q.passed && (lead > 0 || (lead === 0 && p.wins > q.wins))) return pass;
+  if (q.passed && (lead > 0 || (lead === 0 && p.wins > q.wins)))
+    return finish("secured", pass);
   if (level === "Easy") {
     if (lead >= 10) return pass;
     for (const [index, card] of p.hand.entries()) {
@@ -249,34 +281,58 @@ export function choose(
     return pass;
   }
   const moves = candidates(side, turn, p, q);
-  if (!moves.length) return pass;
+  if (!moves.length) return finish("no moves", pass);
   if (q.passed) {
     const winners = moves
       .filter((m) => m.lead > 0)
       .sort((a, b) => a.cost - b.cost || a.lead - b.lead);
-    if (winners.length) return winners[0].action;
-    if (lead === 0 && p.wins === 1) return pass;
+    if (winners.length) return finish("winning play", winners[0].action);
+    if (lead === 0 && p.wins === 1) return finish("tie", pass);
   }
   const mustWin = q.wins === 1;
   // A draw engine is worth using early, while there is time to play its draws.
   const spy = moves.find((m) => m.cost < 0);
-  if (spy && !q.passed && p.cards >= 2 && lead >= -8) return spy.action;
+  if (level !== "Hard" && spy && !q.passed && p.cards >= 2 && lead >= -8)
+    return finish("spy", spy.action);
   const ahead = p.wins > q.wins;
-  if (!q.passed && !mustWin && lead >= 10 && p.cards <= q.cards + 1)
-    return pass;
+  // A public leader can undo an apparently safe lead without spending a card.
+  const counter =
+    level === "Hard" &&
+    !q.passed &&
+    leaderOptions(other(side), q).some(({ row }) => {
+      const a = copy(p),
+        b = copy(q);
+      if (row) b.horns.push(row);
+      else {
+        a.weather = [];
+        b.weather = [];
+      }
+      return margin(a, b) <= 0;
+    });
+  if (
+    !counter &&
+    !(level === "Hard" && spy && p.cards >= 2) &&
+    !q.passed &&
+    !mustWin &&
+    lead >= 10 &&
+    p.cards <= q.cards + 1
+  )
+    return finish("protect lead", pass);
   const recovery = moves.some(
     (move) => move.lead >= -2 && move.lead - lead >= 10,
   );
   if (
     !mustWin &&
     !recovery &&
+    !(level === "Hard" && !q.passed && spy && p.cards >= 2 && lead >= -8) &&
     lead < 0 &&
     p.cards < q.cards &&
     -lead >= (ahead ? 7 : 14)
   )
-    return pass;
+    return finish("concede", pass);
   moves.sort((a, b) => b.value - a.value);
-  if (level === "Hard" && !q.passed) {
+  const search = level === "Hard" && !q.passed && moves.length > 1;
+  if (search) {
     const samples = [0, 1].map((scenario) =>
       sampleReplies(side, turn, p, q, scenario),
     );
@@ -293,12 +349,23 @@ export function choose(
           -move.lead,
           ...replies.map((reply) => reply.lead),
         );
-        move.value -= (0.6 * (worst + move.lead)) / samples.length;
+        // An empty public hand leaves only the visible leader or a pass.
+        const weight = q.cards === 0 ? 1 : 0.6;
+        move.value -= (weight * (worst + move.lead)) / samples.length;
       }
     }
     top.sort((a, b) => b.value - a.value);
     moves[0] = top[0];
   }
+  trace?.(
+    q.passed
+      ? "passed opponent"
+      : search
+        ? "search"
+        : level === "Hard"
+          ? "single option"
+          : "direct",
+  );
   const best = moves[0];
   if (lead >= 0 && best.lead <= lead && best.cost >= 1) return pass;
   if (q.passed && best.lead <= lead && best.cost >= 0) return pass;

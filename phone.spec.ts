@@ -1,5 +1,14 @@
 import { test, expect } from "@playwright/test";
 test("phone match and restart", async ({ page }) => {
+  // Start on the human turn so an opening CPU Spy cannot affect the placement count.
+  await page.addInitScript(() => {
+    Object.defineProperty(crypto, "getRandomValues", {
+      value: (a: Uint32Array) => {
+        a[0] = 17;
+        return a;
+      },
+    });
+  });
   await page.goto("/");
   await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
