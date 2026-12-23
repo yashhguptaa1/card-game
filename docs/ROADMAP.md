@@ -36,3 +36,6 @@ Milestone 5B merged. Milestone 6 implements Aurora and Ember leaders, once-per-m
 
 ## Milestone 7 review
 Milestone 6 merged. Milestone 7 adds local deck management, catalogue filters and independent deck choices for both sides. Aurora and Ember support all four pairings. Two future faction slots need original names, rosters, leaders, row distributions and independently tested bonus rules. Swarm and weather remain candidate themes.
+
+## Milestone 8 review
+Selectable CPU levels, strategic mulligans, public-information decisions and bounded reply search implemented. The README records the 480-game baseline comparison. Physical phone performance and broader custom-deck balance remain open for playtesting.

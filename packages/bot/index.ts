@@ -1,18 +1,53 @@
-import type { Card } from "../cards";
+import { starterDeck, type Card } from "../cards";
 import {
   total,
   leaderOptions,
   retainable,
-  type Player,
   choices,
   resolve,
   deploy,
+  other,
   type Field,
-  type Unit,
-  type Action,
+  type Player,
   type Side,
+  type Action,
 } from "../game-engine";
-export function mulligan(hand: Card[], available: number) {
+export const levels = ["Easy", "Normal", "Hard"] as const;
+export type Level = (typeof levels)[number];
+export function mulligan(
+  hand: Card[],
+  available: number,
+  level: Level = "Normal",
+) {
+  if (level !== "Easy") {
+    const groups = new Set<string>();
+    return hand
+      .map((card, index) => {
+        let priority = 0;
+        if (card.musterGroup) {
+          if (groups.has(card.musterGroup)) priority = 10;
+          groups.add(card.musterGroup);
+        } else if (card.special === "Clear Weather" || card.special === "Decoy")
+          priority = 7;
+        else if (
+          card.special &&
+          card.special !== "Scorch" &&
+          card.special !== "Commander's Horn"
+        )
+          priority = 5;
+        else if (
+          card.type === "unit" &&
+          !card.abilities.length &&
+          card.power < 5
+        )
+          priority = 6;
+        return { priority, index };
+      })
+      .filter((c) => c.priority > 0)
+      .sort((a, b) => b.priority - a.priority)
+      .slice(0, Math.min(2, available))
+      .map((c) => c.index);
+  }
   return hand
     .map((card, index) => ({ index, power: card.power }))
     .filter((c) => c.power <= 4)
@@ -20,98 +55,252 @@ export function mulligan(hand: Card[], available: number) {
     .slice(0, Math.min(2, available))
     .map((c) => c.index);
 }
-export function publicField({ board, horns, weather }: Field): Field {
-  return { board, horns, weather };
+type Public = Omit<Player, "pile" | "hand"> & { cards: number };
+type Own = Public & { hand: Card[]; remaining: Card[] };
+export function publicField(
+  {
+    board,
+    horns,
+    weather,
+    discard,
+    faction,
+    leader,
+    used,
+    passed,
+    wins,
+  }: Omit<Player, "pile" | "hand">,
+  cards: number,
+): Public {
+  return {
+    board,
+    horns,
+    weather,
+    discard,
+    faction,
+    leader,
+    used,
+    passed,
+    wins,
+    cards,
+  };
+}
+export function ownView(p: Player): Own {
+  return {
+    ...publicField(p, p.hand.length),
+    hand: p.hand,
+    remaining: [...p.pile].sort((a, b) =>
+      a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
+    ),
+  };
+}
+function copy(f: Field) {
+  return { board: [...f.board], horns: [...f.horns], weather: [...f.weather] };
+}
+function margin(a: Field, b: Field) {
+  return total(a.board, a) - total(b.board, b);
+}
+function retention(board: Field, side: Side) {
+  const pool = board.board.filter((c) => retainable(c, side));
+  return pool.reduce((sum, c) => sum + c.power, 0) / Math.max(1, pool.length);
+}
+type Candidate = {
+  action: Action;
+  field: Field;
+  enemy: Field;
+  lead: number;
+  cost: number;
+  value: number;
+};
+function candidates(side: Side, turn: number, p: Own, q: Public) {
+  const moves: Candidate[] = [];
+  const final = p.wins === 1 && q.wins === 1;
+  function add(action: Action, a: Field, b: Field, cost: number, reuse = 0) {
+    const lead = margin(a, b);
+    const future =
+      (p.wins && lead > 0) || (q.wins && lead < 0)
+        ? 0
+        : (p.faction === "Ember"
+            ? retention(a, side)
+            : lead > 0 && p.remaining.length
+              ? 4
+              : 0) -
+          (q.faction === "Ember"
+            ? retention(b, other(side))
+            : lead < 0
+              ? 3
+              : 0);
+    const value =
+      lead +
+      (final ? 0 : future * 0.45) -
+      cost * (final ? 0.5 : 4) +
+      reuse +
+      (cost < 0 ? 3 * (1 - cost) : 0);
+    moves.push({ action, field: a, enemy: b, lead, cost, value });
+  }
+  for (const { row } of leaderOptions(side, p)) {
+    const a = copy(p),
+      b = copy(q);
+    if (row) a.horns.push(row);
+    else {
+      a.weather = [];
+      b.weather = [];
+    }
+    add({ side, turn, kind: "leader", leader: p.leader, row }, a, b, 0.45);
+  }
+  const seen = new Set<string>();
+  for (const [index, card] of p.hand.entries()) {
+    if (seen.has(card.id)) continue;
+    seen.add(card.id);
+    const targets = choices(card, p);
+    // Leave room for later cards even when a Medic has many revival paths.
+    const limit = Math.min(targets.length, 12);
+    for (let i = 0; i < limit && moves.length < 64; i++) {
+      const choice = targets[Math.floor((i * targets.length) / limit)];
+      const { row, target, revival } = choice;
+      const a = copy(p),
+        b = copy(q);
+      let cost = 1,
+        reuse = 0;
+      if (card.special) {
+        const { returned } = resolve(card, choice, a, b);
+        if (returned) {
+          if (returned.owner !== undefined && returned.owner !== side) cost++;
+          else {
+            cost = 0;
+            if (
+              returned.abilities.includes("Medic") &&
+              p.discard.some((c) => c.type === "unit" && !c.hero)
+            )
+              reuse = 9;
+            else if (!final) reuse = returned.power * 0.5;
+          }
+        }
+      } else {
+        const zones = {
+          hand: p.hand.filter((_, j) => j !== index),
+          pile: [...p.remaining],
+          discard: [...p.discard],
+        };
+        deploy(card, choice, side, a, b, zones, 0, []);
+        cost = p.hand.length - zones.hand.length;
+      }
+      add(
+        { kind: "play", index, side, turn, row, target, revival },
+        a,
+        b,
+        cost,
+        reuse,
+      );
+    }
+  }
+  return moves;
+}
+// Model a small plausible hand using only public cards and the faction pool.
+function sampleReplies(
+  side: Side,
+  turn: number,
+  p: Own,
+  q: Public,
+  scenario: number,
+): Own {
+  const pool = starterDeck(q.faction);
+  const visible = [
+    ...q.discard,
+    ...q.board.filter((c) => c.owner === undefined),
+    ...p.board.filter((c) => c.owner === other(side)),
+  ];
+  for (const c of visible) {
+    const i = pool.findIndex((item) => item.id === c.id);
+    if (i >= 0) pool.splice(i, 1);
+  }
+  let rng = Math.imul(turn + 7 + scenario * 101, 2654435761) >>> 0;
+  for (let i = pool.length - 1; i > 0; i--) {
+    rng = (Math.imul(rng, 1664525) + 1013904223) >>> 0;
+    const j = Math.floor((rng / 4294967296) * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return { ...q, hand: pool.splice(0, Math.min(4, q.cards)), remaining: pool };
 }
 export function choose(
   side: Side,
   turn: number,
-  hand: Card[],
-  lead: number,
-  opponentPassed: boolean,
-  own: Field & Partial<Player>,
-  enemy: Field,
+  p: Own,
+  q: Public,
+  level: Level = "Normal",
 ): Action {
-  const clone = (f: Field) => ({
-    board: [...f.board],
-    weather: [...f.weather],
-    horns: [...f.horns],
-  });
-  const bonus = (field: Field, margin: number) => {
-    if (own.faction === "Aurora")
-      return margin > 0 && own.pile?.length && own.wins === 0 ? 2 : 0;
-    const pool = field.board.filter((unit) => retainable(unit, side));
-    return pool.length && !(margin > 0 && own.wins === 1)
-      ? (pool.reduce((sum, c) => sum + c.power, 0) / pool.length) * 0.3
-      : 0;
-  };
-  const score = (a: Field, b: Field) => {
-    const margin = total(a.board, a) - total(b.board, b);
-    return margin - lead + bonus(a, margin) - bonus(own, lead);
-  };
-  const moves = hand
-    .flatMap((card, index) =>
-      choices(card, own).map((choice) => {
-        const a = clone(own),
-          b = clone(enemy);
-        const zones = {
-          hand: hand.filter((_, i) => i !== index),
-          discard: [...(own.discard ?? [])],
-          pile: [...(own.pile ?? [])].sort((x, y) => x.id.localeCompare(y.id)),
-        };
-        if (card.special) resolve(card, choice, a, b);
-        else deploy(card, choice, side, a, b, zones, 0, []);
-        const advantage = zones.hand.length - hand.length + 1;
+  const pass: Action = { side, turn, kind: "pass" };
+  const lead = margin(p, q);
+  if (q.passed && (lead > 0 || (lead === 0 && p.wins > q.wins))) return pass;
+  if (level === "Easy") {
+    if (lead >= 10) return pass;
+    for (const [index, card] of p.hand.entries()) {
+      const option = choices(card, p)[0];
+      if (option)
         return {
-          index,
-          ...choice,
-          power: score(a, b) + advantage * 4,
-        };
-      }),
-    )
-    .filter((move) => move.power > 0)
-    .sort((a, b) => b.power - a.power);
-  if (lead > 0 && opponentPassed) return { side, turn, kind: "pass" };
-  if (own.leader && own.faction) {
-    let best = moves[0]?.power ?? 0;
-    let activation: Action | undefined;
-    for (const option of leaderOptions(side, {
-      ...own,
-      faction: own.faction,
-      leader: own.leader,
-      used: !!own.used,
-      passed: !!own.passed,
-    })) {
-      const a = clone(own),
-        b = clone(enemy);
-      if (option.row) a.horns.push(option.row);
-      else {
-        a.weather = [];
-        b.weather = [];
-      }
-      const gain = score(a, b);
-      if (gain > 0 && gain + 2 > best) {
-        best = gain + 2;
-        activation = {
-          kind: "leader",
+          kind: "play",
           side,
           turn,
-          leader: own.leader,
+          index,
           row: option.row,
+          target: option.target,
+          revival: option.revival,
         };
+    }
+    return pass;
+  }
+  const moves = candidates(side, turn, p, q);
+  if (!moves.length) return pass;
+  if (q.passed) {
+    const winners = moves
+      .filter((m) => m.lead > 0)
+      .sort((a, b) => a.cost - b.cost || a.lead - b.lead);
+    if (winners.length) return winners[0].action;
+    if (lead === 0 && p.wins === 1) return pass;
+  }
+  const mustWin = q.wins === 1;
+  // A draw engine is worth using early, while there is time to play its draws.
+  const spy = moves.find((m) => m.cost < 0);
+  if (spy && !q.passed && p.cards >= 2 && lead >= -8) return spy.action;
+  const ahead = p.wins > q.wins;
+  if (!q.passed && !mustWin && lead >= 10 && p.cards <= q.cards + 1)
+    return pass;
+  const recovery = moves.some(
+    (move) => move.lead >= -2 && move.lead - lead >= 10,
+  );
+  if (
+    !mustWin &&
+    !recovery &&
+    lead < 0 &&
+    p.cards < q.cards &&
+    -lead >= (ahead ? 7 : 14)
+  )
+    return pass;
+  moves.sort((a, b) => b.value - a.value);
+  if (level === "Hard" && !q.passed) {
+    const samples = [0, 1].map((scenario) =>
+      sampleReplies(side, turn, p, q, scenario),
+    );
+    const top = moves.slice(0, 6);
+    for (const move of top) {
+      for (const sampled of samples) {
+        const replies = candidates(
+          other(side),
+          turn + 1,
+          { ...sampled, ...move.enemy },
+          { ...publicField(p, p.cards), ...move.field },
+        );
+        const worst = Math.max(
+          -move.lead,
+          ...replies.map((reply) => reply.lead),
+        );
+        move.value -= (0.6 * (worst + move.lead)) / samples.length;
       }
     }
-    if (activation) return activation;
+    top.sort((a, b) => b.value - a.value);
+    moves[0] = top[0];
   }
-  if (!moves.length || lead >= 10) return { side, turn, kind: "pass" };
-  const move = moves[0];
-  return {
-    side,
-    turn,
-    kind: "play",
-    index: move.index,
-    row: move.row,
-    target: move.target,
-    revival: move.revival,
-  };
+  const best = moves[0];
+  if (lead >= 0 && best.lead <= lead && best.cost >= 1) return pass;
+  if (q.passed && best.lead <= lead && best.cost >= 0) return pass;
+  return best.action;
 }

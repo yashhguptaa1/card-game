@@ -13,3 +13,16 @@ Play Aurora against Ember. Tap a card to inspect it and use Replace or Undo to c
 See docs/GAME_RULES.md and docs/DECISIONS.md for prototype rules and assumptions.
 
 In Match setup, select a starter or saved deck for each side. Each deck selects its faction and eligible leader. Deal cards opens the mulligan. To create a deck, open Deck builder, edit a starter or clear its cards, enter a name and save. Load a saved deck to rename it with Save changes, save a copy under another name, or delete it. Saves belong to the current browser and site. Restart deals the same matchup again. Setup returns to deck selection.
+
+## CPU difficulty
+Choose Easy, Normal (default) or Hard in Match setup before dealing. Easy takes the first legal card and uses simple passing rules. Normal considers match pressure, remaining cards, effects and faction rewards. Hard also evaluates possible opponent responses. Restart repeats the selected matchup and difficulty.
+
+Run npm test -- --reporter=verbose --silent=false to print the paired comparison against the Milestone 7 CPU in packages/bot/baseline.ts. Each level plays both seats on seeds 40 through 119 across all four faction pairings. The regular suite also runs 80 seeded conservation matches.
+
+| Level | Wins | Draws | Losses | Median ms | p95 ms | Max ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Easy | 50 | 1 | 109 | 0.004 | 0.013 | 0.389 |
+| Normal | 110 | 3 | 47 | 0.021 | 0.054 | 0.906 |
+| Hard | 110 | 3 | 47 | 0.113 | 0.350 | 2.311 |
+
+Local Node measurements include preparing the decision view. Rendering, mulligan time and the 700 ms CPU presentation delay are excluded. Device speed and test load affect timings. These results cover starter decks and a single baseline. The two strategic levels tied on aggregate wins.

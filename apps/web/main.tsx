@@ -12,7 +12,13 @@ import {
   type Action,
   type Side,
 } from "../../packages/game-engine";
-import { choose, mulligan, publicField } from "../../packages/bot";
+import {
+  choose,
+  mulligan,
+  publicField,
+  ownView,
+  type Level,
+} from "../../packages/bot";
 import { weatherNames, rows, type Card } from "../../packages/cards";
 import "./style.css";
 
@@ -47,14 +53,28 @@ function Unit({ card }: { card: Card }) {
   );
 }
 function App() {
+  const [difficulty, setDifficulty] = useState<Level>("Normal");
   const [decks, play] = useState<Decks | null>(null);
   return decks ? (
-    <Game decks={decks} exit={() => play(null)} />
+    <Game difficulty={difficulty} decks={decks} exit={() => play(null)} />
   ) : (
-    <Setup play={play} />
+    <Setup
+      play={(decks, level) => {
+        setDifficulty(level);
+        play(decks);
+      }}
+    />
   );
 }
-function Game({ decks, exit }: { decks: Decks; exit: () => void }) {
+function Game({
+  decks,
+  exit,
+  difficulty,
+}: {
+  difficulty: Level;
+  decks: Decks;
+  exit: () => void;
+}) {
   const [m, set] = useState(() => fresh(decks));
   const leaders = m.players.map((p) => leaderFor(p.faction));
   const [preview, inspect] = useState<{
@@ -85,7 +105,7 @@ function Game({ decks, exit }: { decks: Decks; exit: () => void }) {
     const game = confirmOpening(
       human,
       1,
-      mulligan(cpu.hand, cpu.pile.length),
+      mulligan(cpu.hand, cpu.pile.length, difficulty),
       m.seed,
       time,
       leaders[1].id,
@@ -118,11 +138,9 @@ function Game({ decks, exit }: { decks: Decks; exit: () => void }) {
                 choose(
                   1,
                   turn,
-                  cpu.hand,
-                  total(cpu.board, cpu) - total(you.board, you),
-                  you.passed,
-                  cpu,
-                  publicField(you),
+                  ownView(cpu),
+                  publicField(you, you.hand.length),
+                  difficulty,
                 ),
               ),
             700,
@@ -214,7 +232,7 @@ function Game({ decks, exit }: { decks: Decks; exit: () => void }) {
             </div>
             <div>
               <b>
-                {cpu.faction} · {leaders[1].name}
+                {cpu.faction} · {leaders[1].name} · {difficulty}
               </b>{" "}
               {leaders[1].ability} {leaders[1].bonus}
             </div>

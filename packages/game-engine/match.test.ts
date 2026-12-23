@@ -11,7 +11,7 @@ import {
   type Match,
 } from "./index";
 import { deck, valid } from "../cards";
-import { choose, mulligan, publicField } from "../bot";
+import { choose, mulligan, publicField, ownView } from "../bot";
 function start(seed: number, now: number) {
   const m = deal(seed, now);
   return confirmOpening(
@@ -122,15 +122,7 @@ test("seeded bot matches finish and conserve cards", () => {
         q = m.players[other(s)];
       const next = act(
         m,
-        choose(
-          s,
-          m.turn,
-          p.hand,
-          total(p.board, p) - total(q.board, q),
-          q.passed,
-          p,
-          publicField(q),
-        ),
+        choose(s, m.turn, ownView(p), publicField(q, q.hand.length)),
         0,
       ).state;
       const ids = next.players.flatMap((player) =>
@@ -191,7 +183,7 @@ test.each([0, 1, 2])("replace %i cards deterministically", (count) => {
   ]);
   expect(confirmOpening(first, 0, [], m.seed, 501)).toBe(first);
   const cpu = m.players[1];
-  const picks = mulligan(cpu.hand, cpu.pile.length);
+  const picks = mulligan(cpu.hand, cpu.pile.length, "Easy");
   expect(picks.map((i) => cpu.hand[i].power)).toEqual(
     cpu.hand
       .map((c) => c.power)
@@ -277,11 +269,13 @@ test("Agile needs an eligible choice and CPU prefers a boosted row", () => {
     choose(
       side,
       0,
-      [agile],
-      0,
-      false,
-      { board: [{ ...deck(side)[9], row: "Ranged" }], horns: [], weather: [] },
-      { board: [], weather: [], horns: [] },
+      {
+        ...ownView(p),
+        hand: [agile],
+        board: [{ ...deck(side)[9], row: "Ranged" }],
+        used: true,
+      },
+      publicField(m.players[other(side)], 10),
     ),
   ).toMatchObject({ row: "Ranged" });
 });
@@ -550,9 +544,9 @@ test("Cinder requires weather and clears both sides, CPU chooses it", () => {
   a.weather = ["Melee"];
   b.weather = ["Melee"];
   b.board = [placed("eira")];
-  expect(choose(1, m.turn, [], 1, false, b, publicField(a))).toMatchObject(
-    action,
-  );
+  expect(
+    choose(1, m.turn, { ...ownView(b), hand: [] }, publicField(a, 10)),
+  ).toMatchObject(action);
   const n = act(m, action, 1).state;
   expect(n.players.map((p) => p.weather)).toEqual([[], []]);
   expect(n.players[1].used).toBe(true);

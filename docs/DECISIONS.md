@@ -47,3 +47,10 @@ The single leader per faction is preselected at opening confirmation. A usable l
 Decks are named, versioned lists of catalogue IDs stored under game-gwent.decks in this browser. Invalid entries are skipped with feedback. Only legal lists can be saved. Loading resolves current definitions, and the engine validates both lists again before shuffling. Each match assigns IDs from side and list position. Faction comes from the non-neutral cards and controls leader eligibility and bonuses. Both sides can choose the same saved list. Each faction currently has one eligible leader.
 
 The Version 1 character-name references still need a reviewed mapping and rights decisions. Catalogue display names, text symbols and artwork slots remain placeholders. Keep existing IDs stable when replacing display names. Development unlocks the complete catalogue.
+
+## Milestone 8 strategy
+Default Normal values the current score, match wins, hand advantage, card costs, Aurora draws and expected Ember retention. It can concede a costly deficit when ahead in rounds, take an efficient win after a pass and preserve strong recovery plays. It rewards early Spy draws and Medic reuse with Decoy. Easy uses the previous opening policy and simple legal plays.
+
+The strategy receives public opposing fields, discard, leader status, wins, pass status and hand count. It receives its own remaining pool sorted by ID. Simulations use draw counts and group membership. Hard samples two possible opposing hands of up to four cards from the faction starter pool after subtracting visible copies. Sampling is deterministic by turn. It rescales the top six moves using one opposing reply per scenario. Each candidate list evaluates at most 64 choices, sampling at most 12 targets per distinct hand card. The engine enumerates legal revival paths first. The current two-Medic limit bounds this cost.
+
+The search approximates unknown deck composition and immediate board changes. It can miss a longer combination or a discarded target outside the sample. Hard and Normal tied on wins in the paired comparison. Timings and methodology are in README.md.
