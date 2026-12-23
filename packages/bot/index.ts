@@ -1,5 +1,5 @@
 import type { Card } from "../cards";
-import type { Action, Side } from "../game-engine";
+import { total, type Unit, type Action, type Side } from "../game-engine";
 export function mulligan(hand: Card[], available: number) {
   return hand
     .map((card, index) => ({ index, power: card.power }))
@@ -14,9 +14,19 @@ export function choose(
   hand: Card[],
   lead: number,
   opponentPassed: boolean,
+  board: Unit[],
 ): Action {
   const moves = hand
-    .map((c, index) => ({ index, power: c.power }))
+    .map(
+      (card, index) =>
+        card.eligibleRows
+          .map((row) => ({
+            index,
+            row,
+            power: total([...board, { ...card, row }]) - total(board),
+          }))
+          .sort((a, b) => b.power - a.power)[0],
+    )
     .sort((a, b) => a.power - b.power);
   if (!moves.length || (lead > 0 && opponentPassed) || lead >= 10)
     return { side, turn, kind: "pass" };
@@ -26,6 +36,6 @@ export function choose(
     turn,
     kind: "play",
     index: move.index,
-    row: hand[move.index].eligibleRows[0],
+    row: move.row,
   };
 }

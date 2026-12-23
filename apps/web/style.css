@@ -181,3 +181,7 @@ dialog button{margin:12px 6px 0 0}
 .deal [aria-pressed=true],.opening p button{background:#8ce5d9;color:#102933}
 .deal div:has([aria-pressed=true]) .card{box-shadow:inset 0 0 0 3px #8ce5d9}
 @media(max-width:420px){.opening{padding:8px}.deal{gap:4px}.deal .card{font-size:14px}.deal [aria-pressed]{font-size:11px}}
+
+.hero{color:#ffda85;border-color:#ffda85}
+dialog p{flex-wrap:wrap}
+.deal small{font-size:11px;overflow-wrap:anywhere}

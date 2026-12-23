@@ -11,7 +11,10 @@ test("phone match and restart", async ({ page }) => {
   await page.getByRole("button", { name: "Close" }).tap();
   await expect(page.locator(".aurora .tile")).toHaveCount(0);
   await card.tap();
-  await page.getByRole("button", { name: /Play to/ }).tap();
+  await page
+    .getByRole("button", { name: /Play to/ })
+    .first()
+    .tap();
   await expect(page.locator(".aurora .tile")).toHaveCount(1);
   for (let i = 0; i < 3; i++) {
     await page.locator("aside button:enabled,h2").first().waitFor();
@@ -66,4 +69,29 @@ test("inspect select undo restart and confirm two", async ({ page }) => {
   await expect(page.getByRole("timer")).toBeVisible();
   await expect(page.locator(".lane")).toHaveCount(6);
   await expect(page.locator(".card")).toHaveCount(10);
+});
+
+test("Agile placement and effective bond strength", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(crypto, "getRandomValues", {
+      value: (a: Uint32Array) => {
+        a[0] = 3;
+        return a;
+      },
+    });
+  });
+  await page.goto("/");
+  await page.getByText("Confirm").tap();
+  await page.locator(".card").filter({ hasText: "Sora" }).first().tap();
+  await expect(page.getByRole("button", { name: /Play to/ })).toHaveCount(2);
+  await page.getByText("Play to Ranged").tap();
+  await expect(page.locator(".aurora .lane").nth(1)).toContainText("Sora");
+  for (let i = 0; i < 2; i++) {
+    await page.locator(".card").filter({ hasText: "Nami" }).first().tap();
+    await page.getByText("Play to Siege").tap();
+  }
+  const siege = page.locator(".aurora .lane").last();
+  await expect(siege.locator("label")).toContainText("20");
+  await siege.locator(".tile").first().tap();
+  await expect(page.getByRole("dialog")).toContainText("Effective strength 10");
 });

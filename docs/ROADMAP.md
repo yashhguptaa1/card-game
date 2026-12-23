@@ -25,3 +25,5 @@ Milestone 1 implemented. Next migrate the row model and legal placement actions,
 Milestone 2 implemented. Both sides use three scored rows and touch-accessible previews. Milestone 3 covers the opening mulligan and round draws.
 
 Milestone 3 implemented. Opening replacements precede timed play and hands carry over without round draws. Pending review.
+
+Milestones 1–3 merged. Milestone 4 ready for review. Both decks now include Heroes, Agile, Tight Bond and Morale Boost.

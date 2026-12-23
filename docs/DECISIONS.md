@@ -32,3 +32,5 @@ Milestone 1 adopts winner-opens and alternates after ties. Two rows and the prot
 Milestone 2 distributes existing units cyclically across Melee, Ranged and Siege while preserving IDs and powers. Placement is stored on played units. Multi-row units require an explicit eligible row. Inspection leaves the turn clock running.
 
 Milestone 3 uses an untimed opening. The CPU replaces up to two weakest units of strength four or below. Selected slots receive replacements in ascending order before held cards return to a seeded shuffle. Identical copies may appear. Round transitions never draw. Future effects must request draws explicitly.
+
+Milestone 4 derives strength per friendly row. Heroes use printed power. Other units gain one per other Morale source before multiplication by matching non-Hero group size including self. CPU evaluates each eligible placement by net score change and breaks row ties in catalogue order. Ordinary targeting excludes Heroes for future weather, Scorch and revival.

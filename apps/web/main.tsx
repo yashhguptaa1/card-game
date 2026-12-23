@@ -5,6 +5,7 @@ import {
   confirmOpening,
   act,
   total,
+  strength,
   type Action,
   type Side,
 } from "../../packages/game-engine";
@@ -21,6 +22,7 @@ function Unit({ card }: { card: Card }) {
     <>
       <strong>{card.power}</strong>
       <span aria-hidden>{icons[card.eligibleRows[0]]}</span>
+      {card.hero ? "★ " : ""}
       {card.name}
       <small>{card.eligibleRows.join(" / ")}</small>
     </>
@@ -28,9 +30,11 @@ function Unit({ card }: { card: Card }) {
 }
 function App() {
   const [m, set] = useState(fresh);
-  const [preview, inspect] = useState<{ card: Card; index?: number } | null>(
-    null,
-  );
+  const [preview, inspect] = useState<{
+    card: Card;
+    effective?: number;
+    index?: number;
+  } | null>(null);
   const dialog = React.useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (preview) dialog.current?.showModal();
@@ -77,6 +81,7 @@ function App() {
                   cpu.hand,
                   total(cpu.board) - total(you.board),
                   you.passed,
+                  cpu.board,
                 ),
               ),
             700,
@@ -118,11 +123,14 @@ function App() {
               <div className="strip">
                 {cards.map((card, i) => (
                   <button
-                    className="tile"
+                    className={card.hero ? "tile hero" : "tile"}
                     key={i}
-                    onClick={() => inspect({ card })}
+                    onClick={() =>
+                      inspect({ card, effective: strength(cards, i) })
+                    }
                   >
-                    {card.name} <b>{card.power}</b>
+                    {card.hero ? "★ " : ""}
+                    {card.name} <b>{strength(cards, i)}</b>
                   </button>
                 ))}
               </div>
@@ -158,7 +166,9 @@ function App() {
                   <button
                     className="card"
                     aria-label={"Inspect " + card.name}
-                    onClick={() => inspect({ card })}
+                    onClick={() =>
+                      inspect({ card })
+                    }
                   >
                     <Unit card={card} />
                   </button>
@@ -260,17 +270,35 @@ function App() {
           aria-label="Card details"
           onClose={() => inspect(null)}
         >
-          <h2>{preview.card.name}</h2>
+          <h2 className={preview.card.hero ? "hero" : ""}>
+            {preview.card.hero ? "★ Hero · " : ""}
+            {preview.card.name}
+          </h2>
+          {preview.effective !== undefined && (
+            <p>Effective strength {preview.effective}</p>
+          )}
           <div className="crest" aria-hidden>
             {icons[preview.card.eligibleRows[0]]}
           </div>
           <p>
-            Strength {preview.card.power} ·{" "}
+            Printed strength {preview.card.power} ·{" "}
             {preview.card.eligibleRows.join(" / ")}
           </p>
           <p>
-            {preview.card.abilities.join(", ") ||
-              "Standard unit. Adds its strength to its row."}
+            {preview.card.hero
+              ? "Immune to ordinary effects. Keeps printed strength."
+              : preview.card.abilities
+                  .map(
+                    (a) =>
+                      ({
+                        Agile: "Agile · Choose one of the listed rows.",
+                        "Tight Bond":
+                          "Tight Bond · Multiply strength by matching units in this row.",
+                        "Morale Boost":
+                          "Morale Boost · Other non-Hero units in this row gain 1.",
+                      })[a],
+                  )
+                  .join(" ") || "Standard unit. Adds its strength to its row."}
           </p>
           {preview.index !== undefined &&
             preview.card.id === you.hand[preview.index]?.id &&

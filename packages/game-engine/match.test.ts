@@ -4,6 +4,8 @@ import {
   confirmOpening,
   act,
   total,
+  strength,
+  ordinaryTarget,
   other,
   type Match,
 } from "./index";
@@ -27,7 +29,11 @@ function step(m: Match, index?: number) {
       side: m.active,
       ...(index === undefined
         ? { kind: "pass" as const }
-        : { kind: "play" as const, index }),
+        : {
+            kind: "play" as const,
+            index,
+            row: m.players[m.active].hand[index]?.eligibleRows[0],
+          }),
     },
     0,
   ).state;
@@ -68,7 +74,7 @@ test("passing, scoring, discard, carry and winner opens", () => {
   const n = step(step(step(m), 0), 0);
   expect(n.active).toBe(winner);
   expect(total(n.players[winner].board)).toBe(
-    total(m.players[winner].hand.slice(0, 2)),
+    m.players[winner].hand.slice(0, 2).reduce((sum, c) => sum + c.power, 0),
   );
   const r = step(n);
   expect(r.active).toBe(winner);
@@ -102,7 +108,14 @@ test("seeded bot matches finish and conserve cards", () => {
         q = m.players[other(s)];
       const next = act(
         m,
-        choose(s, m.turn, p.hand, total(p.board) - total(q.board), q.passed),
+        choose(
+          s,
+          m.turn,
+          p.hand,
+          total(p.board) - total(q.board),
+          q.passed,
+          p.board,
+        ),
         0,
       ).state;
       expect(next.turn).toBe(m.turn + 1);
@@ -121,8 +134,8 @@ test("all three rows validate placement and score independently", () => {
   p.hand = deck(side);
   let current = m;
   for (const row of ["Melee", "Ranged", "Siege"] as const) {
-    const index = current.players[side].hand.findIndex((c) =>
-      c.eligibleRows.includes(row),
+    const index = current.players[side].hand.findIndex(
+      (c) => c.eligibleRows.length === 1 && c.eligibleRows.includes(row),
     );
     const action = { side, turn: current.turn, kind: "play" as const, index };
     expect(
@@ -194,4 +207,48 @@ test("split rounds carry both hands into round three", () => {
     expect(p.hand).toEqual(m.players[i].hand.slice(1));
     expect(p.pile).toEqual(m.players[i].pile);
   });
+});
+
+test("morale stacks before bond and heroes retain printed strength", () => {
+  const unit = (id: string) => ({
+    ...deck(0).find((c) => c.id === id)!,
+    row: "Siege" as const,
+  });
+  const bond = unit("nami"),
+    morale = unit("kiri"),
+    hero = unit("iona");
+  expect(total([bond, bond])).toBe(20);
+  expect(total([bond, { ...bond, bondGroup: "other" }])).toBe(10);
+  expect(total([bond, { ...bond, row: "Melee" }])).toBe(10);
+  const board = [bond, bond, morale, morale, hero];
+  expect(board.map((_, i) => strength(board, i))).toEqual([14, 14, 8, 8, 9]);
+  expect(ordinaryTarget(hero)).toBe(false);
+  expect(bond.power).toBe(5);
+});
+test("Agile needs an eligible choice and CPU prefers a boosted row", () => {
+  const m = start(3, 0),
+    side = m.active,
+    p = m.players[side];
+  const agile = deck(side)[3];
+  p.hand[0] = agile;
+  const play = { side, turn: m.turn, kind: "play" as const, index: 0 };
+  expect(act(m, play, 1).state).toBe(m);
+  expect(act(m, { ...play, row: "Siege" }, 1).state).toBe(m);
+  for (const row of agile.eligibleRows)
+    expect(act(m, { ...play, row }, 1).state.players[side].board[0].row).toBe(
+      row,
+    );
+  expect(
+    choose(side, 0, [agile], 0, false, [{ ...deck(side)[9], row: "Ranged" }]),
+  ).toMatchObject({ row: "Ranged" });
+});
+test("round awards effective score and discards clean copies", () => {
+  let m = step(start(3, 0));
+  const side = m.active,
+    p = m.players[side];
+  p.hand = [deck(side)[13], deck(side)[14], ...p.hand.slice(2)];
+  m = step(step(step(m, 0), 0));
+  expect(m.history[0][side]).toBe(20);
+  expect(m.players[side].board).toEqual([]);
+  expect(m.players[side].discard).toEqual(p.hand.slice(0, 2));
 });
