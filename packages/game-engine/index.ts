@@ -1,7 +1,7 @@
 import { deck, rows, weatherNames, type Row, type Card } from "../cards";
 export type Side = 0 | 1;
 export const other = (s: Side): Side => (s === 0 ? 1 : 0);
-export type Unit = Card & { row: Row };
+export type Unit = Card & { row: Row; owner?: Side };
 export function ordinaryTarget(card: Card) {
   return card.type === "unit" && !card.hero;
 }
@@ -46,12 +46,19 @@ export type Match = {
   confirmed: [boolean, boolean];
   seed: number;
   deadline: number | null;
+  notices: string[];
   history: [number, number][];
   result: Side | "draw" | null;
   turn: number;
 };
 export type Action = { side: Side; turn: number } & (
-  | { kind: "play"; index: number; target?: number; row?: Row }
+  | {
+      kind: "play";
+      index: number;
+      revival?: string;
+      target?: number;
+      row?: Row;
+    }
   | { kind: "pass" | "timeout" }
 );
 export function start(seed: number, now: number): Match {
@@ -86,6 +93,7 @@ export function start(seed: number, now: number): Match {
     phase: "mulligan",
     confirmed: [false, false],
     seed,
+    notices: [],
     history: [],
     result: null,
     turn: 0,
@@ -134,8 +142,58 @@ export function confirmOpening(
   }
   return next;
 }
-export type Choice = { row?: Row; target?: number; label: string };
-export function choices(card: Card, field: Field): Choice[] {
+export type Choice = {
+  revival?: string;
+  chain?: { index: number; row: Row }[];
+  row?: Row;
+  target?: number;
+  label: string;
+};
+type Revival = { index: number; row: Row };
+function revivalOptions(discard: Card[], chain: Revival[] = []): Choice[] {
+  const options: Choice[] = [];
+  discard.forEach((unit, index) => {
+    if (!ordinaryTarget(unit) || chain.some((step) => step.index === index))
+      return;
+    for (const row of unit.eligibleRows) {
+      const next = [...chain, { index, row }];
+      if (unit.abilities.includes("Medic")) {
+        const further = revivalOptions(discard, next);
+        if (further.length) {
+          options.push(...further);
+          continue;
+        }
+      }
+      const label = next
+        .map(
+          (step) =>
+            discard[step.index].name +
+            " #" +
+            (step.index + 1) +
+            " · " +
+            step.row,
+        )
+        .join(" → ");
+      options.push({
+        chain: next,
+        revival: JSON.stringify(next),
+        label: "Revive " + label,
+      });
+    }
+  });
+  return options;
+}
+export function choices(
+  card: Card,
+  field: Field & { discard?: Card[] },
+): Choice[] {
+  if (card.abilities.includes("Medic")) {
+    const options = revivalOptions(field.discard ?? []);
+    if (options.length)
+      return card.eligibleRows.flatMap((row) =>
+        options.map((option) => ({ ...option, row })),
+      );
+  }
   if (card.special === "Decoy")
     return field.board.flatMap((unit, target) =>
       ordinaryTarget(unit)
@@ -155,18 +213,18 @@ export function choices(card: Card, field: Field): Choice[] {
   if (card.special) return [{ label: "Play " + card.name }];
   return card.eligibleRows.map((row) => ({ row, label: "Play to " + row }));
 }
-function unplace({ row, ...card }: Unit) {
+function unplace({ row, owner, ...card }: Unit) {
   return card;
 }
 // Only called with an engine-validated choice or a generated CPU candidate.
 export function resolve(card: Card, choice: Choice, own: Field, enemy: Field) {
-  const spent: Card[] = [],
-    removed: Card[] = [];
-  let returned: Card | undefined;
+  const spent: (Card & { owner?: Side })[] = [],
+    removed: (Card & { owner?: Side })[] = [];
+  let returned: (Card & { owner?: Side }) | undefined;
   if (!card.special) own.board.push({ ...card, row: choice.row! });
   else if (card.special === "Decoy") {
     const unit = own.board[choice.target!];
-    returned = unplace(unit);
+    returned = { ...unplace(unit), owner: unit.owner };
     own.board[choice.target!] = { ...card, row: unit.row };
   } else {
     spent.push(card);
@@ -183,7 +241,10 @@ export function resolve(card: Card, choice: Choice, own: Field, enemy: Field) {
         fields.forEach((f, s) => {
           f.board = f.board.filter((unit, i) => {
             if (values[s][i] !== max) return true;
-            (s === 0 ? spent : removed).push(unplace(unit));
+            (s === 0 ? spent : removed).push({
+              ...unplace(unit),
+              owner: unit.owner,
+            });
             return false;
           });
         });
@@ -197,6 +258,55 @@ export function resolve(card: Card, choice: Choice, own: Field, enemy: Field) {
       }
   }
   return { spent, removed, returned };
+}
+export function deploy(
+  card: Card,
+  choice: Choice,
+  side: Side,
+  own: Field,
+  enemy: Field,
+  zones: { hand: Card[]; pile: Card[]; discard: Card[] },
+  seed: number,
+  events: string[],
+) {
+  const chain = choice.chain ?? [];
+  const units = [
+    { card, row: choice.row! },
+    ...chain.map((step) => ({
+      card: zones.discard[step.index],
+      row: step.row,
+    })),
+  ];
+  for (const step of [...chain].sort((a, b) => b.index - a.index))
+    zones.discard.splice(step.index, 1);
+  for (const [i, unit] of units.entries()) {
+    const { card, row } = unit;
+    if (i) events.push("Revived " + card.name);
+    if (card.abilities.includes("Spy")) {
+      enemy.board.push({ ...card, row, owner: side });
+      const draws = zones.pile.splice(0, 2);
+      zones.hand.push(...draws);
+      events.push("Drew " + draws.length);
+      continue;
+    }
+    own.board.push({ ...card, row });
+    if (!card.musterGroup) continue;
+    const names: string[] = [];
+    for (const zone of [zones.hand, zones.pile]) {
+      for (let j = zone.length - 1; j >= 0; j--) {
+        if (zone[j].musterGroup !== card.musterGroup) continue;
+        const [ally] = zone.splice(j, 1);
+        own.board.push({ ...ally, row: ally.eligibleRows[0] });
+        names.push(ally.name);
+      }
+    }
+    events.push("Summoned " + (names.join(", ") || "0"));
+    for (let j = zones.pile.length - 1; j > 0; j--) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const k = Math.floor((seed / 4294967296) * (j + 1));
+      [zones.pile[j], zones.pile[k]] = [zones.pile[k], zones.pile[j]];
+    }
+  }
 }
 export function act(state: Match, a: Action, now: number) {
   const events: string[] = [];
@@ -219,20 +329,31 @@ export function act(state: Match, a: Action, now: number) {
         ? card.eligibleRows[0]
         : a.row;
     const choice = choices(card, p).find(
-      (c) => c.row === row && c.target === a.target,
+      (c) => c.row === row && c.target === a.target && c.revival === a.revival,
     );
     if (!choice) return ignored;
     const enemy = m.players[other(a.side)];
     p.hand.splice(a.index, 1);
-    const { spent, removed, returned } = resolve(card, choice, p, enemy);
-    p.discard.push(...spent);
-    enemy.discard.push(...removed);
-    if (returned) p.hand.push(returned);
+    if (card.special) {
+      const { spent, removed, returned } = resolve(card, choice, p, enemy);
+      for (const { owner, ...item } of spent)
+        (owner === undefined ? p : m.players[owner]).discard.push(item);
+      for (const { owner, ...item } of removed)
+        (owner === undefined ? enemy : m.players[owner]).discard.push(item);
+      if (returned) {
+        const { owner, ...item } = returned;
+        (owner === undefined ? p : m.players[owner]).hand.push(item);
+      }
+    } else deploy(card, choice, a.side, p, enemy, p, m.seed ^ m.turn, events);
     events.push("played " + card.name);
   } else {
     p.passed = true;
     events.push(expired ? "timed out" : "passed");
   }
+  m.notices = [
+    (a.side ? "CPU" : "You") + " · " + events.join(" · "),
+    ...m.notices,
+  ].slice(0, 2);
   m.turn++;
   m.active = other(a.side);
   const [left, right] = m.players;
@@ -258,9 +379,12 @@ export function act(state: Match, a: Action, now: number) {
     if (x >= y) left.wins++;
     if (y >= x) right.wins++;
     for (const player of m.players)
-      player.discard.push(
-        ...player.board.splice(0).map(({ row, ...card }) => card),
-      );
+      for (const unit of player.board.splice(0)) {
+        (unit.owner === undefined
+          ? player
+          : m.players[unit.owner]
+        ).discard.push(unplace(unit));
+      }
     for (const player of m.players) {
       player.weather = [];
       player.horns = [];

@@ -3,6 +3,7 @@ import {
   total,
   choices,
   resolve,
+  deploy,
   type Field,
   type Unit,
   type Action,
@@ -16,13 +17,16 @@ export function mulligan(hand: Card[], available: number) {
     .slice(0, Math.min(2, available))
     .map((c) => c.index);
 }
+export function publicField({ board, horns, weather }: Field): Field {
+  return { board, horns, weather };
+}
 export function choose(
   side: Side,
   turn: number,
   hand: Card[],
   lead: number,
   opponentPassed: boolean,
-  own: Field,
+  own: Field & { pile?: Card[]; discard?: Card[] },
   enemy: Field,
 ): Action {
   const clone = (f: Field) => ({
@@ -35,11 +39,18 @@ export function choose(
       choices(card, own).map((choice) => {
         const a = clone(own),
           b = clone(enemy);
-        resolve(card, choice, a, b);
+        const zones = {
+          hand: hand.filter((_, i) => i !== index),
+          discard: [...(own.discard ?? [])],
+          pile: [...(own.pile ?? [])].sort((x, y) => x.id.localeCompare(y.id)),
+        };
+        if (card.special) resolve(card, choice, a, b);
+        else deploy(card, choice, side, a, b, zones, 0, []);
+        const advantage = zones.hand.length - hand.length + 1;
         return {
           index,
           ...choice,
-          power: total(a.board, a) - total(b.board, b) - lead,
+          power: total(a.board, a) - total(b.board, b) - lead + advantage * 4,
         };
       }),
     )
@@ -55,5 +66,6 @@ export function choose(
     index: move.index,
     row: move.row,
     target: move.target,
+    revival: move.revival,
   };
 }
