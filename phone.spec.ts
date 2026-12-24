@@ -334,3 +334,90 @@ test("Eredin offers deck weather, allows cancellation and spends one card", asyn
     .tap();
   await expect(leader).toContainText("Used");
 });
+
+for (const width of [375, 768, 1440]) {
+  test("local artwork and six-row layout at " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 375 ? 812 : 960 });
+    const urls = new Set<string>();
+    page.on("request", (r) => {
+      if (r.resourceType() === "image" && r.url().includes("/cards/"))
+        urls.add(r.url());
+    });
+    await page.addInitScript(() =>
+      Object.defineProperty(crypto, "getRandomValues", {
+        value: (a: Uint32Array) => {
+          a[0] = 17;
+          return a;
+        },
+      }),
+    );
+    await page.goto("/");
+    const loaded = async (selector: string) => {
+      const art = page.locator(selector + " .artwork").first();
+      await expect(art).toBeVisible();
+      const id = await art.getAttribute("data-reference");
+      await expect(art.locator("img")).toHaveAttribute(
+        "src",
+        "/cards/" + id + ".webp",
+      );
+      await expect
+        .poll(() =>
+          art
+            .locator("img")
+            .evaluate((img: HTMLImageElement) => img.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+    };
+    await loaded(".workshop section");
+    expect(urls.size).toBeLessThanOrEqual(2);
+    await page.getByText("Deck builder").click();
+    await loaded(".entry");
+    await page.locator(".entry").first().click();
+    await loaded("dialog");
+    await page.getByRole("button", { name: "Close", exact: true }).click();
+    await page.getByText("Match setup", { exact: true }).first().click();
+    await page.getByText("Deal cards").click();
+    await loaded(".deal");
+    await page.getByText("Confirm").click();
+    await loaded("footer");
+    const card = page.locator(".card").filter({ hasText: "Trebuchet" }).first();
+    await card.click();
+    await loaded("dialog");
+    await page.getByText("Play to Siege").click();
+    await loaded(".aurora .tile");
+    await expect(page.locator(".lane")).toHaveCount(6);
+    for (const lane of await page.locator(".lane").all())
+      await expect(lane).toBeInViewport({ ratio: 0.99 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await page.locator(".aurora .tile").first().click();
+    await loaded("dialog");
+  });
+}
+test("failed artwork keeps its layout and recovers on faction switch", async ({
+  page,
+}) => {
+  await page.route("**/cards/nr_*.webp", (r) =>
+    r.fulfill({ status: 404, body: "missing" }),
+  );
+  await page.goto("/");
+  const frame = page.locator(".workshop section .artwork").first();
+  await expect(frame.locator("img")).toHaveCount(0);
+  await expect(frame.locator("i")).toBeVisible();
+  const before = await frame.boundingBox();
+  await page.getByLabel("Your deck").selectOption("1");
+  await expect
+    .poll(() =>
+      frame
+        .locator("img")
+        .evaluate((img: HTMLImageElement) => img.naturalWidth),
+    )
+    .toBeGreaterThan(0);
+  expect((await frame.boundingBox())?.height).toBe(before?.height);
+  await page.getByText("Deck builder").click();
+  await page.locator(".entry").first().click();
+  await expect(page.locator("dialog .artwork i")).toBeVisible();
+  await expect(page.locator("dialog .artwork img")).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toContainText("Yarpen Zigrin");
+});
