@@ -1,6 +1,28 @@
 # Wild Hunt reference audit
 
-## 9.1C current rules
+## 9.1D interaction review
+
+This section supersedes the provisional notes below where evidence permits. The sources concern the Wild Hunt minigame. No tabletop or standalone rules were used. The workbook supplies the roster and group labels. It cannot show prompts, event timing or the state of a hidden pile.
+
+### Confirmed interactions
+
+[Prima's Complete Edition guide](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types), under Medics and More Medics, describes two Medics and their final target entering during one play. Medics and Spies and Medics and Muster Cards describe the revived unit using its own ability. Resolve each target in order before changing turns. The CPU uses the same resolution and samples at most 12 paths per card. Heroes and specials remain ineligible.
+
+The guide's Arachas example and its opening-hand advice support immediate group deployment from hand and deck. Other discarded copies require separate retrieval. Only regular Arachas are playable here. Summoned units do not start duplicate waves.
+
+### Still provisional
+
+| Question | Current decision | Evidence still needed |
+|---|---|---|
+| Combined Siege score | Keep weather base 1, then Bond, Morale and Horn. Two Catapults, one Expert and Horn score 14 in Rain and 70 after clearing. | Prima's Tight Bond example establishes 70 without Rain. A Wild Hunt capture with all four effects and visible values would establish the wet result. |
+| Muster shuffle | Keep the existing seeded shuffle. | Group deployment does not establish subsequent order. A controlled draw-order comparison or explicit Wild Hunt developer explanation is needed. |
+| Medic selection | Require a complete path if possible. Allow a lone Medic when no legal target exists. | The guide demonstrates chaining, but does not demonstrate whether each prompt can be skipped or when choices are requested. A recording attempting to decline a legal target would resolve this. |
+| Monsters | Keep one eligible unit on continuing rounds including losses and ties. Exclude Heroes, Decoy and opposing Spies. | [Prima's faction guide](https://primagames.com/tips/how-play-gwent-witcher-3-wild-hunt) describes a random surviving unit. [Sokkus's walkthrough](https://gamefaqs.gamespot.com/xboxone/702759-the-witcher-3-wild-hunt/faqs/71896?page=17) mentions both each round and winning. Neither isolates tied and lost rounds or all exclusions. Test each outcome with a single candidate of each kind. |
+| Empty Siege | Keep Foltest unavailable without an eligible Siege unit or with an existing Horn. | Prima's Siegemaster entry specifies doubling and Horn interaction. It does not demonstrate attempting activation on an empty row. Check an unused leader before and after placing the first unit. |
+
+These tests preserve current decisions while verification is outstanding. Passing them does not establish equivalence to Wild Hunt.
+
+## 9.1C rules at merge
 
 Based on the supplied workbook (All Cards master sheet, exported in reference/catalogue.json), [Prima's Wild Hunt Complete Edition ability guide](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types) and [Prima's in-game faction guide](https://primagames.com/tips/how-play-gwent-witcher-3-wild-hunt). The earlier [Spy replay tip](https://www.gwentcards.com/) agrees with the guide. The local recordings are prototype demonstrations. No Wild Hunt gameplay footage was supplied in the workspace. No tabletop or standalone rules were used.
 
