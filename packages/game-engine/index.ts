@@ -2,7 +2,6 @@ import {
   deck,
   valid,
   factionOf,
-  naming,
   rowName,
   type Faction,
   rows,
@@ -10,6 +9,12 @@ import {
   type Row,
   type Card,
 } from "../cards";
+import {
+  leaders,
+  leaderFor,
+  type LeaderId,
+  type LeaderEffect,
+} from "./leaders";
 export type Side = 0 | 1;
 export const other = (s: Side): Side => (s === 0 ? 1 : 0);
 export type Unit = Card & { row: Row; owner?: Side };
@@ -18,6 +23,9 @@ export function ordinaryTarget(card: Card) {
 }
 export type Field = {
   leader?: LeaderId;
+  cancelled?: boolean;
+  doubleSpies?: boolean;
+  randomMedic?: boolean;
   board: Unit[];
   weather: Row[];
   horns: Row[];
@@ -38,65 +46,21 @@ export function strength(board: Unit[], index: number, field?: Field) {
       bonds++;
   });
   const base = field?.weather.includes(unit.row)
-    ? field.leader === "sk_king_bran"
+    ? !field.cancelled && field.leader === "sk_king_bran"
       ? Math.ceil(unit.power / 2)
       : 1
     : unit.power;
   return (
     (base * Math.max(1, bonds) + morale) *
+    (field?.doubleSpies && unit.abilities.includes("Spy") ? 2 : 1) *
     (field?.horns.includes(unit.row) ? 2 : 1)
   );
 }
 export const total = (board: Unit[], field?: Field) =>
   board.reduce((sum, _, i) => sum + strength(board, i, field), 0);
-export const leaders = [
-  {
-    faction: "Northern Realms",
-    id: "solenne",
-    ...naming("solenne"),
-    ability:
-      "Double friendly Siege units. Requires a non-Hero there and no Horn.",
-    bonus: "Draw one after an outright win if the match continues.",
-  },
-  {
-    faction: "Monsters",
-    id: "cinder",
-    ...naming("cinder"),
-    ability: "Play a weather card from your deck, including Clear Weather.",
-    bonus:
-      "Keep one random eligible Monsters unit between rounds, even after a tie or loss.",
-  },
-
-  {
-    faction: "Nilfgaardian Empire",
-    id: "ng_emhyr_var_emreis_his_imperial_majesty",
-    ...naming("ng_emhyr_var_emreis_his_imperial_majesty"),
-    ability: "Play Torrential Rain from your deck.",
-    bonus: "Win tied rounds unless both sides are Nilfgaard.",
-  },
-  {
-    faction: "Scoia'tael",
-    id: "st_francesca_findabair_the_beautiful",
-    ...naming("st_francesca_findabair_the_beautiful"),
-    ability: "Double an occupied friendly Ranged row without a Horn.",
-    bonus: "Choose the opening player. In a mirror the coin toss stands.",
-  },
-  {
-    faction: "Skellige",
-    id: "sk_king_bran",
-    ...naming("sk_king_bran"),
-    ability:
-      "Always active. Weather halves ordinary base strength, rounded up.",
-    bonus: "At round three, revive up to two random non-Hero units.",
-  },
-] as const;
-export function leaderFor(faction: Faction) {
-  const leader = leaders.find((l) => l.faction === faction);
-  if (!leader) throw new Error("Unknown faction");
-  return leader;
-}
-export type LeaderId = (typeof leaders)[number]["id"];
+export { leaders, leaderFor, type LeaderId, type Leader } from "./leaders";
 export type Player = Field & {
+  inspected?: string[];
   faction: Faction;
   leader: LeaderId;
   used: boolean;
@@ -129,13 +93,22 @@ export type Action = { side: Side; turn: number } & (
       target?: number;
       row?: Row;
     }
-  | { kind: "leader"; leader: LeaderId; row?: Row; weatherId?: string }
+  | {
+      kind: "leader";
+      leader: LeaderId;
+      row?: Row;
+      weatherId?: string;
+      pick?: number;
+      take?: string;
+      drop?: number[];
+    }
   | { kind: "pass" | "timeout" }
 );
 export function start(
   seed: number,
   now: number,
   decks: [Card[], Card[]] = [deck(0), deck(1)],
+  selected?: [LeaderId, LeaderId],
 ): Match {
   function random() {
     seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
@@ -155,7 +128,7 @@ export function start(
     }
     return {
       faction,
-      leader: leaderFor(faction).id,
+      leader: leaderFor(faction, selected?.[side]).id,
       used: false,
       pile,
       hand: pile.splice(0, 10),
@@ -168,6 +141,18 @@ export function start(
     };
   }
   const players: [Player, Player] = [player(0), player(1)];
+  const effects = players.map(
+    (p) => leaderFor(p.faction, p.leader).effect.kind,
+  );
+  for (const i of [0, 1] as const)
+    players[i].cancelled = effects[other(i)] === "cancel";
+  const activeEffects = effects.filter((_, i) => !players[i].cancelled);
+  for (const [i, p] of players.entries()) {
+    p.doubleSpies = activeEffects.includes("spies");
+    p.randomMedic = activeEffects.includes("random");
+    if (!p.cancelled && effects[i] === "extra" && p.pile.length)
+      p.hand.push(p.pile.shift()!);
+  }
   const starter = random() < 0.5 ? 0 : 1;
   return {
     players,
@@ -250,6 +235,9 @@ export function confirmOpening(
   return next;
 }
 export type Choice = {
+  pick?: number;
+  take?: string;
+  burn?: Row;
   weatherId?: string;
   revival?: string;
   chain?: { index: number; row: Row }[];
@@ -296,6 +284,11 @@ export function choices(
   field: Field & { discard?: Card[] },
 ): Choice[] {
   if (card.abilities.includes("Medic")) {
+    if (field.randomMedic && field.discard?.some(ordinaryTarget))
+      return card.eligibleRows.map((row) => ({
+        row,
+        label: "Revive a random unit",
+      }));
     const options = revivalOptions(field.discard ?? []);
     if (options.length)
       return card.eligibleRows.flatMap((row) =>
@@ -382,7 +375,22 @@ export function deploy(
   seed: number,
   events: string[],
 ) {
-  const chain = choice.chain ?? [];
+  const chain = [...(choice.chain ?? [])];
+  if (own.randomMedic && card.abilities.includes("Medic")) {
+    const pool = zones.discard
+      .map((c, index) => ({ c, index }))
+      .filter(({ c }) => ordinaryTarget(c));
+    while (pool.length) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const [{ c, index }] = pool.splice(
+        Math.floor((seed / 4294967296) * pool.length),
+        1,
+      );
+      chain.push({ index, row: c.eligibleRows[0] });
+      if (!c.abilities.includes("Medic")) break;
+    }
+  }
+
   // Choice indices refer to the original discard. Remove each target when its Medic resolves.
   const original = chain.length ? zones.discard.slice() : [];
   for (let i = 0; i <= chain.length; i++) {
@@ -422,37 +430,107 @@ export function deploy(
     }
   }
 }
+type LeaderView = Field &
+  Pick<Player, "faction" | "leader" | "used" | "passed"> & {
+    pile?: Card[];
+    remaining?: Card[];
+    hand?: Card[];
+    discard?: Card[];
+  };
+type OpponentView = Field & { discard?: Card[]; cards?: number; hand?: Card[] };
+function scorchTargets(enemy: Field, row: Row) {
+  const units = enemy.board.filter((c) => c.row === row);
+  if (total(units, enemy) < 10) return [];
+  const eligible = units.filter(ordinaryTarget);
+  const powers = eligible.map((c) =>
+    strength(enemy.board, enemy.board.indexOf(c), enemy),
+  );
+  const top = Math.max(...powers);
+  return eligible.filter((_, i) => powers[i] === top);
+}
+function optimize(field: Field) {
+  const board = field.board.slice();
+  for (const [i, unit] of board.entries()) {
+    if (!unit.abilities.includes("Agile")) continue;
+    for (const row of unit.eligibleRows) {
+      const before = strength(board, i, field),
+        previous = board[i];
+      board[i] = { ...unit, row };
+      if (strength(board, i, field) <= before) board[i] = previous;
+    }
+  }
+  return board;
+}
 export function leaderOptions(
   side: Side,
-  p: Pick<
-    Player,
-    "faction" | "leader" | "used" | "passed" | "board" | "horns" | "weather"
-  > & { pile?: Card[]; remaining?: Card[] },
+  p: LeaderView,
+  enemy?: OpponentView,
 ): Choice[] {
-  if (p.used || p.passed || p.leader !== leaderFor(p.faction).id) return [];
-  if (p.leader === "sk_king_bran") return [];
-  if (p.leader === "ng_emhyr_var_emreis_his_imperial_majesty")
-    return (p.pile ?? p.remaining ?? [])
-      .filter((c) => c.special === "Torrential Rain")
-      .map((c) => ({ weatherId: c.id, label: "Play " + c.name }));
-  if (p.leader === "cinder")
-    return (p.pile ?? p.remaining ?? [])
-      .filter(
-        (c) =>
-          c.special === "Clear Weather" ||
-          (c.special && Object.values(weatherNames).includes(c.special)),
-      )
-      .map((c) => ({ weatherId: c.id, label: "Play " + c.name }))
-      .sort((a, b) => a.label.localeCompare(b.label));
-  return rows
-    .filter((row) => row === (p.leader === "solenne" ? "Siege" : "Ranged"))
-    .filter(
-      (row) =>
-        !p.horns.includes(row) &&
-        p.board.some((c) => c.row === row && ordinaryTarget(c)),
-    )
-    .map((row) => ({ row, label: "Double " + rowName(row) }));
+  const def = leaders.find((l) => l.id === p.leader && l.faction === p.faction);
+  if (!def || p.cancelled || p.used || p.passed || def.passive) return [];
+  const effect: LeaderEffect = def.effect;
+  const pile = p.pile ?? p.remaining ?? [];
+  const one = (legal: boolean, label: string): Choice[] =>
+    legal ? [{ label }] : [];
+  switch (effect.kind) {
+    case "weather":
+      return pile
+        .filter((c) =>
+          effect.row
+            ? c.special === weatherNames[effect.row]
+            : c.special === "Clear Weather" ||
+              (!!c.special && Object.values(weatherNames).includes(c.special)),
+        )
+        .map((c) => ({ weatherId: c.id, label: "Play " + c.name }))
+        .sort((a, b) => a.label.localeCompare(b.label));
+    case "horn":
+      return p.horns.includes(effect.row) ||
+        !p.board.some((c) => c.row === effect.row && ordinaryTarget(c))
+        ? []
+        : [{ row: effect.row, label: "Double " + rowName(effect.row) }];
+    case "burn":
+      return enemy && scorchTargets(enemy, effect.row).length
+        ? [{ burn: effect.row, label: "Scorch " + rowName(effect.row) }]
+        : [];
+    case "clear":
+      return one(p.weather.length > 0, "Clear weather");
+    case "peek":
+      return one(
+        (enemy?.cards ?? enemy?.hand?.length ?? 0) > 0,
+        "Inspect hand",
+      );
+    case "shuffle":
+      return one(
+        !!(p.discard?.length || enemy?.discard?.length),
+        "Shuffle both discards",
+      );
+    case "agile":
+      return one(
+        optimize(p).some((c, i) => c.row !== p.board[i].row),
+        "Move Agile units",
+      );
+    case "restore":
+    case "steal": {
+      const pool = (effect.kind === "restore" ? p : enemy)?.discard ?? [];
+      if (p.randomMedic)
+        return one(pool.some(ordinaryTarget), "Take a random eligible unit");
+      return pool.flatMap((card, index) =>
+        ordinaryTarget(card)
+          ? [{ pick: index, label: "Take " + card.name + " #" + (index + 1) }]
+          : [],
+      );
+    }
+    case "tutor":
+      return (p.hand?.length ?? 0) < 2
+        ? []
+        : [...new Map(pile.map((c) => [c.id, c])).values()]
+            .sort((a, b) => a.id.localeCompare(b.id))
+            .map((c) => ({ take: c.id, label: "Draw " + c.name }));
+    default:
+      return [];
+  }
 }
+// Only generated choices enter this shared battlefield simulation.
 export function applyLeader(
   option: Choice,
   own: Field,
@@ -463,11 +541,92 @@ export function applyLeader(
     own.horns.push(option.row);
     return;
   }
-  const index = pile.findIndex((c) => c.id === option.weatherId);
-  if (index < 0) throw Error("Missing leader weather");
-  const [card] = pile.splice(index, 1);
-  resolve(card, option, own, enemy);
-  return card;
+  if (option.weatherId) {
+    const index = pile.findIndex((c) => c.id === option.weatherId);
+    if (index < 0) throw Error("Missing leader weather");
+    const [card] = pile.splice(index, 1);
+    resolve(card, option, own, enemy);
+    return card;
+  }
+  if (option.burn) {
+    const targets = scorchTargets(enemy, option.burn);
+    enemy.board = enemy.board.filter((c) => !targets.includes(c));
+    if ("discard" in enemy)
+      (enemy.discard as Card[]).push(...targets.map(unplace));
+  } else if (own.leader) {
+    const kind = leaders.find((l) => l.id === own.leader)?.effect.kind;
+    if (kind === "clear") {
+      own.weather = [];
+      enemy.weather = [];
+    }
+    if (kind === "agile") own.board = optimize(own);
+  }
+}
+function shuffleCards(cards: Card[], seed: number) {
+  for (let i = cards.length - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = Math.floor((seed / 4294967296) * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+}
+function activate(m: Match, a: Extract<Action, { kind: "leader" }>) {
+  const p = m.players[a.side],
+    q = m.players[other(a.side)];
+  const option = leaderOptions(a.side, p, q).find(
+    (c) =>
+      c.row === a.row &&
+      c.weatherId === a.weatherId &&
+      c.pick === a.pick &&
+      c.take === a.take,
+  );
+  if (!option || a.leader !== p.leader) return;
+  const def = leaderFor(p.faction, p.leader),
+    kind = def.effect.kind;
+  if (kind !== "tutor" && a.drop !== undefined) return;
+  const seed = m.seed ^ m.turn;
+  if (kind === "tutor") {
+    const drop = a.drop;
+    if (
+      !Array.isArray(drop) ||
+      drop.length !== 2 ||
+      drop[0] === drop[1] ||
+      ![...drop].every((i) => Number.isInteger(i) && p.hand[i])
+    )
+      return;
+    for (const index of [...drop].sort((x, y) => y - x))
+      p.discard.push(...p.hand.splice(index, 1));
+    p.hand.push(
+      ...p.pile.splice(
+        p.pile.findIndex((c) => c.id === option.take),
+        1,
+      ),
+    );
+  } else if (kind === "restore" || kind === "steal") {
+    const pool = (kind === "restore" ? p : q).discard;
+    const indices = pool.flatMap((c, i) => (ordinaryTarget(c) ? [i] : []));
+    const pick =
+      option.pick ??
+      indices[((Math.imul(seed, 1664525) + 1013904223) >>> 0) % indices.length];
+    p.hand.push(...pool.splice(pick, 1));
+  } else if (kind === "peek") {
+    const cards = q.hand.slice();
+    shuffleCards(cards, seed);
+    p.inspected = cards.slice(0, 3).map((c) => c.name);
+  } else if (kind === "shuffle") {
+    m.players.forEach((player, i) => {
+      player.pile.push(...player.discard.splice(0));
+      shuffleCards(player.pile, seed ^ i);
+    });
+  } else {
+    const weather = applyLeader(option, p, q, p.pile);
+    if (weather) p.discard.push(weather);
+  }
+  p.used = true;
+  return (
+    def.name +
+    " / " +
+    (kind === "tutor" ? "Exchanged two cards for one" : option.label)
+  );
 }
 export function retainable(unit: Unit, side: Side) {
   return (
@@ -548,14 +707,9 @@ export function act(state: Match, a: Action, now: number) {
   const p = m.players[a.side];
   if (p.passed) return ignored;
   if (!expired && a.kind === "leader") {
-    const option = leaderOptions(a.side, p).find(
-      (c) => c.row === a.row && c.weatherId === a.weatherId,
-    );
-    if (!option || a.leader !== p.leader) return ignored;
-    const weather = applyLeader(option, p, m.players[other(a.side)], p.pile);
-    if (weather) p.discard.push(weather);
-    p.used = true;
-    events.push(leaderFor(p.faction).name + " · " + option.label);
+    const message = activate(m, a);
+    if (!message) return ignored;
+    events.push(message);
   } else if (!expired && a.kind === "play") {
     if (!Number.isInteger(a.index) || !p.hand[a.index]) return ignored;
     const card = p.hand[a.index];
@@ -591,7 +745,11 @@ export function act(state: Match, a: Action, now: number) {
     for (const player of m.players) {
       if (
         !player.passed &&
-        !leaderOptions(player === left ? 0 : 1, player).length &&
+        !leaderOptions(
+          player === left ? 0 : 1,
+          player,
+          player === left ? right : left,
+        ).length &&
         !player.hand.some((card) => choices(card, player).length)
       ) {
         player.passed = true;

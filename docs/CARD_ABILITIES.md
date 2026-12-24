@@ -1,5 +1,14 @@
 # Card abilities
 
+## 9.6 leader selection
+
+Choose independently for each seat after choosing decks. The original five defaults remain valid. Auto-pick evaluates the CPU deck. All 22 leaders have typed effects in packages/game-engine/leaders.ts. The faction split is 5 each for Northern Realms, Monsters, Nilfgaard and Scoia'tael, and 2 for Skellige.
+
+Active abilities spend one turn once per match. A cancelled selection spends nothing and the clock continues. Weather searches select an available matching card. Horn needs an occupied eligible row without a Horn. Row Scorch requires 10 opposing points in the specified row. Clear needs active weather. Agile movement only improves strength. The exchange requires two distinct hand cards and one deck card. Retrieval takes a unit into hand without triggering deployment. Peek samples up to three cards privately. Crach returns both discards to their respective decks if either has cards.
+
+Five automatic effects cover leader cancellation, an extra opening card, random revival, doubled Spy strength and weather resistance. These consume no turn. Faction bonuses resolve separately.
+
+
 The full traditional ability set is in Version 1 scope. The following
 interaction details are proposed defaults for implementation and playtesting.
 

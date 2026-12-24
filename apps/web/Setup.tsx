@@ -11,8 +11,13 @@ import {
   valid,
   type Card,
 } from "../../packages/cards";
-import { levels, type Level } from "../../packages/bot";
-import { leaderFor } from "../../packages/game-engine";
+import { chooseLeader, levels, type Level } from "../../packages/bot";
+import {
+  leaderFor,
+  leaders,
+  type LeaderId,
+  type Leader,
+} from "../../packages/game-engine";
 import { loadDecks, saveDecks, type Saved } from "./storage";
 const Library = React.lazy(() => import("./Catalogue"));
 const starters = factions.map((f) => ({
@@ -38,14 +43,22 @@ type Filter = keyof typeof filters;
 export function Setup({
   play,
 }: {
-  play: (decks: [Card[], Card[]], difficulty: Level) => void;
+  play: (
+    decks: [Card[], Card[]],
+    difficulty: Level,
+    ids: [LeaderId, LeaderId],
+  ) => void;
 }) {
   const [difficulty, setDifficulty] = useState<Level>("Normal");
   const [library, setLibrary] = useState(() => loadDecks());
   const [browsing, browse] = useState(false);
   const [editing, edit] = useState(false);
   const [picks, pick] = useState([0, 1]);
-  const [chosen, choose] = useState([true, true]);
+  const [chosen, choose] = useState<(LeaderId | "" | undefined)[]>([
+    undefined,
+    undefined,
+  ]);
+  const [detail, showLeader] = useState<Leader | null>(null);
   const all = [...starters, ...library.decks];
   const [source, setSource] = useState(0);
   const [cards, setCards] = useState(starters[0].cards);
@@ -118,6 +131,12 @@ export function Setup({
       tell("Deck deleted.");
     }
   }
+  const selected = picks.map((index, i) => {
+    const f = factionOf(all[index].cards);
+    return (
+      leaders.find((l) => l.faction === f && l.id === chosen[i]) ?? leaderFor(f)
+    );
+  });
   const options = all.map((d, i) => (
     <option key={i} value={i}>
       {d.name} · {factionOf(d.cards)}
@@ -141,14 +160,20 @@ export function Setup({
         {library.warning && <p role="alert">{library.warning}</p>}
         {picks.map((id, i) => {
           const faction = factionOf(all[id].cards),
-            leader = leaderFor(faction),
+            leader = selected[i],
             who = i ? "CPU" : "Your";
           return (
             <section
               className={faction === "Northern Realms" ? "aurora" : "ember"}
               key={i}
             >
-              <CardArtwork card={leader} />
+              <button
+                className="leader-art"
+                aria-label={"Inspect " + leader.name}
+                onClick={() => showLeader(leader)}
+              >
+                <CardArtwork card={leader} />
+              </button>
               <label>
                 {who} deck
                 <select
@@ -159,7 +184,7 @@ export function Setup({
                         i === n ? Number(e.target.value) : v,
                       ),
                     );
-                    choose(chosen.map((v, n) => n === i || v));
+                    choose(chosen.map((v, n) => (n === i ? undefined : v)));
                   }}
                 >
                   {options}
@@ -168,18 +193,39 @@ export function Setup({
               <label>
                 {who} leader
                 <select
-                  value={chosen[i] ? leader.id : ""}
+                  value={chosen[i] === "" ? "" : leader.id}
                   onChange={(e) =>
                     choose(
-                      chosen.map((v, n) => (n === i ? !!e.target.value : v)),
+                      chosen.map((v, n) =>
+                        n === i ? (e.target.value as LeaderId | "") : v,
+                      ),
                     )
                   }
                 >
                   <option value="">Choose leader</option>
-                  <option value={leader.id}>{leader.name}</option>
+                  {leaders
+                    .filter((l) => l.faction === faction)
+                    .map((l) => (
+                      <option key={l.id} value={l.id}>
+                        {l.name}
+                      </option>
+                    ))}
                 </select>
               </label>
-              <p>{leader.ability}</p>
+              {i === 1 && (
+                <button
+                  className="auto-leader"
+                  onClick={() =>
+                    choose([chosen[0], chooseLeader(all[id].cards)])
+                  }
+                >
+                  Auto-pick CPU leader
+                </button>
+              )}
+              <p>
+                {leader.passive ? "Passive / " : "Once per match / "}
+                {leader.ability}
+              </p>
               <small>
                 {faction} · {leader.bonus}
               </small>
@@ -200,14 +246,34 @@ export function Setup({
         <button
           className="primary"
           disabled={
-            !chosen.every(Boolean) || !picks.every((i) => valid(all[i].cards))
+            chosen.includes("") || !picks.every((i) => valid(all[i].cards))
           }
           onClick={() =>
-            play([all[picks[0]].cards, all[picks[1]].cards], difficulty)
+            play([all[picks[0]].cards, all[picks[1]].cards], difficulty, [
+              selected[0].id,
+              selected[1].id,
+            ])
           }
         >
           Deal cards
         </button>
+        {detail && (
+          <dialog
+            aria-label="Leader preview"
+            ref={(el) => {
+              if (el && !el.open) el.showModal();
+            }}
+            onClose={() => showLeader(null)}
+          >
+            <h2>{detail.name}</h2>
+            <CardArtwork card={detail} />
+            <p>
+              {detail.faction} / {detail.passive ? "Passive" : "Once per match"}
+            </p>
+            <p>{detail.ability}</p>
+            <button onClick={() => showLeader(null)}>Close</button>
+          </dialog>
+        )}
       </main>
     );
   const visible = catalogue.filter(

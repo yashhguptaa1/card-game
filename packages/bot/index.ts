@@ -4,6 +4,7 @@ import {
   tieAdvantage,
   ordinaryTarget,
   leaderOptions,
+  leaders,
   applyLeader,
   retainable,
   choices,
@@ -17,6 +18,40 @@ import {
 } from "../game-engine";
 export const levels = ["Easy", "Normal", "Hard"] as const;
 export type Level = (typeof levels)[number];
+// Setup only: score the CPU's own list without consulting the opposing deck.
+export function chooseLeader(deck: Card[]) {
+  const faction = deck.find((c) => c.faction !== "Neutral")?.faction;
+  const options = leaders.filter((l) => l.faction === faction);
+  if (!options.length) throw Error("A faction deck is required");
+  function value(l: (typeof options)[number]) {
+    const e = l.effect;
+    if (e.kind === "horn")
+      return (
+        deck
+          .filter((c) => !c.hero && c.eligibleRows.includes(e.row))
+          .reduce((n, c) => n + c.power, 0) / 6
+      );
+    if (e.kind === "weather")
+      return deck.some(
+        (c) =>
+          c.special &&
+          [
+            "Biting Frost",
+            "Torrential Rain",
+            "Impenetrable Fog",
+            "Clear Weather",
+          ].includes(c.special),
+      )
+        ? 3
+        : 0;
+    if (e.kind === "agile")
+      return deck.filter((c) => c.abilities.includes("Agile")).length;
+    if (e.kind === "extra" || e.kind === "resist") return 6;
+    if (e.kind === "steal" || e.kind === "restore") return 5;
+    return 2;
+  }
+  return options.sort((a, b) => value(b) - value(a))[0].id;
+}
 export function chooseStarter(side: Side, hand: Card[]): Side {
   return hand.some((c) => c.abilities.includes("Spy")) ? side : other(side);
 }
@@ -61,7 +96,7 @@ export function mulligan(
     .slice(0, Math.min(2, available))
     .map((c) => c.index);
 }
-type Public = Omit<Player, "pile" | "hand"> & { cards: number };
+type Public = Omit<Player, "pile" | "hand" | "inspected"> & { cards: number };
 type Own = Public & { hand: Card[]; remaining: Card[] };
 export function publicField(
   {
@@ -71,6 +106,9 @@ export function publicField(
     discard,
     faction,
     leader,
+    cancelled,
+    doubleSpies,
+    randomMedic,
     used,
     passed,
     wins,
@@ -84,6 +122,9 @@ export function publicField(
     discard,
     faction,
     leader,
+    cancelled,
+    doubleSpies,
+    randomMedic,
     used,
     passed,
     wins,
@@ -102,6 +143,9 @@ export function ownView(p: Player): Own {
 function copy(f: Field) {
   return {
     leader: f.leader,
+    cancelled: f.cancelled,
+    doubleSpies: f.doubleSpies,
+    randomMedic: f.randomMedic,
     board: [...f.board],
     horns: [...f.horns],
     weather: [...f.weather],
@@ -129,6 +173,50 @@ type Candidate = {
   cost: number;
   value: number;
 };
+function leaderMoves(side: Side, turn: number, p: Own, q: Public) {
+  const kind = leaders.find((l) => l.id === p.leader)?.effect.kind;
+  const worth = (c: Card) =>
+    c.power +
+    (c.hero ? 3 : 0) +
+    (c.abilities.includes("Spy") ? 8 : 0) +
+    (c.abilities.includes("Medic") ? 5 : 0) +
+    (c.special ? 3 : 0);
+  const drop = p.hand
+    .map((c, i) => ({ i, v: worth(c) }))
+    .sort((a, b) => a.v - b.v)
+    .slice(0, 2);
+  return leaderOptions(side, p, q)
+    .map((option) => {
+      const action: Action = {
+        side,
+        turn,
+        kind: "leader",
+        leader: p.leader,
+        row: option.row,
+        weatherId: option.weatherId,
+        pick: option.pick,
+        take: option.take,
+        drop: option.take ? drop.map((d) => d.i) : undefined,
+      };
+      let benefit = 0;
+      if (option.pick !== undefined)
+        benefit = worth((kind === "restore" ? p : q).discard[option.pick]) + 3;
+      if (option.take)
+        benefit =
+          worth(p.remaining.find((c) => c.id === option.take)!) -
+          drop.reduce((sum, d) => sum + d.v, 0);
+      if (option.pick === undefined && (kind === "steal" || kind === "restore"))
+        benefit = 6;
+      if (kind === "peek") benefit = Math.min(3, q.cards);
+      if (kind === "shuffle")
+        benefit =
+          (q.faction === "Skellige" ? 5 : 1) * q.discard.length -
+          (p.faction === "Skellige" ? 5 : 1) * p.discard.length;
+      return { option, action, benefit };
+    })
+    .sort((a, b) => b.benefit - a.benefit)
+    .slice(0, 8);
+}
 function candidates(side: Side, turn: number, p: Own, q: Public) {
   const moves: Candidate[] = [];
   const final = p.wins === 1 && q.wins === 1;
@@ -167,23 +255,16 @@ function candidates(side: Side, turn: number, p: Own, q: Public) {
       (cost < 0 ? 3 * (1 - cost) : 0);
     moves.push({ action, field: a, enemy: b, lead, cost, value });
   }
-  for (const option of leaderOptions(side, p)) {
+  for (const { option, action, benefit } of leaderMoves(side, turn, p, q)) {
     const a = copy(p),
-      b = { ...copy(q), discard: q.discard };
+      b = { ...copy(q), discard: [...q.discard] };
     applyLeader(option, a, b, [...p.remaining]);
-    add(
-      {
-        side,
-        turn,
-        kind: "leader",
-        leader: p.leader,
-        row: option.row,
-        weatherId: option.weatherId,
-      },
-      a,
-      b,
-      0.45,
-    );
+    if (
+      option.pick !== undefined &&
+      leaders.find((l) => l.id === p.leader)?.effect.kind === "steal"
+    )
+      b.discard.splice(option.pick, 1);
+    add(action, a, b, 0.45, benefit);
   }
   const seen = new Set<string>();
   for (const [index, card] of p.hand.entries()) {
@@ -312,17 +393,7 @@ export function choose(
           revival: option.revival,
         };
     }
-    const option = leaderOptions(side, p)[0];
-    if (option)
-      return {
-        kind: "leader",
-        leader: p.leader,
-        side,
-        turn,
-        row: option.row,
-        weatherId: option.weatherId,
-      };
-    return pass;
+    return leaderMoves(side, turn, p, q)[0]?.action ?? pass;
   }
   const moves = candidates(side, turn, p, q);
   if (!moves.length) return finish("no moves", pass);
@@ -343,12 +414,16 @@ export function choose(
   const counter =
     level === "Hard" &&
     !q.passed &&
-    leaderOptions(other(side), {
-      ...q,
-      remaining: starterDeck(q.faction).filter(
-        (c) => !q.discard.some((d) => d.id === c.id),
-      ),
-    }).some((option) => {
+    leaderOptions(
+      other(side),
+      {
+        ...q,
+        remaining: starterDeck(q.faction).filter(
+          (c) => !q.discard.some((d) => d.id === c.id),
+        ),
+      },
+      p,
+    ).some((option) => {
       const a = copy(p),
         b = copy(q);
       applyLeader(option, b, a, starterDeck(q.faction));

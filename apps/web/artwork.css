@@ -191,3 +191,26 @@ dialog .artwork {
   font: 16px/20px Georgia;
   color: #ffdc98;
 }
+
+.workshop .leader-art {
+  grid-row: 1/3;
+  align-self: center;
+  padding: 0;
+  line-height: 0;
+  width: 100%;
+}
+dialog fieldset {
+  min-width: 0;
+}
+dialog [aria-pressed="true"] {
+  background: #a2f3de;
+  color: #13273a;
+}
+
+.auto-leader {
+  grid-column: 1/-1;
+  justify-self: end;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 13px;
+}

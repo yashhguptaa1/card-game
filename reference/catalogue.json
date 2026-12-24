@@ -16,7 +16,7 @@
     "Character_Art_Description": "King Foltest of Temeria in royal tunic and crown holding court.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Foltest%3A_King_of_Temeria_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "nr_foltest_king_of_temeria",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -41,7 +41,7 @@
     "Character_Art_Description": "Foltest armored in Temerian lilies commanding northern armies.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Foltest%3A_Lord_Commander_of_the_North_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "nr_foltest_lord_commander_of_the_north",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -66,7 +66,7 @@
     "Character_Art_Description": "Younger Foltest in regal Temerian cloak with sword.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Foltest%3A_Son_of_Medell_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "nr_foltest_son_of_medell",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -118,7 +118,7 @@
     "Character_Art_Description": "Battle-hardened Foltest in full steel plate armor.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Foltest%3A_The_Steel-Forged_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "nr_foltest_the_steel_forged",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -788,7 +788,7 @@
     "Character_Art_Description": "Emhyr standing beside imperial banners in formal black attire.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Emhyr_var_Emreis%3A_Emperor_of_Nilfgaard_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "ng_emhyr_var_emreis_emperor_of_nilfgaard",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -838,7 +838,7 @@
     "Character_Art_Description": "Emhyr surveying a northern campaign war map.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Emhyr_var_Emreis%3A_Invader_of_the_North_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "ng_emhyr_var_emreis_invader_of_the_north",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -863,7 +863,7 @@
     "Character_Art_Description": "Emhyr clad in black imperial war armor clutching a sword.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Emhyr_var_Emreis%3A_The_Relentless_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "ng_emhyr_var_emreis_the_relentless",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -888,7 +888,7 @@
     "Character_Art_Description": "Emhyr illuminated by firelight with stern imperial gaze.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Emhyr_var_Emreis%3A_The_White_Flame_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "ng_emhyr_var_emreis_the_white_flame",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1638,7 +1638,7 @@
     "Character_Art_Description": "Francesca adorned with golden leaves and woodland flowers.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Francesca_Findabair%3A_Daisy_of_the_Valley_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "st_francesca_findabair_daisy_of_the_valley",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1663,7 +1663,7 @@
     "Character_Art_Description": "Francesca channeling woodland light surrounded by elves.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Francesca_Findabair%3A_Hope_of_the_Aen_Seidhe_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "st_francesca_findabair_hope_of_the_aen_seidhe",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1688,7 +1688,7 @@
     "Character_Art_Description": "Elven Queen Francesca Findabair in emerald forest gown.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Francesca_Findabair%3A_Pureblood_Elf_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "st_francesca_findabair_pureblood_elf",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1713,7 +1713,7 @@
     "Character_Art_Description": "Francesca commanding elven warriors from Dol Blathanna.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Francesca_Findabair%3A_Queen_of_Dol_Blathanna_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "st_francesca_findabair_queen_of_dol_blathanna",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2338,7 +2338,7 @@
     "Character_Art_Description": "Eredin holding a goblet of poison with sinister poise.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Eredin_Br%C3%A9acc_Glas%3A_The_Treacherous_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "mo_eredin_breacc_glas_the_treacherous",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2363,7 +2363,7 @@
     "Character_Art_Description": "Spectral Eredin emerging from the White Frost blizzard.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Eredin%3A_Bringer_of_Death_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "mo_eredin_bringer_of_death",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2388,7 +2388,7 @@
     "Character_Art_Description": "Eredin riding his armored steed leading the Red Riders.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Eredin%3A_Commander_of_the_Red_Riders_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "mo_eredin_commander_of_the_red_riders",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2413,7 +2413,7 @@
     "Character_Art_Description": "Unmasked Eredin wielding frost magic amid ruined realms.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Eredin%3A_Destroyer_of_Worlds_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "mo_eredin_destroyer_of_worlds",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3360,7 +3360,7 @@
     "Character_Art_Description": "Jarl Crach an Craite with braided red beard and broadsword.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Crach_an_Craite_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "sk_crach_an_craite",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
