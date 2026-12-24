@@ -11,10 +11,10 @@ export const referenceToLegacy = new Map(
 );
 export const factionProfiles = [
   { name: "Northern Realms", passive: "round-win-draw" },
-  { name: "Nilfgaardian Empire", passive: "pending" },
-  { name: "Scoia'tael", passive: "pending" },
+  { name: "Nilfgaardian Empire", passive: "win-ties" },
+  { name: "Scoia'tael", passive: "choose-opener" },
   { name: "Monsters", passive: "unit-retention" },
-  { name: "Skellige", passive: "pending" },
+  { name: "Skellige", passive: "round-three-revival" },
   { name: "Neutral", passive: null },
 ].map((profile) => ({
   ...profile,

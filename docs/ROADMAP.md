@@ -48,4 +48,5 @@ Version 1 display names and the complete text reference catalogue are mapped. Re
 - 9.1B through 9.1D cover unit corrections, leaders and interaction evidence. Provisional questions remain in [the audit](RULES_AUDIT.md).
 - 9.2 adds local artwork and 9.3 adds original portraits.
 - 9.4 adds the [complete catalogue](CATALOGUE.md), capability matrix, private-art boundary and source verification. The playable roster is unchanged.
-- Next, verify and implement missing leader abilities, faction passives, unit and special effects, tokens and groups incrementally. Complete deck legality, CPU support, mobile interaction checks and full single-player match testing before multiplayer.
+- 9.5 makes all five factions playable with one leader each, Neutral support and 25 ordered faction matchups. See the rules audit for provisional interactions.
+- 9.6 remains scheduled for additional leaders. Remaining units, tokens, special effects, deck legality, CPU balance and full mobile testing are still single-player work. Milestone 10 remains postponed.

@@ -1,4 +1,4 @@
-﻿{
+{
   "mira": {
     "referenceId": "nr_yarpen_zigrin",
     "name": "Yarpen Zigrin"
@@ -105,7 +105,7 @@
   },
   "horn": {
     "referenceId": "neu_commanders_horn",
-    "name": "Commander\u0027s Horn"
+    "name": "Commander's Horn"
   },
   "scorch": {
     "referenceId": "neu_scorch",
@@ -122,5 +122,149 @@
   "cinder": {
     "referenceId": "mo_eredin_king_of_the_wild_hunt",
     "name": "Eredin: King of the Wild Hunt"
+  },
+  "ng_letho_of_gulet": {
+    "name": "Letho of Gulet",
+    "referenceId": "ng_letho_of_gulet"
+  },
+  "ng_stefan_skellen": {
+    "name": "Stefan Skellen",
+    "referenceId": "ng_stefan_skellen"
+  },
+  "ng_young_emissary": {
+    "name": "Young Emissary",
+    "referenceId": "ng_young_emissary"
+  },
+  "ng_impera_brigade_guard": {
+    "name": "Impera Brigade Guard",
+    "referenceId": "ng_impera_brigade_guard"
+  },
+  "ng_nausicaa_cavalry_rider": {
+    "name": "Nausicaa Cavalry Rider",
+    "referenceId": "ng_nausicaa_cavalry_rider"
+  },
+  "ng_black_infantry_archer": {
+    "name": "Black Infantry Archer",
+    "referenceId": "ng_black_infantry_archer"
+  },
+  "ng_tibor_eggebracht": {
+    "name": "Tibor Eggebracht",
+    "referenceId": "ng_tibor_eggebracht"
+  },
+  "ng_assire_var_anahid": {
+    "name": "Assire var Anahid",
+    "referenceId": "ng_assire_var_anahid"
+  },
+  "ng_etolian_auxiliary_archers": {
+    "name": "Etolian Auxiliary Archers",
+    "referenceId": "ng_etolian_auxiliary_archers"
+  },
+  "ng_heavy_zerrikanian_fire_scorpion": {
+    "name": "Heavy Zerrikanian Fire Scorpion",
+    "referenceId": "ng_heavy_zerrikanian_fire_scorpion"
+  },
+  "ng_morvran_voorhis": {
+    "name": "Morvran Voorhis",
+    "referenceId": "ng_morvran_voorhis"
+  },
+  "ng_siege_engineer": {
+    "name": "Siege Engineer",
+    "referenceId": "ng_siege_engineer"
+  },
+  "ng_emhyr_var_emreis_his_imperial_majesty": {
+    "name": "Emhyr var Emreis: His Imperial Majesty",
+    "referenceId": "ng_emhyr_var_emreis_his_imperial_majesty"
+  },
+  "st_havekar_smuggler": {
+    "name": "Havekar Smuggler",
+    "referenceId": "st_havekar_smuggler"
+  },
+  "st_mahakaman_defender": {
+    "name": "Mahakaman Defender",
+    "referenceId": "st_mahakaman_defender"
+  },
+  "st_dwarven_skirmisher": {
+    "name": "Dwarven Skirmisher",
+    "referenceId": "st_dwarven_skirmisher"
+  },
+  "st_eithne": {
+    "name": "Eithné",
+    "referenceId": "st_eithne"
+  },
+  "st_iorveth": {
+    "name": "Iorveth",
+    "referenceId": "st_iorveth"
+  },
+  "st_milva": {
+    "name": "Milva",
+    "referenceId": "st_milva"
+  },
+  "st_dol_blathanna_scout": {
+    "name": "Dol Blathanna Scout",
+    "referenceId": "st_dol_blathanna_scout"
+  },
+  "st_havekar_healer": {
+    "name": "Havekar Healer",
+    "referenceId": "st_havekar_healer"
+  },
+  "st_dennis_cranmer": {
+    "name": "Dennis Cranmer",
+    "referenceId": "st_dennis_cranmer"
+  },
+  "st_ida_emean_aep_sivney": {
+    "name": "Ida Emean aep Sivney",
+    "referenceId": "st_ida_emean_aep_sivney"
+  },
+  "st_francesca_findabair_the_beautiful": {
+    "name": "Francesca Findabair: The Beautiful",
+    "referenceId": "st_francesca_findabair_the_beautiful"
+  },
+  "sk_blueboy_lugos": {
+    "name": "Blueboy Lugos",
+    "referenceId": "sk_blueboy_lugos"
+  },
+  "sk_clan_an_craite_warrior": {
+    "name": "Clan an Craite Warrior",
+    "referenceId": "sk_clan_an_craite_warrior"
+  },
+  "sk_madman_lugos": {
+    "name": "Madman Lugos",
+    "referenceId": "sk_madman_lugos"
+  },
+  "sk_clan_drummond_shield_maiden": {
+    "name": "Clan Drummond Shield Maiden",
+    "referenceId": "sk_clan_drummond_shield_maiden"
+  },
+  "sk_clan_heymaey_skald": {
+    "name": "Clan Heymaey Skald",
+    "referenceId": "sk_clan_heymaey_skald"
+  },
+  "sk_clan_tordarroch_armorsmith": {
+    "name": "Clan Tordarroch Armorsmith",
+    "referenceId": "sk_clan_tordarroch_armorsmith"
+  },
+  "sk_donar_an_hindar": {
+    "name": "Donar an Hindar",
+    "referenceId": "sk_donar_an_hindar"
+  },
+  "sk_hjalmar": {
+    "name": "Hjalmar",
+    "referenceId": "sk_hjalmar"
+  },
+  "sk_clan_brokvar_archer": {
+    "name": "Clan Brokvar Archer",
+    "referenceId": "sk_clan_brokvar_archer"
+  },
+  "sk_light_longship": {
+    "name": "Light Longship",
+    "referenceId": "sk_light_longship"
+  },
+  "sk_war_longship": {
+    "name": "War Longship",
+    "referenceId": "sk_war_longship"
+  },
+  "sk_king_bran": {
+    "name": "King Bran",
+    "referenceId": "sk_king_bran"
   }
 }

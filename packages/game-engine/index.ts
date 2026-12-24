@@ -16,7 +16,12 @@ export type Unit = Card & { row: Row; owner?: Side };
 export function ordinaryTarget(card: Card) {
   return card.type === "unit" && !card.hero;
 }
-export type Field = { board: Unit[]; weather: Row[]; horns: Row[] };
+export type Field = {
+  leader?: LeaderId;
+  board: Unit[];
+  weather: Row[];
+  horns: Row[];
+};
 export function strength(board: Unit[], index: number, field?: Field) {
   const unit = board[index];
   if (!ordinaryTarget(unit)) return unit.power;
@@ -32,7 +37,11 @@ export function strength(board: Unit[], index: number, field?: Field) {
     )
       bonds++;
   });
-  const base = field?.weather.includes(unit.row) ? 1 : unit.power;
+  const base = field?.weather.includes(unit.row)
+    ? field.leader === "sk_king_bran"
+      ? Math.ceil(unit.power / 2)
+      : 1
+    : unit.power;
   return (
     (base * Math.max(1, bonds) + morale) *
     (field?.horns.includes(unit.row) ? 2 : 1)
@@ -56,6 +65,29 @@ export const leaders = [
     ability: "Play a weather card from your deck, including Clear Weather.",
     bonus:
       "Keep one random eligible Monsters unit between rounds, even after a tie or loss.",
+  },
+
+  {
+    faction: "Nilfgaardian Empire",
+    id: "ng_emhyr_var_emreis_his_imperial_majesty",
+    ...naming("ng_emhyr_var_emreis_his_imperial_majesty"),
+    ability: "Play Torrential Rain from your deck.",
+    bonus: "Win tied rounds unless both sides are Nilfgaard.",
+  },
+  {
+    faction: "Scoia'tael",
+    id: "st_francesca_findabair_the_beautiful",
+    ...naming("st_francesca_findabair_the_beautiful"),
+    ability: "Double an occupied friendly Ranged row without a Horn.",
+    bonus: "Choose the opening player. In a mirror the coin toss stands.",
+  },
+  {
+    faction: "Skellige",
+    id: "sk_king_bran",
+    ...naming("sk_king_bran"),
+    ability:
+      "Always active. Weather halves ordinary base strength, rounded up.",
+    bonus: "At round three, revive up to two random non-Hero units.",
   },
 ] as const;
 export function leaderFor(faction: Faction) {
@@ -152,6 +184,15 @@ export function start(
     turn: 0,
   };
 }
+export function openingChooser(m: Match): Side | null {
+  const [a, b] = m.players.map((p) => p.faction === "Scoia'tael");
+  return a === b ? null : a ? 0 : 1;
+}
+export function tieAdvantage(a: Faction, b: Faction) {
+  return (
+    Number(a === "Nilfgaardian Empire") - Number(b === "Nilfgaardian Empire")
+  );
+}
 export function confirmOpening(
   state: Match,
   side: Side,
@@ -159,6 +200,7 @@ export function confirmOpening(
   seed: number,
   now: number,
   leader: LeaderId = state.players[side]?.leader,
+  first?: Side,
 ): Match {
   if (
     leader !== state.players[side]?.leader ||
@@ -166,6 +208,9 @@ export function confirmOpening(
     state.seed !== seed ||
     state.confirmed[side] !== false
   )
+    return state;
+  const chooser = openingChooser(state);
+  if (chooser === side ? first !== 0 && first !== 1 : first !== undefined)
     return state;
   const { hand, pile } = state.players[side];
   if (
@@ -189,6 +234,12 @@ export function confirmOpening(
       const j = Math.floor((rng / 4294967296) * (i + 1));
       [player.pile[i], player.pile[j]] = [player.pile[j], player.pile[i]];
     }
+  }
+  if (first !== undefined) {
+    next.active = next.starter = first;
+    next.bonuses = [
+      player.faction + " chose " + (first === 0 ? "you" : "CPU") + " to start",
+    ];
   }
   player.leader = leader;
   next.confirmed[side] = true;
@@ -379,6 +430,11 @@ export function leaderOptions(
   > & { pile?: Card[]; remaining?: Card[] },
 ): Choice[] {
   if (p.used || p.passed || p.leader !== leaderFor(p.faction).id) return [];
+  if (p.leader === "sk_king_bran") return [];
+  if (p.leader === "ng_emhyr_var_emreis_his_imperial_majesty")
+    return (p.pile ?? p.remaining ?? [])
+      .filter((c) => c.special === "Torrential Rain")
+      .map((c) => ({ weatherId: c.id, label: "Play " + c.name }));
   if (p.leader === "cinder")
     return (p.pile ?? p.remaining ?? [])
       .filter(
@@ -389,7 +445,7 @@ export function leaderOptions(
       .map((c) => ({ weatherId: c.id, label: "Play " + c.name }))
       .sort((a, b) => a.label.localeCompare(b.label));
   return rows
-    .filter((row) => row === "Siege")
+    .filter((row) => row === (p.leader === "solenne" ? "Siege" : "Ranged"))
     .filter(
       (row) =>
         !p.horns.includes(row) &&
@@ -444,6 +500,38 @@ function betweenRounds(m: Match, scores: [number, number]) {
     }
   }
   return kept;
+}
+// Run after both sides have discarded and cleared weather. Each side has its own seeded stream.
+function reviveSkellige(m: Match) {
+  for (const side of [0, 1] as const) {
+    const p = m.players[side];
+    if (p.faction !== "Skellige") continue;
+    const pool = p.discard.filter(ordinaryTarget);
+    let seed = m.seed ^ Math.imul(side + 1, 0x9e3779b9);
+    const selected: Card[] = [];
+    while (pool.length && selected.length < 2) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const [card] = pool.splice(
+        Math.floor((seed / 4294967296) * pool.length),
+        1,
+      );
+      selected.push(card);
+      p.discard.splice(p.discard.indexOf(card), 1);
+    }
+    const notes: string[] = [];
+    for (const card of selected) {
+      const choice = choices(card, p)[0];
+      deploy(card, choice, side, p, m.players[other(side)], p, seed, notes);
+    }
+    m.bonuses.push(
+      (side ? "CPU" : "You") +
+        " / Skellige: " +
+        (selected.length
+          ? "revived " + selected.map((c) => c.name).join(", ")
+          : "no eligible units"),
+      ...notes,
+    );
+  }
 }
 export function act(state: Match, a: Action, now: number) {
   const events: string[] = [];
@@ -519,12 +607,16 @@ export function act(state: Match, a: Action, now: number) {
       y = total(right.board, right);
     m.history.push([x, y]);
     events.push("round ended");
-    if (x >= y) left.wins++;
-    if (y >= x) right.wins++;
+    const advantage = x === y ? tieAdvantage(left.faction, right.faction) : 0;
+    const outcome = x - y + advantage;
+    if (outcome >= 0) left.wins++;
+    if (outcome <= 0) right.wins++;
     const finished = left.wins >= 2 || right.wins >= 2;
-    m.bonuses = [];
+    m.bonuses = advantage
+      ? [(advantage > 0 ? "You" : "CPU") + " / Nilfgaard won the tie"]
+      : [];
     const retained = finished ? undefined : betweenRounds(m, [x, y]);
-    events.push(...m.bonuses);
+
     for (const player of m.players)
       for (const unit of player.board.splice(0)) {
         if (retained?.has(unit)) {
@@ -537,6 +629,8 @@ export function act(state: Match, a: Action, now: number) {
       player.weather = [];
       player.horns = [];
     }
+    if (!finished && m.history.length === 2) reviveSkellige(m);
+    events.push(...m.bonuses);
     if (finished) {
       m.result =
         left.wins === right.wins ? "draw" : left.wins > right.wins ? 0 : 1;
@@ -545,7 +639,8 @@ export function act(state: Match, a: Action, now: number) {
       events.push("match ended");
       break;
     }
-    m.active = m.starter = x === y ? other(m.starter) : x > y ? 0 : 1;
+    m.active = m.starter =
+      outcome === 0 ? other(m.starter) : outcome > 0 ? 0 : 1;
     for (const player of m.players) {
       player.passed = false;
     }
