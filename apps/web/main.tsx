@@ -38,7 +38,8 @@ const descriptions = {
   "Torrential Rain": "Siege",
   "Clear Weather": "Clear weather from both sides.",
   "Commander's Horn": "Double non-Hero strength in one friendly row.",
-  Scorch: "Destroy all strongest non-Hero units on both sides.",
+  Scorch:
+    "Remove every non-Hero tied for highest current strength across both sides. No minimum.",
   Decoy: "Return a friendly non-Hero to hand. Leave a zero-strength Decoy.",
 };
 function Unit({ card }: { card: Card }) {
@@ -320,9 +321,11 @@ function Game({
                   ? "Used"
                   : cpu.passed
                     ? "Passed"
-                    : leaderOptions(1, cpu).length
-                      ? "Ready"
-                      : "No target"}
+                    : cpu.leader === "cinder"
+                      ? "Unused"
+                      : leaderOptions(1, cpu).length
+                        ? "Ready"
+                        : "No target"}
               </summary>
               {leaders.map((l, i) => (
                 <div key={i}>
@@ -347,6 +350,7 @@ function Game({
                     turn,
                     leader: you.leader,
                     row: option.row,
+                    weatherId: option.weatherId,
                   })
                 }
               >

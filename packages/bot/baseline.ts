@@ -2,6 +2,7 @@ import type { Card } from "../cards";
 import {
   total,
   leaderOptions,
+  applyLeader,
   retainable,
   type Player,
   choices,
@@ -84,11 +85,7 @@ export function choose(
     })) {
       const a = clone(own),
         b = clone(enemy);
-      if (option.row) a.horns.push(option.row);
-      else {
-        a.weather = [];
-        b.weather = [];
-      }
+      applyLeader(option, a, b, [...(own.pile ?? [])]);
       const gain = score(a, b);
       if (gain > 0 && gain + 2 > best) {
         best = gain + 2;
@@ -98,6 +95,7 @@ export function choose(
           turn,
           leader: own.leader,
           row: option.row,
+          weatherId: option.weatherId,
         };
       }
     }

@@ -2,6 +2,7 @@ import { starterDeck, type Card } from "../cards";
 import {
   total,
   leaderOptions,
+  applyLeader,
   retainable,
   choices,
   resolve,
@@ -143,15 +144,23 @@ function candidates(side: Side, turn: number, p: Own, q: Public) {
       (cost < 0 ? 3 * (1 - cost) : 0);
     moves.push({ action, field: a, enemy: b, lead, cost, value });
   }
-  for (const { row } of leaderOptions(side, p)) {
+  for (const option of leaderOptions(side, p)) {
     const a = copy(p),
       b = { ...copy(q), discard: q.discard };
-    if (row) a.horns.push(row);
-    else {
-      a.weather = [];
-      b.weather = [];
-    }
-    add({ side, turn, kind: "leader", leader: p.leader, row }, a, b, 0.45);
+    applyLeader(option, a, b, [...p.remaining]);
+    add(
+      {
+        side,
+        turn,
+        kind: "leader",
+        leader: p.leader,
+        row: option.row,
+        weatherId: option.weatherId,
+      },
+      a,
+      b,
+      0.45,
+    );
   }
   const seen = new Set<string>();
   for (const [index, card] of p.hand.entries()) {
@@ -168,15 +177,8 @@ function candidates(side: Side, turn: number, p: Own, q: Public) {
       let cost = 1,
         reuse = 0;
       if (card.special) {
-        const { returned, spent, removed } = resolve(card, choice, a, b);
-        // A reply can revive newly scorched units, including a Spy on our side.
-        if (card.special === "Scorch") {
-          b.discard = [
-            ...q.discard,
-            ...spent.filter((c) => c.owner === other(side)),
-            ...removed.filter((c) => c.owner !== side),
-          ];
-        }
+        const { returned, removed } = resolve(card, choice, a, b);
+        if (card.special === "Scorch") b.discard = [...q.discard, ...removed];
         if (returned) {
           cost = 0;
           if (
@@ -298,14 +300,15 @@ export function choose(
   const counter =
     level === "Hard" &&
     !q.passed &&
-    leaderOptions(other(side), q).some(({ row }) => {
+    leaderOptions(other(side), {
+      ...q,
+      remaining: starterDeck(q.faction).filter(
+        (c) => !q.discard.some((d) => d.id === c.id),
+      ),
+    }).some((option) => {
       const a = copy(p),
         b = copy(q);
-      if (row) b.horns.push(row);
-      else {
-        a.weather = [];
-        b.weather = [];
-      }
+      applyLeader(option, b, a, starterDeck(q.faction));
       return margin(a, b) <= 0;
     });
   if (

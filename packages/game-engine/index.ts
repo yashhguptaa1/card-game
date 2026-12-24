@@ -34,8 +34,7 @@ export function strength(board: Unit[], index: number, field?: Field) {
   });
   const base = field?.weather.includes(unit.row) ? 1 : unit.power;
   return (
-    (base + morale) *
-    Math.max(1, bonds) *
+    (base * Math.max(1, bonds) + morale) *
     (field?.horns.includes(unit.row) ? 2 : 1)
   );
 }
@@ -46,14 +45,15 @@ export const leaders = [
     faction: "Northern Realms",
     id: "solenne",
     ...naming("solenne"),
-    ability: "Double one friendly row with a non-Hero unit and no Horn.",
+    ability:
+      "Double friendly non-Hero Siege units unless Siege already has a Horn.",
     bonus: "Draw one after an outright win if the match continues.",
   },
   {
     faction: "Monsters",
     id: "cinder",
     ...naming("cinder"),
-    ability: "Clear all active weather on both sides.",
+    ability: "Play a weather card from your deck, including Clear Weather.",
     bonus:
       "Keep one random eligible Monsters unit between rounds, even after a tie or loss.",
   },
@@ -97,7 +97,7 @@ export type Action = { side: Side; turn: number } & (
       target?: number;
       row?: Row;
     }
-  | { kind: "leader"; leader: LeaderId; row?: Row }
+  | { kind: "leader"; leader: LeaderId; row?: Row; weatherId?: string }
   | { kind: "pass" | "timeout" }
 );
 export function start(
@@ -199,6 +199,7 @@ export function confirmOpening(
   return next;
 }
 export type Choice = {
+  weatherId?: string;
   revival?: string;
   chain?: { index: number; row: Row }[];
   row?: Row;
@@ -305,10 +306,7 @@ export function resolve(card: Card, choice: Choice, own: Field, enemy: Field) {
         fields.forEach((f, s) => {
           f.board = f.board.filter((unit, i) => {
             if (values[s][i] !== max) return true;
-            (s === 0 ? spent : removed).push({
-              ...unplace(unit),
-              owner: unit.owner,
-            });
+            (s === 0 ? spent : removed).push(unplace(unit));
             return false;
           });
         });
@@ -377,18 +375,42 @@ export function leaderOptions(
   p: Pick<
     Player,
     "faction" | "leader" | "used" | "passed" | "board" | "horns" | "weather"
-  >,
+  > & { pile?: Card[]; remaining?: Card[] },
 ): Choice[] {
   if (p.used || p.passed || p.leader !== leaderFor(p.faction).id) return [];
   if (p.leader === "cinder")
-    return p.weather.length ? [{ label: "Clear weather" }] : [];
+    return (p.pile ?? p.remaining ?? [])
+      .filter(
+        (c) =>
+          c.special === "Clear Weather" ||
+          (c.special && Object.values(weatherNames).includes(c.special)),
+      )
+      .map((c) => ({ weatherId: c.id, label: "Play " + c.name }))
+      .sort((a, b) => a.label.localeCompare(b.label));
   return rows
+    .filter((row) => row === "Siege")
     .filter(
       (row) =>
         !p.horns.includes(row) &&
         p.board.some((c) => c.row === row && ordinaryTarget(c)),
     )
     .map((row) => ({ row, label: "Double " + rowName(row) }));
+}
+export function applyLeader(
+  option: Choice,
+  own: Field,
+  enemy: Field,
+  pile: Card[],
+) {
+  if (option.row) {
+    own.horns.push(option.row);
+    return;
+  }
+  const index = pile.findIndex((c) => c.id === option.weatherId);
+  if (index < 0) throw Error("Missing leader weather");
+  const [card] = pile.splice(index, 1);
+  resolve(card, option, own, enemy);
+  return card;
 }
 export function retainable(unit: Unit, side: Side) {
   return (
@@ -437,10 +459,12 @@ export function act(state: Match, a: Action, now: number) {
   const p = m.players[a.side];
   if (p.passed) return ignored;
   if (!expired && a.kind === "leader") {
-    const option = leaderOptions(a.side, p).find((c) => c.row === a.row);
+    const option = leaderOptions(a.side, p).find(
+      (c) => c.row === a.row && c.weatherId === a.weatherId,
+    );
     if (!option || a.leader !== p.leader) return ignored;
-    if (option.row) p.horns.push(option.row);
-    else for (const player of m.players) player.weather = [];
+    const weather = applyLeader(option, p, m.players[other(a.side)], p.pile);
+    if (weather) p.discard.push(weather);
     p.used = true;
     events.push(leaderFor(p.faction).name + " · " + option.label);
   } else if (!expired && a.kind === "play") {
@@ -458,10 +482,8 @@ export function act(state: Match, a: Action, now: number) {
     p.hand.splice(a.index, 1);
     if (card.special) {
       const { spent, removed, returned } = resolve(card, choice, p, enemy);
-      for (const { owner, ...item } of spent)
-        (owner === undefined ? p : m.players[owner]).discard.push(item);
-      for (const { owner, ...item } of removed)
-        (owner === undefined ? enemy : m.players[owner]).discard.push(item);
+      p.discard.push(...spent);
+      enemy.discard.push(...removed);
       if (returned) p.hand.push(returned);
     } else deploy(card, choice, a.side, p, enemy, p, m.seed ^ m.turn, events);
     events.push("played " + card.name);
@@ -508,10 +530,7 @@ export function act(state: Match, a: Action, now: number) {
           player.board.push(unit);
           continue;
         }
-        (unit.owner === undefined
-          ? player
-          : m.players[unit.owner]
-        ).discard.push(unplace(unit));
+        player.discard.push(unplace(unit));
       }
     for (const player of m.players) {
       player.weather = [];

@@ -95,8 +95,9 @@ test("ties alternate and end in a draw", () => {
   expect(end.result).toBe("draw");
   expect(step(end)).toBe(end);
 });
-test("last card automatically passes", () => {
+test("last card automatically passes without an unused leader", () => {
   let m = step(start(3, 0));
+  m.players[m.active].used = true;
   m.players[m.active].hand = deck(m.active)
     .filter((c) => !c.musterGroup && !c.abilities.includes("Spy"))
     .slice(0, 10);
@@ -240,7 +241,7 @@ test("split rounds carry both hands into round three", () => {
   });
 });
 
-test("morale stacks before bond and heroes retain printed strength", () => {
+test("morale stacks after bond and heroes retain printed strength", () => {
   const unit = (id: string) => ({
     ...deck(0).find((c) => c.id === id)!,
     row: "Siege" as const,
@@ -252,7 +253,7 @@ test("morale stacks before bond and heroes retain printed strength", () => {
   expect(total([bond, { ...bond, bondGroup: "other" }])).toBe(16);
   expect(total([bond, { ...bond, row: "Melee" }])).toBe(16);
   const board = [bond, bond, morale, morale, hero];
-  expect(board.map((_, i) => strength(board, i))).toEqual([20, 20, 2, 2, 10]);
+  expect(board.map((_, i) => strength(board, i))).toEqual([18, 18, 2, 2, 10]);
   expect(ordinaryTarget(hero)).toBe(false);
   expect(bond.power).toBe(8);
 });
@@ -348,7 +349,7 @@ test.each(["Melee", "Ranged", "Siege"] as const)(
     for (const p of next.players) expect(p.weather).toEqual([]);
   },
 );
-test("weather then morale then bond then horn, immune hero and cleanup", () => {
+test("weather then bond then morale then horn, immune hero and cleanup", () => {
   let m = scenario();
   m.players[0].board = [
     placed("nami"),
@@ -359,7 +360,7 @@ test("weather then morale then bond then horn, immune hero and cleanup", () => {
   m.players[0].hand.push(deck(0)[28]);
   m = cast(cast(m, "frost"), "horn", { row: "Melee" });
   const p = m.players[0];
-  expect(p.board.map((_, i) => strength(p.board, i, p))).toEqual([8, 8, 2, 10]);
+  expect(p.board.map((_, i) => strength(p.board, i, p))).toEqual([6, 6, 2, 10]);
   expect(cast(m, "horn", { row: "Melee" })).toBe(m);
   expect(step(m).players[0].horns).toEqual([]);
 });
@@ -430,9 +431,9 @@ test.each([0, 1, 2])("Spy draws available cards from pile size %i", (size) => {
     row: "Siege",
   });
   expect(next.players[0].hand.length).toBe(p.hand.length - 1 + size);
-  expect(step(next).players[0].discard[0].id).toBe("luma");
+  expect(step(next).players[1].discard[0].id).toBe("luma");
 });
-test("Decoy captures Spy for replay while Scorch respects current ownership", () => {
+test("Decoy captures Spy for replay and Scorch discards on the receiving side", () => {
   const m = scenario();
   m.players[1].passed = false;
   m.players[1].hand = deck(1);
@@ -446,9 +447,7 @@ test("Decoy captures Spy for replay while Scorch respects current ownership", ()
       { side: 1, turn: spy.turn, kind: "play", index, target },
       1,
     ).state;
-    expect(n.players[zone === "hand" ? 1 : 0][zone].at(-1)?.instanceId).toBe(
-      "0-11",
-    );
+    expect(n.players[1][zone].at(-1)?.instanceId).toBe("0-11");
     if (zone === "hand") {
       const passed = step(n);
       const replay = act(
@@ -543,24 +542,25 @@ test("leader faction, legal targets, turn cost, stacking and match-wide use", ()
     turn: m.turn,
     kind: "leader" as const,
     leader: "solenne" as const,
-    row: "Melee" as const,
+    row: "Siege" as const,
   };
   expect(act(m, a, 5).state).toBe(m);
-  m.players[0].board = [placed("mira")];
+  m.players[0].board = [placed("senna", "Siege")];
   expect(act(m, { ...a, leader: "cinder" }, 5).state).toBe(m);
+  expect(act(m, { ...a, row: "Melee" }, 5).state).toBe(m);
   expect(act(m, { ...a, row: undefined }, 5).state).toBe(m);
   const n = act(m, a, 5).state;
   expect(n).toMatchObject({ active: 1, turn: m.turn + 1, deadline: 60005 });
-  expect(total(n.players[0].board, n.players[0])).toBe(4);
+  expect(total(n.players[0].board, n.players[0])).toBe(12);
   const again = step(n);
-  expect(cast(again, "horn", { row: "Melee" })).toBe(again);
+  expect(cast(again, "horn", { row: "Siege" })).toBe(again);
   const next = step(again);
-  next.players[0].board = [placed("mira")];
+  next.players[0].board = [placed("senna", "Siege")];
   expect(act(next, { ...a, turn: next.turn }, 10).state).toBe(next);
   m.players[0].passed = true;
   expect(act(m, a, 10).state).toBe(m);
 });
-test("Cinder requires weather and clears both sides, CPU chooses it", () => {
+test("Eredin requires deck weather and clears both sides, CPU chooses it", () => {
   const m = scenario();
   m.active = 1;
   const [a, b] = m.players;
@@ -570,8 +570,11 @@ test("Cinder requires weather and clears both sides, CPU chooses it", () => {
     turn: m.turn,
     kind: "leader" as const,
     leader: "cinder" as const,
+    weatherId: "clear",
   };
+  b.pile = [];
   expect(act(m, action, 0).state).toBe(m);
+  b.pile = [deck(1)[27]];
   a.weather = ["Melee"];
   b.weather = ["Melee"];
   b.board = [placed("eira")];
@@ -623,8 +626,13 @@ test.each(["yuna", "nyra", "mira"])(
     expect(total(ember.board, ember)).toBe(placed(id).power);
     expect(ember.hand).toEqual(b.hand);
     expect(ember.pile).toEqual(b.pile);
-    expect(n.players[0].discard.at(-1)?.id).toBe("luma");
-    expect(ember.discard.map((c) => c.id)).toEqual(["rhea", "iona", "decoy"]);
+
+    expect(ember.discard.map((c) => c.id)).toEqual([
+      "rhea",
+      "iona",
+      "decoy",
+      "luma",
+    ]);
   },
 );
 test("retention is seeded and Scorch eliminates candidates", () => {
@@ -636,4 +644,65 @@ test("retention is seeded and Scorch eliminates candidates", () => {
   expect(step(burned).players[1].board).toEqual([placed("mira")]);
   m.players[1].board = [placed("decoy"), placed("iona")];
   expect(step(m).players[1].board).toEqual([]);
+});
+
+test("Siege Expert adds after Bond and before Horn", () => {
+  const board = ["nami", "nami", "kiri"].map((id) => placed(id, "Siege"));
+  expect(total(board)).toBe(35);
+  expect(total(board, { board, horns: ["Siege"], weather: [] })).toBe(70);
+});
+test("Scorch removes tied ones across sides while ignoring Heroes", () => {
+  const m = scenario();
+  for (const p of m.players) {
+    p.board = [placed("mira"), placed("iona")];
+    p.weather = ["Melee"];
+  }
+  const next = cast(m, "scorch");
+  for (const p of next.players) {
+    expect(p.board.map((c) => c.id)).toEqual(["iona"]);
+    expect(p.discard.at(-1)?.id).toBe("mira");
+  }
+});
+test("Eredin consumes only the chosen deck card and rejects missing or illegal targets", () => {
+  const m = scenario();
+  m.active = 1;
+  const p = m.players[1];
+  p.passed = false;
+  p.pile = deck(1).slice(24, 29);
+  const action = {
+    kind: "leader" as const,
+    leader: "cinder" as const,
+    turn: m.turn,
+    side: 1 as const,
+  };
+  for (const weatherId of [undefined, "horn", "unknown"])
+    expect(act(m, { ...action, weatherId }, 0).state).toBe(m);
+  const n = act(m, { ...action, weatherId: "fog" }, 1).state;
+  expect(n.players[1].discard.at(-1)).toEqual(p.pile[1]);
+  expect(n.players[1].pile).toEqual(p.pile.filter((c) => c.id !== "fog"));
+  expect(n.players.map((x) => x.weather)).toEqual([["Ranged"], ["Ranged"]]);
+  expect(n.players[1].used).toBe(true);
+});
+test("receiving Medic can replay a Scorched Spy and draw twice", () => {
+  const m = scenario();
+  m.players[0].board = [{ ...placed("luma", "Siege"), owner: 1 }];
+  const n = cast(m, "scorch"),
+    p = n.players[0];
+  const revival = choices(
+    p.hand.find((c) => c.id === "yuna")!,
+    p,
+  )[0].revival;
+  const after = act(
+    n,
+    {
+      side: 0,
+      turn: n.turn,
+      kind: "play",
+      index: p.hand.findIndex((c) => c.id === "yuna"),
+      revival,
+    },
+    102,
+  ).state;
+  expect(after.players[1].board.at(-1)).toMatchObject({ id: "luma", owner: 0 });
+  expect(after.players[0].pile.length).toBe(p.pile.length - 2);
 });
