@@ -14,6 +14,7 @@ import {
 import { levels, type Level } from "../../packages/bot";
 import { leaderFor } from "../../packages/game-engine";
 import { loadDecks, saveDecks, type Saved } from "./storage";
+const Library = React.lazy(() => import("./Catalogue"));
 const starters = factions.map((f) => ({
   name: f + " starter",
   cards: starterDeck(f),
@@ -41,6 +42,7 @@ export function Setup({
 }) {
   const [difficulty, setDifficulty] = useState<Level>("Normal");
   const [library, setLibrary] = useState(() => loadDecks());
+  const [browsing, browse] = useState(false);
   const [editing, edit] = useState(false);
   const [picks, pick] = useState([0, 1]);
   const [chosen, choose] = useState([true, true]);
@@ -121,6 +123,12 @@ export function Setup({
       {d.name} · {factionOf(d.cards)}
     </option>
   ));
+  if (browsing)
+    return (
+      <React.Suspense fallback={<p>Loading catalogue...</p>}>
+        <Library back={() => browse(false)} />
+      </React.Suspense>
+    );
   if (!editing)
     return (
       <main className="workshop">
@@ -129,6 +137,7 @@ export function Setup({
           <button onClick={() => edit(true)}>Deck builder</button>
         </header>
         <h1>Match setup</h1>
+        <button onClick={() => browse(true)}>Browse catalogue</button>
         {library.warning && <p role="alert">{library.warning}</p>}
         {picks.map((id, i) => {
           const faction = factionOf(all[id].cards),

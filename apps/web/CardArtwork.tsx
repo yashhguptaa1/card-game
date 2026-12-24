@@ -1,8 +1,7 @@
 /// <reference types="vite/client" />
 import React, { useState } from "react";
-import type { Card } from "../../packages/cards";
 import "./artwork.css";
-type Subject = Pick<Card, "referenceId" | "faction">;
+type Subject = { referenceId: string; faction: string };
 export function CardArtwork({
   card,
   badge,
