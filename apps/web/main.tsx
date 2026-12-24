@@ -454,7 +454,7 @@ function Game({
                     .map(
                       (a) =>
                         ({
-                          Spy: "Spy · Play on the opposing row. Draw up to two cards. Decoy returns this Spy to its owner.",
+                          Spy: "Spy · Play on the opposing row. Draw up to two cards. Decoy lets the opposing player take and replay this Spy.",
                           Medic:
                             "Medic · Revive a discarded non-Hero and resolve its ability. Choose a full sequence below.",
                           Muster:

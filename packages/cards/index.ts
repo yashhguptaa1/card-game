@@ -49,6 +49,68 @@ export type Card = {
     "Spy" | "Medic" | "Muster" | "Tight Bond" | "Morale Boost" | "Agile"
   )[];
 };
+const unitsById: Record<
+  string,
+  Pick<
+    Card,
+    | "power"
+    | "hero"
+    | "eligibleRows"
+    | "abilities"
+    | "bondGroup"
+    | "musterGroup"
+  >
+> = {
+  iona: { power: 10, hero: true, eligibleRows: ["Melee"], abilities: [] },
+  eira: { power: 5, hero: false, eligibleRows: ["Melee"], abilities: [] },
+  mira: { power: 2, hero: false, eligibleRows: ["Melee"], abilities: [] },
+  sora: { power: 6, hero: false, eligibleRows: ["Ranged"], abilities: [] },
+  nami: {
+    power: 8,
+    hero: false,
+    eligibleRows: ["Siege"],
+    abilities: ["Tight Bond"],
+    bondGroup: "nr_catapult",
+  },
+  senna: { power: 6, hero: false, eligibleRows: ["Siege"], abilities: [] },
+  nyra: { power: 6, hero: false, eligibleRows: ["Siege"], abilities: [] },
+  yuna: {
+    power: 5,
+    hero: false,
+    eligibleRows: ["Siege"],
+    abilities: ["Medic"],
+  },
+  kiri: {
+    power: 1,
+    hero: false,
+    eligibleRows: ["Siege"],
+    abilities: ["Morale Boost"],
+  },
+  luma: { power: 1, hero: false, eligibleRows: ["Siege"], abilities: ["Spy"] },
+  vela: { power: 10, hero: true, eligibleRows: ["Melee"], abilities: [] },
+  tala: { power: 6, hero: false, eligibleRows: ["Melee"], abilities: [] },
+  vera: { power: 5, hero: false, eligibleRows: ["Melee"], abilities: [] },
+  kora: {
+    power: 4,
+    hero: false,
+    eligibleRows: ["Melee"],
+    abilities: ["Muster"],
+    musterGroup: "muster_arachas",
+  },
+  rhea: { power: 4, hero: false, eligibleRows: ["Melee"], abilities: [] },
+  lyra: { power: 5, hero: false, eligibleRows: ["Ranged"], abilities: [] },
+  fia: { power: 2, hero: false, eligibleRows: ["Ranged"], abilities: [] },
+  juno: { power: 6, hero: false, eligibleRows: ["Siege"], abilities: [] },
+  zuri: { power: 5, hero: false, eligibleRows: ["Siege"], abilities: [] },
+  asha: {
+    power: 2,
+    hero: false,
+    eligibleRows: ["Melee", "Ranged"],
+    abilities: ["Agile"],
+  },
+  iris: { power: 6, hero: false, eligibleRows: ["Melee"], abilities: [] },
+  wren: { power: 5, hero: false, eligibleRows: ["Melee"], abilities: [] },
+};
 const unitIds = [
   "mira sora nyra kiri luma nami eira yuna senna iona",
   "rhea asha kora tala fia zuri vera lyra juno vela",
@@ -69,29 +131,9 @@ export function starterDeck(faction: Faction): Card[] {
       ...naming(id),
       rarity,
       limit,
-      hero: i === 9,
-      bondGroup:
-        i === 5 ? ["aurora-battery", "ember-battery"][side] : undefined,
-      musterGroup:
-        i === 2 ? ["aurora-scouts", "ember-scouts"][side] : undefined,
-      abilities:
-        i === 2
-          ? ["Muster"]
-          : i === 4
-            ? ["Spy"]
-            : i === 7
-              ? ["Medic"]
-              : i === 5
-                ? ["Tight Bond"]
-                : i === 3
-                  ? ["Morale Boost"]
-                  : i === 1
-                    ? ["Agile"]
-                    : [],
+      ...structuredClone(unitsById[id]),
       faction: i >= 10 ? "Neutral" : factions[side],
       type: "unit",
-      eligibleRows: i === 1 ? ["Melee", "Ranged"] : [rows[i % rows.length]],
-      power: [3, 6, 4, 7, 2, 5, 8, 4, 6, 9, 5, 7][i],
     };
     return Array<Card>(limit).fill(card);
   });

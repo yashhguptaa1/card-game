@@ -139,8 +139,12 @@ test("seeded bot matches finish and conserve cards", () => {
       m = next;
     }
     expect(m.result).not.toBeNull();
-    for (const p of m.players)
-      expect(p.hand.length + p.discard.length + p.pile.length).toBe(31);
+    expect(
+      m.players.reduce(
+        (n, p) => n + p.hand.length + p.discard.length + p.pile.length,
+        0,
+      ),
+    ).toBe(62);
   }
 });
 
@@ -244,19 +248,19 @@ test("morale stacks before bond and heroes retain printed strength", () => {
   const bond = unit("nami"),
     morale = unit("kiri"),
     hero = unit("iona");
-  expect(total([bond, bond])).toBe(20);
-  expect(total([bond, { ...bond, bondGroup: "other" }])).toBe(10);
-  expect(total([bond, { ...bond, row: "Melee" }])).toBe(10);
+  expect(total([bond, bond])).toBe(32);
+  expect(total([bond, { ...bond, bondGroup: "other" }])).toBe(16);
+  expect(total([bond, { ...bond, row: "Melee" }])).toBe(16);
   const board = [bond, bond, morale, morale, hero];
-  expect(board.map((_, i) => strength(board, i))).toEqual([14, 14, 8, 8, 9]);
+  expect(board.map((_, i) => strength(board, i))).toEqual([20, 20, 2, 2, 10]);
   expect(ordinaryTarget(hero)).toBe(false);
-  expect(bond.power).toBe(5);
+  expect(bond.power).toBe(8);
 });
 test("Agile needs an eligible choice and CPU prefers a boosted row", () => {
   const m = start(3, 0),
     side = m.active,
     p = m.players[side];
-  const agile = deck(side)[3];
+  const agile = deck(1)[3];
   p.hand[0] = agile;
   const play = { side, turn: m.turn, kind: "play" as const, index: 0 };
   expect(act(m, play, 1).state).toBe(m);
@@ -272,7 +276,7 @@ test("Agile needs an eligible choice and CPU prefers a boosted row", () => {
       {
         ...ownView(p),
         hand: [agile],
-        board: [{ ...deck(side)[9], row: "Ranged" }],
+        board: [{ ...deck(0)[9], row: "Ranged" }],
         used: true,
       },
       publicField(m.players[other(side)], 10),
@@ -283,11 +287,11 @@ test("round awards effective score and discards clean copies", () => {
   let m = step(start(3, 0));
   const side = m.active,
     p = m.players[side];
-  p.hand = [deck(side)[13], deck(side)[14], ...p.hand.slice(2)];
+  p.hand = [deck(0)[13], deck(0)[14], ...p.hand.slice(2)];
   m = step(step(step(m, 0), 0));
-  expect(m.history[0][side]).toBe(20);
+  expect(m.history[0][side]).toBe(32);
   expect(m.players[side].board).toHaveLength(1);
-  expect(total(m.players[side].board)).toBe(5);
+  expect(total(m.players[side].board)).toBe(8);
   expect(m.players[side].discard).toHaveLength(1);
   expect(
     new Set(
@@ -336,7 +340,7 @@ test.each(["Melee", "Ranged", "Siege"] as const)(
     m = cast(cast(m, id), id);
     for (const p of m.players) {
       expect(p.weather).toEqual([row]);
-      expect(total(p.board, p)).toBe(10);
+      expect(total(p.board, p)).toBe(11);
     }
     const clear = cast(m, "clear");
     for (const p of clear.players) expect(total(p.board, p)).toBe(12);
@@ -355,7 +359,7 @@ test("weather then morale then bond then horn, immune hero and cleanup", () => {
   m.players[0].hand.push(deck(0)[28]);
   m = cast(cast(m, "frost"), "horn", { row: "Melee" });
   const p = m.players[0];
-  expect(p.board.map((_, i) => strength(p.board, i, p))).toEqual([8, 8, 2, 9]);
+  expect(p.board.map((_, i) => strength(p.board, i, p))).toEqual([8, 8, 2, 10]);
   expect(cast(m, "horn", { row: "Melee" })).toBe(m);
   expect(step(m).players[0].horns).toEqual([]);
 });
@@ -363,12 +367,17 @@ test("Scorch takes simultaneous strongest effective ties to owners", () => {
   const m = scenario();
   m.players[0].board = [placed("mira"), placed("iona")];
   m.players[0].horns = ["Melee"];
-  m.players[1].board = [placed("sora"), placed("sora"), placed("nyra")];
+  m.players[1].board = [
+    placed("mira"),
+    placed("mira"),
+    placed("kiri", "Siege"),
+  ];
+  m.players[1].horns = ["Melee"];
   const [a, b] = cast(m, "scorch").players;
   expect(a.discard.map((c) => c.id)).toEqual(["scorch", "mira"]);
-  expect(b.discard.map((c) => c.id)).toEqual(["sora", "sora"]);
+  expect(b.discard.map((c) => c.id)).toEqual(["mira", "mira"]);
   expect(a.board[0].hero).toBe(true);
-  expect(b.board[0].id).toBe("nyra");
+  expect(b.board[0].id).toBe("kiri");
 });
 test("Decoy validates friendly target and returns a clean card", () => {
   const m = scenario();
@@ -418,12 +427,12 @@ test.each([0, 1, 2])("Spy draws available cards from pile size %i", (size) => {
   expect(next.players[1].board[0]).toMatchObject({
     owner: 0,
     id: "luma",
-    row: "Ranged",
+    row: "Siege",
   });
   expect(next.players[0].hand.length).toBe(p.hand.length - 1 + size);
   expect(step(next).players[0].discard[0].id).toBe("luma");
 });
-test("Spy ownership survives enemy Decoy or Scorch", () => {
+test("Decoy captures Spy for replay while Scorch respects current ownership", () => {
   const m = scenario();
   m.players[1].passed = false;
   m.players[1].hand = deck(1);
@@ -437,7 +446,28 @@ test("Spy ownership survives enemy Decoy or Scorch", () => {
       { side: 1, turn: spy.turn, kind: "play", index, target },
       1,
     ).state;
-    expect(n.players[0][zone].at(-1)?.instanceId).toBe("0-11");
+    expect(n.players[zone === "hand" ? 1 : 0][zone].at(-1)?.instanceId).toBe(
+      "0-11",
+    );
+    if (zone === "hand") {
+      const passed = step(n);
+      const replay = act(
+        passed,
+        {
+          side: 1,
+          turn: passed.turn,
+          kind: "play",
+          index: passed.players[1].hand.length - 1,
+        },
+        101,
+      ).state;
+      expect(replay.players[0].board.at(-1)).toMatchObject({
+        id: "luma",
+        instanceId: "0-11",
+        owner: 1,
+      });
+      expect(replay.players[1].pile.length).toBe(n.players[1].pile.length - 2);
+    }
     expect(n.players[1].board.some((c) => c.id === "luma")).toBe(false);
   }
 });
@@ -475,6 +505,7 @@ test("revived Muster pulls each matching copy exactly once and shuffles reproduc
   const m = scenario(),
     p = m.players[0],
     cards = deck(0);
+  cards.splice(6, 3, ...deck(1).slice(6, 9));
   p.hand = [cards[17], cards[6], cards[0]];
   p.discard = [cards[7]];
   p.pile = [cards[8], ...cards.slice(9, 15)];
@@ -490,9 +521,9 @@ test("revived Muster pulls each matching copy exactly once and shuffles reproduc
   const after = next.players[0];
   expect(after.board.map((c) => c.instanceId).sort()).toEqual([
     "0-17",
-    "0-6",
-    "0-7",
-    "0-8",
+    "1-6",
+    "1-7",
+    "1-8",
   ]);
   expect(after.hand).toEqual([cards[0]]);
   expect(after.pile).toHaveLength(6);
@@ -520,7 +551,7 @@ test("leader faction, legal targets, turn cost, stacking and match-wide use", ()
   expect(act(m, { ...a, row: undefined }, 5).state).toBe(m);
   const n = act(m, a, 5).state;
   expect(n).toMatchObject({ active: 1, turn: m.turn + 1, deadline: 60005 });
-  expect(total(n.players[0].board, n.players[0])).toBe(6);
+  expect(total(n.players[0].board, n.players[0])).toBe(4);
   const again = step(n);
   expect(cast(again, "horn", { row: "Melee" })).toBe(again);
   const next = step(again);

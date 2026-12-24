@@ -35,15 +35,15 @@ interaction details are proposed defaults for implementation and playtesting.
 - Present selectable targets and explanations in the UI. Reject invalid targets
   without consuming the action. Define cancel behavior during selection.
 
-Milestone 4 examples for Aurora: Sora chooses Melee or Ranged, Kiri boosts other Melee units, two Nami in Siege score 20, and Iona is a Hero. With two Morale sources in the same row each matching strength-5 unit would score (5 + 2) × 2 = 14.
+Milestone 4 examples for Aurora: Sora chooses Melee or Ranged, Kiri boosts other Melee units, two Nami in Siege score 20, and Iona is a Hero. With two Morale sources in the same row each matching strength-5 unit would score (5 + 2) ï¿½ 2 = 14.
 
-Milestone 5A applies Frost to Melee, Fog to Ranged and Rain to Siege on both sides. Set ordinary base to 1, add other friendly Morale sources, multiply by matching Bond count, then double for one friendly Horn. Two bonded units with one Morale source under weather and Horn each score (1 + 1) × 2 × 2 = 8. Heroes retain printed power. Clear Weather removes all weather and preserves Horn. Scorch snapshots effective strengths before removing all strongest eligible ties. Decoy is a zero-point special and cannot itself be targeted. Round cleanup resets Horn and weather.
+Milestone 5A applies Frost to Melee, Fog to Ranged and Rain to Siege on both sides. Set ordinary base to 1, add other friendly Morale sources, multiply by matching Bond count, then double for one friendly Horn. Two bonded units with one Morale source under weather and Horn each score (1 + 1) ï¿½ 2 ï¿½ 2 = 8. Heroes retain printed power. Clear Weather removes all weather and preserves Horn. Scorch snapshots effective strengths before removing all strongest eligible ties. Decoy is a zero-point special and cannot itself be targeted. Round cleanup resets Horn and weather.
 
 ## Milestone 5B interactions
 
-- Luma and Fia are Ranged Spies. The opposing row scores them with its active effects. Their owner draws zero to two available cards. Scorch and cleanup send them to the original discard. Decoy stays on the acting side and returns the Spy to its original hand.
-- Yuna and Lyra are Medics. Choose a full revival path before playing. The path lists discard positions and rows, including Agile choices. Each eligible discard position can appear only once. Revival is required while eligible targets exist. Empty or ineligible piles allow a Medic alone. A revived Spy draws and a revived Muster summons as usual. Cancellation spends nothing and the deadline still applies.
-- Nyra and Kora muster their own faction group. Move all matching copies from hand and deck into their fixed Siege row once, then shuffle the remaining pile with the match seed and turn. Summoned copies do not trigger another wave.
+- Thaler is a Siege Spy. The player who plays it draws up to two. Decoy transfers it to the acting hand. Replaying it changes who draws and subsequently receives the discard.
+- Dun Banner Medic revives units. Choose a full revival path before playing. The path lists discard positions and rows, including Agile choices. Each eligible discard position can appear only once. Revival is required while eligible targets exist. Empty or ineligible piles allow a Medic alone. A revived Spy draws and a revived Muster summons as usual. Cancellation spends nothing and the deadline still applies.
+- Arachas musters its group. Move all matching copies from hand and deck into their fixed Close Combat row once, then shuffle the remaining pile with the match seed and turn. Summoned copies do not trigger another wave.
 - The interface lists complete paths for the current two-Medic decks. Larger chains may need staged selection for future expanded decks.
 
 ## Milestone 6 leaders

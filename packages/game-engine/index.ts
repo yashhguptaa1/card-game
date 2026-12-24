@@ -288,7 +288,7 @@ export function resolve(card: Card, choice: Choice, own: Field, enemy: Field) {
   if (!card.special) own.board.push({ ...card, row: choice.row! });
   else if (card.special === "Decoy") {
     const unit = own.board[choice.target!];
-    returned = { ...unplace(unit), owner: unit.owner };
+    returned = unplace(unit);
     own.board[choice.target!] = { ...card, row: unit.row };
   } else {
     spent.push(card);
@@ -462,10 +462,7 @@ export function act(state: Match, a: Action, now: number) {
         (owner === undefined ? p : m.players[owner]).discard.push(item);
       for (const { owner, ...item } of removed)
         (owner === undefined ? enemy : m.players[owner]).discard.push(item);
-      if (returned) {
-        const { owner, ...item } = returned;
-        (owner === undefined ? p : m.players[owner]).hand.push(item);
-      }
+      if (returned) p.hand.push(returned);
     } else deploy(card, choice, a.side, p, enemy, p, m.seed ^ m.turn, events);
     events.push("played " + card.name);
   } else {

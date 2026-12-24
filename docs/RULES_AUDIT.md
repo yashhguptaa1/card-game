@@ -1,4 +1,16 @@
-﻿# Wild Hunt reference audit
+# Wild Hunt reference audit
+
+## 9.1B evidence and current behavior
+
+The [Wild Hunt card tables](https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/) corroborate the supplied unit values for the [22 live units](CATALOGUE_MAPPING.md). The status unit-fields-checked covers faction, printed strength, row, Hero flag and primary ability only. Harpy is listed under Ranged with Agile, which permits either front row or Ranged. The [Gamepressure table](https://www.gamepressure.com/thewitcher3/opponents-list-of-cards-and-players/z67870) disagrees on Botchling. I used the workbook and GosuNoob agreement on no Muster. No group membership beyond playable copies or collectible quantity is certified.
+
+Six effect-checked specials cover the three weather rows, clearing, friendly Horn and Decoy. Weather changes ordinary base strength to one on both sides. Clear removes all weather and leaves Horn. The [Spy replay example](https://www.gwentcards.com/) supports giving the captured unit to the Decoy player. Playing it again grants that player the draw and preserves its instance ID. CPU evaluation accounts for the possible redraw. A Spy removed without capture still goes to its last player on cleanup or Scorch, pending confirmation.
+
+Scorch is marked conflicting. GosuNoob gives a threshold that disagrees with the supplied global strongest-tie rule. We retained simultaneous removal of the highest effective non-Hero units. All other 156 entries remain unverified, including leaders. Filter verification.status in the export for the complete lists. Every raw record stays disabled. No entries were promoted on name alone.
+
+Provisional interaction order is weather, Morale from other units, same-group Bond multiplier, then one Horn. Under Rain, two Catapults with one Siege Expert and Horn contribute eight each in this implementation. Heroes keep printed strength. The order, immunity edge cases, chained Medic choices, Muster shuffle timing and discard routing need independent in-game confirmation. The automated tests specify prototype behavior. The 60-second pass, starter copy limits, leader variants and existing faction rules remain project decisions. Standalone and tabletop rules were excluded.
+
+## Historical 9.1A checklist audit
 
 Scope is the minigame in The Witcher 3: Wild Hunt including expansions. Standalone GWENT and tabletop editions are excluded. This is a partial verification report. All 185 records remain unverified as complete definitions.
 

@@ -178,16 +178,15 @@ function candidates(side: Side, turn: number, p: Own, q: Public) {
           ];
         }
         if (returned) {
-          if (returned.owner !== undefined && returned.owner !== side) cost++;
-          else {
-            cost = 0;
-            if (
-              returned.abilities.includes("Medic") &&
-              p.discard.some((c) => c.type === "unit" && !c.hero)
-            )
-              reuse = 9;
-            else if (!final) reuse = returned.power * 0.5;
-          }
+          cost = 0;
+          if (
+            returned.abilities.includes("Medic") &&
+            p.discard.some((c) => c.type === "unit" && !c.hero)
+          )
+            reuse = 9;
+          else if (returned.abilities.includes("Spy"))
+            reuse = 4 * Math.min(2, p.remaining.length);
+          else if (!final) reuse = returned.power * 0.5;
         }
       } else {
         const zones = {

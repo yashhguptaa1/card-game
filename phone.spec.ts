@@ -87,7 +87,7 @@ test("inspect select undo restart and confirm two", async ({ page }) => {
   await expect(page.locator(".card")).toHaveCount(10);
 });
 
-test("Agile placement and effective bond strength", async ({ page }) => {
+test("Fixed placement and effective bond strength", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(crypto, "getRandomValues", {
       value: (a: Uint32Array) => {
@@ -97,20 +97,20 @@ test("Agile placement and effective bond strength", async ({ page }) => {
     });
   });
   await page.goto("/");
+  await page.getByLabel(/difficulty/i).selectOption("Easy");
   await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
   await page.locator(".card").filter({ hasText: "Dethmold" }).first().tap();
-  await expect(page.getByRole("button", { name: /Play to/ })).toHaveCount(2);
-  await page.getByText("Play to Ranged").tap();
-  await expect(page.locator(".aurora .lane").nth(1)).toContainText("Dethmold");
+  await expect(page.getByRole("button", { name: /Play to/ })).toHaveCount(1);
+  await page.getByRole("button", { name: "Close", exact: true }).tap();
   for (let i = 0; i < 2; i++) {
     await page.locator(".card").filter({ hasText: "Catapult" }).first().tap();
     await page.getByText("Play to Siege").tap();
   }
   const siege = page.locator(".aurora .lane").last();
-  await expect(siege.locator("label")).toContainText("20");
+  await expect(siege.locator("label")).toContainText("32");
   await siege.locator(".tile").first().tap();
-  await expect(page.getByRole("dialog")).toContainText("Effective strength 10");
+  await expect(page.getByRole("dialog")).toContainText("Effective strength 16");
 });
 
 test("cancel Horn while time runs and target a friendly row", async ({
@@ -141,7 +141,7 @@ test("cancel Horn while time runs and target a friendly row", async ({
   await expect(page.locator(".card")).toHaveCount(9);
 });
 
-test("Spy draw, Muster and Medic selection on a phone", async ({ page }) => {
+test("Spy draw, Siege and Medic selection on a phone", async ({ page }) => {
   await page.clock.install();
   await page.addInitScript(() => {
     Object.defineProperty(crypto, "getRandomValues", {
@@ -159,12 +159,12 @@ test("Spy draw, Muster and Medic selection on a phone", async ({ page }) => {
     await page.locator(".card").filter({ hasText: name }).first().tap();
   };
   await inspect("Thaler");
-  await page.getByText("Play to Ranged").tap();
+  await page.getByText("Play to Siege").tap();
   await expect(page.locator(".notices")).toContainText("Drew 2");
   await expect(page.locator(".card")).toHaveCount(11);
   await inspect("Trebuchet");
   await page.getByText("Play to Siege").tap();
-  await expect(page.locator(".notices")).toContainText("Summoned");
+  await expect(page.locator(".aurora .lane").last()).toContainText("Trebuchet");
   await page.locator("aside button").tap();
   await inspect("Dun Banner Medic");
   const option = page.getByRole("button", { name: /Revive Thaler/ }).first();

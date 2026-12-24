@@ -66,9 +66,9 @@ test("legacy IDs keep list order, copies, names and gameplay", () => {
     expect(valid(saved.cards)).toBe(true);
     expect(saved.cards[0].name).toBe(side ? "Botchling" : "Yarpen Zigrin");
     expect(saved.cards[13]).toMatchObject({
-      power: 5,
+      power: side ? 5 : 8,
       eligibleRows: ["Siege"],
-      abilities: ["Tight Bond"],
+      abilities: side ? [] : ["Tight Bond"],
     });
   }
   for (const a of loaded.decks)
@@ -82,4 +82,41 @@ test("legacy IDs keep list order, copies, names and gameplay", () => {
         ).size,
       ).toBe(62);
     }
+});
+
+test("all live units match checked workbook fields and preserve stable groups", () => {
+  const units = availableCards().filter((c) => c.type === "unit");
+  expect(units).toHaveLength(22);
+  for (const c of units) {
+    const r = records.find((x) => x.playableId === c.id)!;
+    expect(r.verification.status).toBe("unit-fields-checked");
+    expect(r.verification.sources.length).toBeGreaterThan(0);
+    expect(c.power).toBe(Number(r.Points));
+    expect(c.hero).toBe(r.Is_Hero === "Yes");
+    expect(c.eligibleRows).toEqual(
+      r.Combat_Row.startsWith("Agile")
+        ? ["Melee", "Ranged"]
+        : [r.Combat_Row === "Close Combat" ? "Melee" : r.Combat_Row],
+    );
+    expect(c.abilities).toEqual(
+      ["None", "Hero"].includes(r.Primary_Ability) ? [] : [r.Primary_Ability],
+    );
+    if (c.abilities.includes("Muster"))
+      expect(c.musterGroup).toBe(r.Group_Or_Link);
+  }
+  expect(units.find((c) => c.id === "fia")).toMatchObject({
+    name: "Wyvern",
+    power: 2,
+    abilities: [],
+    eligibleRows: ["Ranged"],
+  });
+  expect(units.find((c) => c.id === "luma")).toMatchObject({
+    name: "Thaler",
+    power: 1,
+    abilities: ["Spy"],
+    eligibleRows: ["Siege"],
+  });
+  expect(
+    records.every((r) => r.collectibleCopies === Number(r.Copies_In_Game)),
+  ).toBe(true);
 });

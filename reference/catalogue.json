@@ -1,4 +1,4 @@
-﻿[
+[
   {
     "Card_ID": "nr_foltest_king_of_temeria",
     "Faction": "Northern Realms",
@@ -17,7 +17,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Foltest%3A_King_of_Temeria_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_foltest_lord_commander_of_the_north",
@@ -37,7 +42,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Foltest%3A_Lord_Commander_of_the_North_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_foltest_son_of_medell",
@@ -49,15 +59,20 @@
     "Is_Hero": "No",
     "Primary_Ability": "Leader: Scorch Ranged",
     "Secondary_Ability": "-",
-    "Group_Or_Link": "Enemy Ranged \u003e= 10",
-    "Ability_Rule_Text": "Destroy your enemy\u0027s strongest Ranged Combat unit(s) if the combined strength of all their Ranged units is 10 or more.",
+    "Group_Or_Link": "Enemy Ranged >= 10",
+    "Ability_Rule_Text": "Destroy your enemy's strongest Ranged Combat unit(s) if the combined strength of all their Ranged units is 10 or more.",
     "Copies_In_Game": "1",
     "Expansion": "Hearts of Stone",
     "Character_Art_Description": "Younger Foltest in regal Temerian cloak with sword.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Foltest%3A_Son_of_Medell_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_foltest_the_siegemaster",
@@ -70,14 +85,19 @@
     "Primary_Ability": "Leader: Siege Horn",
     "Secondary_Ability": "-",
     "Group_Or_Link": "Siege Row",
-    "Ability_Rule_Text": "Doubles the strength of all your Siege units (unless a Commander\u0027s Horn is already present on that row).",
+    "Ability_Rule_Text": "Doubles the strength of all your Siege units (unless a Commander's Horn is already present on that row).",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Foltest overlooking a castle siege beside war engines.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Foltest%3A_The_Siegemaster_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": "solenne",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_foltest_the_steel_forged",
@@ -89,15 +109,20 @@
     "Is_Hero": "No",
     "Primary_Ability": "Leader: Scorch Siege",
     "Secondary_Ability": "-",
-    "Group_Or_Link": "Enemy Siege \u003e= 10",
-    "Ability_Rule_Text": "Destroy your enemy\u0027s strongest Siege unit(s) if the combined strength of all their Siege units is 10 or more.",
+    "Group_Or_Link": "Enemy Siege >= 10",
+    "Ability_Rule_Text": "Destroy your enemy's strongest Siege unit(s) if the combined strength of all their Siege units is 10 or more.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Battle-hardened Foltest in full steel plate armor.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Foltest%3A_The_Steel-Forged_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_esterad_thyssen",
@@ -117,7 +142,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Esterad_Thyssen_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_john_natalis",
@@ -137,7 +167,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/John_Natalis_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_vernon_roche",
@@ -157,7 +192,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vernon_Roche_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": "iona",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "nr_prince_stennis",
@@ -170,14 +212,19 @@
     "Primary_Ability": "Spy",
     "Secondary_Ability": "-",
     "Group_Or_Link": "-",
-    "Ability_Rule_Text": "Spy: Place on your opponent\u0027s Close Combat row (counts toward their total) and draw 2 cards from your deck.",
+    "Ability_Rule_Text": "Spy: Place on your opponent's Close Combat row (counts toward their total) and draw 2 cards from your deck.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Prince Stennis of Aedirn in royal gilded breastplate.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Prince_Stennis_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_siegfried_of_denesle",
@@ -197,7 +244,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Siegfried_of_Denesle_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_ves",
@@ -217,7 +269,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Ves_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": "eira",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "nr_blue_stripes_commando",
@@ -237,7 +296,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Blue_Stripes_Commando_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_sigismund_dijkstra",
@@ -250,14 +314,19 @@
     "Primary_Ability": "Spy",
     "Secondary_Ability": "-",
     "Group_Or_Link": "-",
-    "Ability_Rule_Text": "Spy: Place on your opponent\u0027s Close Combat row (counts toward their total) and draw 2 cards from your deck.",
+    "Ability_Rule_Text": "Spy: Place on your opponent's Close Combat row (counts toward their total) and draw 2 cards from your deck.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Redanian spymaster Dijkstra in dark embroidered coat.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Sigismund_Dijkstra_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_yarpen_zigrin",
@@ -277,7 +346,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Yarpen_Zigrin_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": "mira",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "nr_poor_fucking_infantry",
@@ -297,7 +373,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Poor_Fucking_Infantry_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_redanian_foot_soldier",
@@ -317,7 +398,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Redanian_Foot_Soldier_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 2,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_philippa_eilhart",
@@ -337,7 +423,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Philippa_Eilhart_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_dethmold",
@@ -357,7 +448,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Dethmold_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": "sora",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "nr_crinfrid_reavers_dragon_hunter",
@@ -377,7 +475,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Crinfrid_Reavers_Dragon_Hunter_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_keira_metz",
@@ -397,7 +500,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Keira_Metz_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_sile_de_tansarville",
@@ -417,7 +525,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/S%C3%ADle_de_Tansarville_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_sabrina_glevissig",
@@ -437,7 +550,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Sabrina_Glevissig_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_sheldon_skaggs",
@@ -457,7 +575,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Sheldon_Skaggs_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_catapult",
@@ -477,7 +600,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Catapult_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": "nami",
-    "available": false
+    "available": false,
+    "collectibleCopies": 2,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "nr_ballista",
@@ -497,7 +627,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Ballista_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": "senna",
-    "available": false
+    "available": false,
+    "collectibleCopies": 2,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "nr_siege_tower",
@@ -517,7 +654,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Siege_Tower_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "nr_trebuchet",
@@ -537,7 +679,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Trebuchet_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": "nyra",
-    "available": false
+    "available": false,
+    "collectibleCopies": 2,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "nr_dun_banner_medic",
@@ -557,7 +706,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Dun_Banner_Medic_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": "yuna",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "nr_kaedweni_siege_expert",
@@ -577,7 +733,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Kaedweni_Siege_Expert_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": "kiri",
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "nr_thaler",
@@ -590,14 +753,21 @@
     "Primary_Ability": "Spy",
     "Secondary_Ability": "-",
     "Group_Or_Link": "-",
-    "Ability_Rule_Text": "Spy: Place on your opponent\u0027s Siege row (counts toward their total) and draw 2 cards from your deck.",
+    "Ability_Rule_Text": "Spy: Place on your opponent's Siege row (counts toward their total) and draw 2 cards from your deck.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Temerian intelligence chief Thaler wearing spectacles.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Thaler_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": "luma",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "ng_emhyr_var_emreis_emperor_of_nilfgaard",
@@ -610,14 +780,19 @@
     "Primary_Ability": "Leader: Peek Hand",
     "Secondary_Ability": "-",
     "Group_Or_Link": "Reveal 3 Enemy Cards",
-    "Ability_Rule_Text": "Look at 3 random cards from your opponent\u0027s hand.",
+    "Ability_Rule_Text": "Look at 3 random cards from your opponent's hand.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Emhyr standing beside imperial banners in formal black attire.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Emhyr_var_Emreis%3A_Emperor_of_Nilfgaard_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_emhyr_var_emreis_his_imperial_majesty",
@@ -637,7 +812,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Emhyr_var_Emreis%3A_His_Imperial_Majesty_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_emhyr_var_emreis_invader_of_the_north",
@@ -657,7 +837,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Emhyr_var_Emreis%3A_Invader_of_the_North_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_emhyr_var_emreis_the_relentless",
@@ -670,14 +855,19 @@
     "Primary_Ability": "Leader: Steal Graveyard",
     "Secondary_Ability": "-",
     "Group_Or_Link": "Enemy Discard Pile",
-    "Ability_Rule_Text": "Draw a card of your choice from your opponent\u0027s discard pile into your hand.",
+    "Ability_Rule_Text": "Draw a card of your choice from your opponent's discard pile into your hand.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Emhyr clad in black imperial war armor clutching a sword.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Emhyr_var_Emreis%3A_The_Relentless_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_emhyr_var_emreis_the_white_flame",
@@ -690,14 +880,19 @@
     "Primary_Ability": "Leader: Cancel Leader",
     "Secondary_Ability": "-",
     "Group_Or_Link": "Disable Enemy Leader",
-    "Ability_Rule_Text": "Cancel your opponent\u0027s Leader Ability.",
+    "Ability_Rule_Text": "Cancel your opponent's Leader Ability.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Emhyr illuminated by firelight with stern imperial gaze.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Emhyr_var_Emreis%3A_The_White_Flame_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_letho_of_gulet",
@@ -717,7 +912,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Letho_of_Gulet_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_menno_coehoorn",
@@ -737,7 +937,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Menno_Coehoorn_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_stefan_skellen",
@@ -750,14 +955,19 @@
     "Primary_Ability": "Spy",
     "Secondary_Ability": "-",
     "Group_Or_Link": "-",
-    "Ability_Rule_Text": "Spy: Place on your opponent\u0027s Close Combat row (counts toward their total) and draw 2 cards from your deck.",
+    "Ability_Rule_Text": "Spy: Place on your opponent's Close Combat row (counts toward their total) and draw 2 cards from your deck.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
-    "Character_Art_Description": "Imperial coroner Stefan Skellen (\u0027Tawny Owl\u0027) in dark cloak.",
+    "Character_Art_Description": "Imperial coroner Stefan Skellen ('Tawny Owl') in dark cloak.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Stefan_Skellen_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_shilard_fitz_oesterlen",
@@ -770,14 +980,19 @@
     "Primary_Ability": "Spy",
     "Secondary_Ability": "-",
     "Group_Or_Link": "-",
-    "Ability_Rule_Text": "Spy: Place on your opponent\u0027s Close Combat row (counts toward their total) and draw 2 cards from your deck.",
+    "Ability_Rule_Text": "Spy: Place on your opponent's Close Combat row (counts toward their total) and draw 2 cards from your deck.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Nilfgaardian ambassador Shilard in aristocratic black velvet.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Shilard_Fitz-Oesterlen_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_cahir_mawr_dyffryn_aep_ceallach",
@@ -797,7 +1012,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Cahir_Mawr_Dyffryn_aep_Ceallach_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_young_emissary",
@@ -817,7 +1037,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Young_Emissary_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 2,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_rainfarn",
@@ -837,7 +1062,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Rainfarn_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_vattier_de_rideaux",
@@ -850,14 +1080,19 @@
     "Primary_Ability": "Spy",
     "Secondary_Ability": "-",
     "Group_Or_Link": "-",
-    "Ability_Rule_Text": "Spy: Place on your opponent\u0027s Close Combat row (counts toward their total) and draw 2 cards from your deck.",
+    "Ability_Rule_Text": "Spy: Place on your opponent's Close Combat row (counts toward their total) and draw 2 cards from your deck.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Head of Nilfgaardian military intelligence with keen eyes.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vattier_de_Rideaux_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_impera_brigade_guard",
@@ -877,7 +1112,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Impera_Brigade_Guard_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 4,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_morteisen",
@@ -897,7 +1137,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Morteisen_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_nausicaa_cavalry_rider",
@@ -917,7 +1162,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Nausicaa_Cavalry_Rider_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_vreemde",
@@ -937,7 +1187,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vreemde_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_black_infantry_archer",
@@ -957,7 +1212,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Black_Infantry_Archer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 2,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_tibor_eggebracht",
@@ -977,7 +1237,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Tibor_Eggebracht_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_assire_var_anahid",
@@ -997,7 +1262,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Assire_var_Anahid_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_fringilla_vigo",
@@ -1017,7 +1287,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Fringilla_Vigo_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_renuald_aep_matsen",
@@ -1037,7 +1312,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Renuald_aep_Matsen_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_cynthia",
@@ -1057,7 +1337,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Cynthia_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_vanhemar",
@@ -1077,7 +1362,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vanhemar_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_puttkammer",
@@ -1097,7 +1387,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Puttkammer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_albrich",
@@ -1117,7 +1412,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Albrich_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_sweers",
@@ -1137,7 +1437,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Sweers_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_etolian_auxiliary_archers",
@@ -1157,7 +1462,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Etolian_Auxiliary_Archers_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 2,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_heavy_zerrikanian_fire_scorpion",
@@ -1177,7 +1487,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Heavy_Zerrikanian_Fire_Scorpion_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_morvran_voorhis",
@@ -1197,7 +1512,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Morvran_Voorhis_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_siege_engineer",
@@ -1217,7 +1537,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Siege_Engineer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_zerrikanian_fire_scorpion",
@@ -1237,7 +1562,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Zerrikanian_Fire_Scorpion_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_rotten_mangonel",
@@ -1257,7 +1587,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Rotten_Mangonel_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "ng_siege_technician",
@@ -1277,11 +1612,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Siege_Technician_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_francesca_findabair_daisy_of_the_valley",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Leader",
     "Combat_Row": "Leader",
     "Card_Name": "Francesca Findabair: Daisy of the Valley",
@@ -1297,11 +1637,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Francesca_Findabair%3A_Daisy_of_the_Valley_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_francesca_findabair_hope_of_the_aen_seidhe",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Leader",
     "Combat_Row": "Leader",
     "Card_Name": "Francesca Findabair: Hope of the Aen Seidhe",
@@ -1317,11 +1662,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Francesca_Findabair%3A_Hope_of_the_Aen_Seidhe_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_francesca_findabair_pureblood_elf",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Leader",
     "Combat_Row": "Leader",
     "Card_Name": "Francesca Findabair: Pureblood Elf",
@@ -1337,11 +1687,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Francesca_Findabair%3A_Pureblood_Elf_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_francesca_findabair_queen_of_dol_blathanna",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Leader",
     "Combat_Row": "Leader",
     "Card_Name": "Francesca Findabair: Queen of Dol Blathanna",
@@ -1349,19 +1704,24 @@
     "Is_Hero": "No",
     "Primary_Ability": "Leader: Scorch Close",
     "Secondary_Ability": "-",
-    "Group_Or_Link": "Enemy Close \u003e= 10",
-    "Ability_Rule_Text": "Destroy your enemy\u0027s strongest Close Combat unit(s) if the combined strength of all their Close Combat units is 10 or more.",
+    "Group_Or_Link": "Enemy Close >= 10",
+    "Ability_Rule_Text": "Destroy your enemy's strongest Close Combat unit(s) if the combined strength of all their Close Combat units is 10 or more.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Francesca commanding elven warriors from Dol Blathanna.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Francesca_Findabair%3A_Queen_of_Dol_Blathanna_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_francesca_findabair_the_beautiful",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Leader",
     "Combat_Row": "Leader",
     "Card_Name": "Francesca Findabair: The Beautiful",
@@ -1370,18 +1730,23 @@
     "Primary_Ability": "Leader: Ranged Horn",
     "Secondary_Ability": "-",
     "Group_Or_Link": "Ranged Row",
-    "Ability_Rule_Text": "Doubles the strength of all your Ranged Combat units (unless a Commander\u0027s Horn is already present on that row).",
+    "Ability_Rule_Text": "Doubles the strength of all your Ranged Combat units (unless a Commander's Horn is already present on that row).",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Regal portrait of Francesca Findabair with silver tiara.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Francesca_Findabair%3A_The_Beautiful_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_isengrim_faoiltiarna",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Close Combat",
     "Card_Name": "Isengrim Faoiltiarna",
@@ -1393,15 +1758,20 @@
     "Ability_Rule_Text": "Hero + Morale Boost: Immune to all effects; adds +1 to all other non-Hero units on the Close Combat row.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
-    "Character_Art_Description": "Scarred elven commander Isengrim (\u0027Iron Wolf\u0027) drawing his blade.",
+    "Character_Art_Description": "Scarred elven commander Isengrim ('Iron Wolf') drawing his blade.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Isengrim_Faoiltiarna_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_dennis_cranmer",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Close Combat",
     "Card_Name": "Dennis Cranmer",
@@ -1417,11 +1787,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Dennis_Cranmer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_havekar_smuggler",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Close Combat",
     "Card_Name": "Havekar Smuggler",
@@ -1433,15 +1808,20 @@
     "Ability_Rule_Text": "Muster: Find any cards with the same name in your deck and hand and play them instantly (3 artworks).",
     "Copies_In_Game": "3",
     "Expansion": "Base Game",
-    "Character_Art_Description": "Cloaked arms smuggler supplying Scoia\u0027tael guerrillas.",
+    "Character_Art_Description": "Cloaked arms smuggler supplying Scoia'tael guerrillas.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Havekar_Smuggler_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_mahakaman_defender",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Close Combat",
     "Card_Name": "Mahakaman Defender",
@@ -1457,11 +1837,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Mahakaman_Defender_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 5,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_dwarven_skirmisher",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Close Combat",
     "Card_Name": "Dwarven Skirmisher",
@@ -1477,11 +1862,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Dwarven_Skirmisher_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_eithne",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Ranged",
     "Card_Name": "Eithné",
@@ -1497,11 +1887,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Eithn%C3%A9_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_iorveth",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Ranged",
     "Card_Name": "Iorveth",
@@ -1513,15 +1908,20 @@
     "Ability_Rule_Text": "Hero: Not affected by any Special Cards, Weather cards, or abilities.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
-    "Character_Art_Description": "One-eyed Scoia\u0027tael commander Iorveth in red headscarf with bow.",
+    "Character_Art_Description": "One-eyed Scoia'tael commander Iorveth in red headscarf with bow.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Iorveth_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_milva",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Ranged",
     "Card_Name": "Milva",
@@ -1537,11 +1937,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Milva_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_saesenthessis",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Ranged",
     "Card_Name": "Saesenthessis",
@@ -1557,11 +1962,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Saesenthessis_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_ida_emean_aep_sivney",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Ranged",
     "Card_Name": "Ida Emean aep Sivney",
@@ -1577,11 +1987,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Ida_Emean_aep_Sivney_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_dol_blathanna_archer",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Ranged",
     "Card_Name": "Dol Blathanna Archer",
@@ -1597,11 +2012,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Dol_Blathanna_Archer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_vrihedd_brigade_recruit",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Ranged",
     "Card_Name": "Vrihedd Brigade Recruit",
@@ -1617,11 +2037,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vrihedd_Brigade_Recruit_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_elven_skirmisher",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Ranged",
     "Card_Name": "Elven Skirmisher",
@@ -1637,11 +2062,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Elven_Skirmisher_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_toruviel",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Ranged",
     "Card_Name": "Toruviel",
@@ -1657,11 +2087,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Toruviel_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_riordain",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Ranged",
     "Card_Name": "Riordain",
@@ -1677,11 +2112,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Riordain_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_havekar_healer",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Ranged",
     "Card_Name": "Havekar Healer",
@@ -1697,11 +2137,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Havekar_Healer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_schirru",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Siege",
     "Card_Name": "Schirrú",
@@ -1709,19 +2154,24 @@
     "Is_Hero": "No",
     "Primary_Ability": "Row Scorch (Siege)",
     "Secondary_Ability": "-",
-    "Group_Or_Link": "Enemy Siege \u003e= 10",
-    "Ability_Rule_Text": "Scorch - Siege: Destroy your enemy\u0027s strongest Siege unit(s) if the combined strength of their Siege row is 10 or more.",
+    "Group_Or_Link": "Enemy Siege >= 10",
+    "Ability_Rule_Text": "Scorch - Siege: Destroy your enemy's strongest Siege unit(s) if the combined strength of their Siege row is 10 or more.",
     "Copies_In_Game": "1",
     "Expansion": "Hearts of Stone",
     "Character_Art_Description": "Half-elf assassin Schirrú engulfed in flames.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Schirr%C3%BA_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_barclay_els",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Agile (Close/Ranged)",
     "Card_Name": "Barclay Els",
@@ -1737,11 +2187,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Barclay_Els_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_dol_blathanna_scout",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Agile (Close/Ranged)",
     "Card_Name": "Dol Blathanna Scout",
@@ -1757,11 +2212,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Dol_Blathanna_Scout_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_filavandrel_aen_fidhail",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Agile (Close/Ranged)",
     "Card_Name": "Filavandrel aén Fidháil",
@@ -1777,11 +2237,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Filavandrel_a%C3%A9n_Fidh%C3%A1il_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_yaevinn",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Agile (Close/Ranged)",
     "Card_Name": "Yaevinn",
@@ -1793,15 +2258,20 @@
     "Ability_Rule_Text": "Agile: Can be placed in either the Close Combat or Ranged Combat row. Cannot be moved once placed.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
-    "Character_Art_Description": "Scoia\u0027tael commander Yaevinn in green coat holding blade.",
+    "Character_Art_Description": "Scoia'tael commander Yaevinn in green coat holding blade.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Yaevinn_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_vrihedd_brigade_veteran",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Agile (Close/Ranged)",
     "Card_Name": "Vrihedd Brigade Veteran",
@@ -1817,11 +2287,16 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vrihedd_Brigade_Veteran_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 2,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "st_ciaran_aep_easnillien",
-    "Faction": "Scoia\u0027tael",
+    "Faction": "Scoia'tael",
     "Category": "Unit",
     "Combat_Row": "Agile (Close/Ranged)",
     "Card_Name": "Ciaran aep Easnillien",
@@ -1833,11 +2308,16 @@
     "Ability_Rule_Text": "Agile: Can be placed in either the Close Combat or Ranged Combat row. Cannot be moved once placed.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
-    "Character_Art_Description": "Iorveth\u0027s lieutenant Ciaran armed for guerrilla ambush.",
+    "Character_Art_Description": "Iorveth's lieutenant Ciaran armed for guerrilla ambush.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Ciaran_aep_Easnillien_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_eredin_breacc_glas_the_treacherous",
@@ -1857,7 +2337,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Eredin_Br%C3%A9acc_Glas%3A_The_Treacherous_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_eredin_bringer_of_death",
@@ -1877,7 +2362,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Eredin%3A_Bringer_of_Death_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_eredin_commander_of_the_red_riders",
@@ -1890,14 +2380,19 @@
     "Primary_Ability": "Leader: Close Horn",
     "Secondary_Ability": "-",
     "Group_Or_Link": "Close Combat Row",
-    "Ability_Rule_Text": "Double the strength of all your Close Combat units (unless a Commander\u0027s Horn is already present on that row).",
+    "Ability_Rule_Text": "Double the strength of all your Close Combat units (unless a Commander's Horn is already present on that row).",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Eredin riding his armored steed leading the Red Riders.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Eredin%3A_Commander_of_the_Red_Riders_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_eredin_destroyer_of_worlds",
@@ -1917,7 +2412,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Eredin%3A_Destroyer_of_Worlds_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_eredin_king_of_the_wild_hunt",
@@ -1937,7 +2437,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Eredin%3A_King_of_the_Wild_Hunt_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": "cinder",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_draug",
@@ -1957,7 +2462,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Draug_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_imlerith",
@@ -1977,7 +2487,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Imlerith_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": "vela",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "mo_crone_brewess",
@@ -1997,7 +2514,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Crone%3A_Brewess_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_crone_weavess",
@@ -2017,7 +2539,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Crone%3A_Weavess_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_crone_whispess",
@@ -2037,7 +2564,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Crone%3A_Whispess_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_fiend",
@@ -2057,7 +2589,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Fiend_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": "tala",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "mo_forktail",
@@ -2077,7 +2616,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Forktail_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_frightener",
@@ -2097,7 +2641,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Frightener_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_griffin",
@@ -2117,7 +2666,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Griffin_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_plague_maiden",
@@ -2137,7 +2691,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Plague_Maiden_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_vampire_katakan",
@@ -2157,7 +2716,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vampire%3A_Katakan_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_werewolf",
@@ -2177,7 +2741,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Werewolf_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": "vera",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "mo_arachas",
@@ -2197,7 +2768,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Arachas_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": "kora",
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "mo_botchling",
@@ -2217,7 +2795,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Botchling_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": "rhea",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "mo_vampire_bruxa",
@@ -2237,7 +2822,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vampire%3A_Bruxa_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_vampire_ekimmara",
@@ -2257,7 +2847,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vampire%3A_Ekimmara_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_vampire_fleder",
@@ -2277,7 +2872,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vampire%3A_Fleder_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_vampire_garkain",
@@ -2297,7 +2897,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vampire%3A_Garkain_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_foglet",
@@ -2317,7 +2922,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Foglet_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_nekker",
@@ -2337,7 +2947,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Nekker_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_ghoul",
@@ -2357,7 +2972,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Ghoul_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_leshen",
@@ -2377,7 +2997,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Leshen_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_toad",
@@ -2389,15 +3014,20 @@
     "Is_Hero": "No",
     "Primary_Ability": "Row Scorch (Ranged)",
     "Secondary_Ability": "-",
-    "Group_Or_Link": "Enemy Ranged \u003e= 10",
-    "Ability_Rule_Text": "Scorch - Ranged: Destroy your enemy\u0027s strongest Ranged unit(s) if the combined strength of their Ranged row is 10 or more.",
+    "Group_Or_Link": "Enemy Ranged >= 10",
+    "Ability_Rule_Text": "Scorch - Ranged: Destroy your enemy's strongest Ranged unit(s) if the combined strength of their Ranged row is 10 or more.",
     "Copies_In_Game": "1",
     "Expansion": "Hearts of Stone",
     "Character_Art_Description": "Colossal cursed Toad Prince spitting venom in Oxenfurt sewers.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Toad_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_grave_hag",
@@ -2417,7 +3047,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Grave_Hag_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": "lyra",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "mo_cockatrice",
@@ -2437,7 +3074,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Cockatrice_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_endrega",
@@ -2457,7 +3099,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Endrega_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_gargoyle",
@@ -2477,7 +3124,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Gargoyle_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_wyvern",
@@ -2497,7 +3149,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Wyvern_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": "fia",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "mo_arachas_behemoth",
@@ -2517,7 +3176,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Arachas_Behemoth_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_earth_elemental",
@@ -2537,7 +3201,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Earth_Elemental_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": "juno",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "mo_fire_elemental",
@@ -2557,7 +3228,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Fire_Elemental_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_ice_giant",
@@ -2577,7 +3253,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Ice_Giant_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": "zuri",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "mo_kayran",
@@ -2597,7 +3280,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Kayran_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_celaeno_harpy",
@@ -2617,7 +3305,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Celaeno_Harpy_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "mo_harpy",
@@ -2637,7 +3330,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Harpy_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
     "playableId": "asha",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "sk_crach_an_craite",
@@ -2650,14 +3350,19 @@
     "Primary_Ability": "Leader: Shuffle Graveyards",
     "Secondary_Ability": "-",
     "Group_Or_Link": "Both Graveyards",
-    "Ability_Rule_Text": "Shuffles all cards from each player\u0027s graveyard back into their respective decks.",
+    "Ability_Rule_Text": "Shuffles all cards from each player's graveyard back into their respective decks.",
     "Copies_In_Game": "1",
     "Expansion": "Blood and Wine",
     "Character_Art_Description": "Jarl Crach an Craite with braided red beard and broadsword.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Crach_an_Craite_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_king_bran",
@@ -2677,7 +3382,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/King_Bran_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_cerys",
@@ -2697,7 +3407,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Cerys_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_blueboy_lugos",
@@ -2717,7 +3432,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Blueboy_Lugos_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_clan_an_craite_warrior",
@@ -2737,7 +3457,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clan_an_Craite_Warrior_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_madman_lugos",
@@ -2757,7 +3482,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Madman_Lugos_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_berserker",
@@ -2777,7 +3507,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Berserker_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_clan_drummond_shield_maiden",
@@ -2797,7 +3532,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clan_Drummond_Shield_Maiden_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_clan_heymaey_skald",
@@ -2817,7 +3557,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clan_Heymaey_Skald_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_clan_tordarroch_armorsmith",
@@ -2837,7 +3582,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clan_Tordarroch_Armorsmith_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_donar_an_hindar",
@@ -2857,7 +3607,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Donar_an_Hindar_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_svanrige",
@@ -2877,7 +3632,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Svanrige_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_udalryk",
@@ -2897,7 +3657,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Udalryk_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_birna_bran",
@@ -2917,7 +3682,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Birna_Bran_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_kambi",
@@ -2937,7 +3707,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Kambi_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_hjalmar",
@@ -2957,7 +3732,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Hjalmar_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_ermion",
@@ -2977,7 +3757,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Ermion_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_clan_brokvar_archer",
@@ -2997,7 +3782,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clan_Brokvar_Archer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_clan_dimun_pirate",
@@ -3017,7 +3807,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clan_Dimun_Pirate_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_light_longship",
@@ -3037,7 +3832,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Light_Longship_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_young_berserker",
@@ -3057,7 +3857,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Young_Berserker_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_war_longship",
@@ -3077,7 +3882,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/War_Longship_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_holger_blackhand",
@@ -3097,7 +3907,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Holger_Blackhand_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_draig_bon_dhu",
@@ -3107,17 +3922,22 @@
     "Card_Name": "Draig Bon-Dhu",
     "Points": "2",
     "Is_Hero": "No",
-    "Primary_Ability": "Commander\u0027s Horn",
+    "Primary_Ability": "Commander's Horn",
     "Secondary_Ability": "-",
     "Group_Or_Link": "Siege Row Horn",
-    "Ability_Rule_Text": "Commander\u0027s Horn: Doubles the strength of all other non-Hero units on the Siege row (limited to 1 Horn effect per row).",
+    "Ability_Rule_Text": "Commander's Horn: Doubles the strength of all other non-Hero units on the Siege row (limited to 1 Horn effect per row).",
     "Copies_In_Game": "1",
     "Expansion": "Blood and Wine",
     "Character_Art_Description": "Skellige court skald blowing a great war horn.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Draig_Bon-Dhu_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_olaf",
@@ -3137,7 +3957,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Olaf_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_mardroeme",
@@ -3150,14 +3975,19 @@
     "Primary_Ability": "Mardroeme",
     "Secondary_Ability": "-",
     "Group_Or_Link": "Transform Berserkers",
-    "Ability_Rule_Text": "Special: Place in a row\u0027s special slot to trigger transformation of all Berserker cards on that row.",
+    "Ability_Rule_Text": "Special: Place in a row's special slot to trigger transformation of all Berserker cards on that row.",
     "Copies_In_Game": "3",
     "Expansion": "Blood and Wine",
     "Character_Art_Description": "Glowing hallucinogenic Mardroeme mushrooms on mossy ground.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Mardroeme_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Any Row (Special)",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_transformed_vildkaarl",
@@ -3177,7 +4007,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Transformed_Vildkaarl_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 0,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_hemdall",
@@ -3197,7 +4032,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Hemdall_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 0,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "sk_transformed_young_vildkaarl",
@@ -3217,7 +4057,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Transformed_Young_Vildkaarl_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 0,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_cirilla_fiona_elen_riannon",
@@ -3237,7 +4082,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Cirilla_Fiona_Elen_Riannon_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_geralt_of_rivia",
@@ -3257,7 +4107,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Geralt_of_Rivia_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_triss_merigold",
@@ -3277,7 +4132,12 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Triss_Merigold_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_villentretenmerth",
@@ -3289,15 +4149,20 @@
     "Is_Hero": "No",
     "Primary_Ability": "Row Scorch (Close)",
     "Secondary_Ability": "-",
-    "Group_Or_Link": "Enemy Close \u003e= 10",
-    "Ability_Rule_Text": "Scorch - Close Combat: Destroys enemy\u0027s strongest Close Combat unit(s) if their Close Combat row total is 10 or more.",
+    "Group_Or_Link": "Enemy Close >= 10",
+    "Ability_Rule_Text": "Scorch - Close Combat: Destroys enemy's strongest Close Combat unit(s) if their Close Combat row total is 10 or more.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Golden dragon Borch Three Jackdaws exhaling blazing fire.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Villentretenmerth_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_vesemir",
@@ -3317,7 +4182,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vesemir_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": "iris",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "neu_emiel_regis_rohellec_terzieff",
@@ -3333,11 +4205,16 @@
     "Ability_Rule_Text": "Standard Close Combat unit.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
-    "Character_Art_Description": "Gentlemanly higher vampire Regis in dark scholar\u0027s coat.",
+    "Character_Art_Description": "Gentlemanly higher vampire Regis in dark scholar's coat.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Emiel_Regis_Rohellec_Terzieff_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_zoltan_chivay",
@@ -3357,7 +4234,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Zoltan_Chivay_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": "wren",
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unit-fields-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "neu_roach",
@@ -3373,11 +4257,16 @@
     "Ability_Rule_Text": "Standard Close Combat unit (added as cross-progression reward in Patch 4.0+ Next-Gen).",
     "Copies_In_Game": "1",
     "Expansion": "Next-Gen Promo",
-    "Character_Art_Description": "Geralt\u0027s trusty brown mare Roach standing on a cottage roof.",
+    "Character_Art_Description": "Geralt's trusty brown mare Roach standing on a cottage roof.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Roach_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_dandelion",
@@ -3387,17 +4276,22 @@
     "Card_Name": "Dandelion",
     "Points": "2",
     "Is_Hero": "No",
-    "Primary_Ability": "Commander\u0027s Horn",
+    "Primary_Ability": "Commander's Horn",
     "Secondary_Ability": "-",
     "Group_Or_Link": "Close Row Horn",
-    "Ability_Rule_Text": "Commander\u0027s Horn: Doubles the strength of all other non-Hero units on the Close Combat row (max 1 Horn effect per row).",
+    "Ability_Rule_Text": "Commander's Horn: Doubles the strength of all other non-Hero units on the Close Combat row (max 1 Horn effect per row).",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
     "Character_Art_Description": "Flamboyant bard Dandelion strumming his lute in plumed hat.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Dandelion_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_mysterious_elf",
@@ -3410,14 +4304,19 @@
     "Primary_Ability": "Hero",
     "Secondary_Ability": "Spy",
     "Group_Or_Link": "-",
-    "Ability_Rule_Text": "Hero + Spy: Immune to effects (0 strength); placed on opponent\u0027s Close Combat row and draws 2 cards from your deck.",
+    "Ability_Rule_Text": "Hero + Spy: Immune to effects (0 strength); placed on opponent's Close Combat row and draws 2 cards from your deck.",
     "Copies_In_Game": "1",
     "Expansion": "Base Game",
-    "Character_Art_Description": "Masked Aen Elle sage Avallac\u0027h in white cloak.",
+    "Character_Art_Description": "Masked Aen Elle sage Avallac'h in white cloak.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Mysterious_Elf_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_yennefer_of_vengerberg",
@@ -3437,27 +4336,37 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Yennefer_of_Vengerberg_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_gaunter_odimm_darkness",
     "Faction": "Neutral",
     "Category": "Unit",
     "Combat_Row": "Ranged",
-    "Card_Name": "Gaunter O\u0027Dimm: Darkness",
+    "Card_Name": "Gaunter O'Dimm: Darkness",
     "Points": "4",
     "Is_Hero": "No",
     "Primary_Ability": "Muster",
     "Secondary_Ability": "-",
     "Group_Or_Link": "muster_gaunter",
-    "Ability_Rule_Text": "Muster: Summons all Gaunter O\u0027Dimm: Darkness cards from your deck and hand (also pulled by Gaunter O\u0027Dimm).",
+    "Ability_Rule_Text": "Muster: Summons all Gaunter O'Dimm: Darkness cards from your deck and hand (also pulled by Gaunter O'Dimm).",
     "Copies_In_Game": "3",
     "Expansion": "Hearts of Stone",
     "Character_Art_Description": "Shadowy demonic manifestations of Master Mirror in mist.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Gaunter_O%27Dimm%3A_Darkness_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_cow",
@@ -3477,27 +4386,37 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Cow_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_gaunter_odimm",
     "Faction": "Neutral",
     "Category": "Unit",
     "Combat_Row": "Siege",
-    "Card_Name": "Gaunter O\u0027Dimm",
+    "Card_Name": "Gaunter O'Dimm",
     "Points": "2",
     "Is_Hero": "No",
     "Primary_Ability": "Muster",
     "Secondary_Ability": "-",
     "Group_Or_Link": "muster_gaunter",
-    "Ability_Rule_Text": "Muster: Summons all 3 Gaunter O\u0027Dimm: Darkness cards from your deck and hand onto the Ranged row.",
+    "Ability_Rule_Text": "Muster: Summons all 3 Gaunter O'Dimm: Darkness cards from your deck and hand onto the Ranged row.",
     "Copies_In_Game": "1",
     "Expansion": "Hearts of Stone",
-    "Character_Art_Description": "Unassuming merchant Gaunter O\u0027Dimm smiling enigmatically.",
+    "Character_Art_Description": "Unassuming merchant Gaunter O'Dimm smiling enigmatically.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Gaunter_O%27Dimm_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_olgierd_von_everec",
@@ -3517,17 +4436,22 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Olgierd_von_Everec_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 1,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_commanders_horn",
     "Faction": "Neutral",
     "Category": "Special",
     "Combat_Row": "Any Row",
-    "Card_Name": "Commander\u0027s Horn",
+    "Card_Name": "Commander's Horn",
     "Points": "0",
     "Is_Hero": "No",
-    "Primary_Ability": "Commander\u0027s Horn",
+    "Primary_Ability": "Commander's Horn",
     "Secondary_Ability": "-",
     "Group_Or_Link": "Row Multiplier 2x",
     "Ability_Rule_Text": "Special: Place on any of your rows to double the strength of all non-Hero units on that row (limited to 1 per row).",
@@ -3537,7 +4461,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Commander%27s_Horn_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Any Row (Special)",
     "playableId": "horn",
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "effect-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "neu_decoy",
@@ -3557,7 +4488,15 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Decoy_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Any Row (Special)",
     "playableId": "decoy",
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "effect-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/",
+        "https://www.gwentcards.com/"
+      ]
+    }
   },
   {
     "Card_ID": "neu_scorch",
@@ -3577,7 +4516,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Scorch_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Global (Special)",
     "playableId": "scorch",
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "conflicting",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "neu_biting_frost",
@@ -3589,7 +4535,7 @@
     "Is_Hero": "No",
     "Primary_Ability": "Weather: Frost",
     "Secondary_Ability": "-",
-    "Group_Or_Link": "Both Close Rows -\u003e 1",
+    "Group_Or_Link": "Both Close Rows -> 1",
     "Ability_Rule_Text": "Weather: Sets the base strength of all non-Hero Close Combat units to 1 for both players.",
     "Copies_In_Game": "3",
     "Expansion": "Base Game",
@@ -3597,7 +4543,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Biting_Frost_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": "frost",
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "effect-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "neu_impenetrable_fog",
@@ -3609,7 +4562,7 @@
     "Is_Hero": "No",
     "Primary_Ability": "Weather: Fog",
     "Secondary_Ability": "-",
-    "Group_Or_Link": "Both Ranged Rows -\u003e 1",
+    "Group_Or_Link": "Both Ranged Rows -> 1",
     "Ability_Rule_Text": "Weather: Sets the base strength of all non-Hero Ranged Combat units to 1 for both players.",
     "Copies_In_Game": "3",
     "Expansion": "Base Game",
@@ -3617,7 +4570,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Impenetrable_Fog_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
     "playableId": "fog",
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "effect-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "neu_torrential_rain",
@@ -3629,7 +4589,7 @@
     "Is_Hero": "No",
     "Primary_Ability": "Weather: Rain",
     "Secondary_Ability": "-",
-    "Group_Or_Link": "Both Siege Rows -\u003e 1",
+    "Group_Or_Link": "Both Siege Rows -> 1",
     "Ability_Rule_Text": "Weather: Sets the base strength of all non-Hero Siege Combat units to 1 for both players.",
     "Copies_In_Game": "3",
     "Expansion": "Base Game",
@@ -3637,7 +4597,14 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Torrential_Rain_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
     "playableId": "rain",
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "effect-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "neu_clear_weather",
@@ -3657,27 +4624,39 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clear_Weather_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Global (Special)",
     "playableId": "clear",
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "effect-checked",
+      "sources": [
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+      ]
+    }
   },
   {
     "Card_ID": "neu_skellige_storm",
     "Faction": "Neutral",
     "Category": "Weather",
-    "Combat_Row": "Ranged \u0026 Siege",
+    "Combat_Row": "Ranged & Siege",
     "Card_Name": "Skellige Storm",
     "Points": "0",
     "Is_Hero": "No",
     "Primary_Ability": "Weather: Skellige Storm",
     "Secondary_Ability": "-",
-    "Group_Or_Link": "Both Ranged \u0026 Siege -\u003e 1",
+    "Group_Or_Link": "Both Ranged & Siege -> 1",
     "Ability_Rule_Text": "Weather: Reduces the base strength of all non-Hero Ranged AND Siege units to 1 for both players.",
     "Copies_In_Game": "3",
     "Expansion": "Blood and Wine",
     "Character_Art_Description": "Furious ocean tempest crashing against Skellige cliffs.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Skellige_Storm_%28gwent_card%29",
-    "Gwenime_Row_Mapping": "Arcana \u0026 Sovereign",
+    "Gwenime_Row_Mapping": "Arcana & Sovereign",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 3,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   },
   {
     "Card_ID": "neu_bovine_defense_force",
@@ -3697,6 +4676,11 @@
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Bovine_Defense_Force_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
     "playableId": null,
-    "available": false
+    "available": false,
+    "collectibleCopies": 0,
+    "verification": {
+      "status": "unverified",
+      "sources": []
+    }
   }
 ]

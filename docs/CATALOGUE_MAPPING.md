@@ -2,7 +2,7 @@
 
 Source: `reference/witcher3_gwent_complete_cards.xlsx`, sheet **All Cards (Master)**. The 185 unique records exclude the header and TOTALS. The export retains all 16 workbook fields including the original row terminology, expansion, ability text, links, art descriptions and future row proposals. Links are text only.
 
-[Reference data](../reference/catalogue.json) keeps every workbook definition unavailable (`available: false`). A non-null `playableId` links a name to an existing slot. The 154 unlinked references stay outside the playable roster. [Name bindings](../packages/cards/names.json) supply the names and separate reference IDs of 29 existing cards and two leaders. The engine continues to own all gameplay values. Only the bindings ship in the app bundle.
+[Reference data](../reference/catalogue.json) keeps every workbook definition unavailable (`available: false`). A non-null `playableId` links a name to an existing slot. The 154 unlinked references stay outside the playable roster. [Name bindings](../packages/cards/names.json) supply the names and separate reference IDs of 29 existing cards and two leaders. Playable unit values are explicit in packages/cards/index.ts. The reference export stays outside the browser bundle.
 
 ## Display and persistence
 
@@ -10,9 +10,9 @@ Aurora becomes Northern Realms and Ember becomes Monsters. Neutral stays shared.
 
 Saved decks store ordered internal IDs and a user-defined title. The version 1 localStorage format and keys are unchanged. Names resolve at load. Earlier decision logs, recordings and test reports use the names current at the time.
 
-## Review table
+## Historical comparison before 9.1B
 
-Each comparison gives the live rule first and the workbook value second. CC means Close Combat. Counts compare the prototype copy limit with Copies_In_Game, which measures copies obtainable in the source game. Workbook availability and rarity do not change the prototype limits. Same-faction names were preferred, then matching roles, rows and strength. Rows marked for review are provisional aliases.
+Each comparison gives the pre-9.1B rule first and the workbook value second. CC means Close Combat. Counts compare the prototype copy limit with Copies_In_Game, which measures copies obtainable in the source game. Workbook availability and rarity do not change the prototype limits. Same-faction names were preferred, then matching roles, rows and strength. Rows marked for review are provisional aliases.
 
 | Previous label | Stable ID | Display name | Workbook Card_ID | Review differences (live → workbook) |
 |---|---|---|---|---|
@@ -48,10 +48,33 @@ Each comparison gives the live rule first and the workbook value second. CC mean
 | Solenne | solenne | Foltest: The Siegemaster | nr_foltest_the_siegemaster | Horn on any occupied eligible friendly row → Siege only |
 | Cinder | cinder | Eredin: King of the Wild Hunt | mo_eredin_king_of_the_wild_hunt | Clear active weather → choose weather from deck and play it |
 
-## Decisions requested
+## 9.1B current playable units
 
-Confirm the five aliases with extra live abilities (Trebuchet, Fiend, Wyvern, Ice Giant and Grave Hag), Dethmold's Agile placement, the other numerical and row differences and both leader variants. No gameplay change is implied by selecting a name. The live preview describes the current engine. Faction bonuses remain the Milestone 6 house rules.
+All 22 identities and previous deck limits remain. Version 1 decks resolve their ordered IDs through the updated catalogue on load without a storage rewrite. Deck composition stays legal but strength, placement and tactics change. Collectible copies below are workbook claims, independent of deck limits. No replacement IDs or new factions.
 
-## Independent checks
+| ID | Name | Strength | Row | Ability | Workbook copies |
+|---|---|---:|---|---|---:|
+| iona | Vernon Roche | 10 | Close Combat | Hero | 1 |
+| eira | Ves | 5 | Close Combat | None | 1 |
+| mira | Yarpen Zigrin | 2 | Close Combat | None | 1 |
+| sora | Dethmold | 6 | Ranged | None | 1 |
+| nami | Catapult | 8 | Siege | Tight Bond | 2 |
+| senna | Ballista | 6 | Siege | None | 2 |
+| nyra | Trebuchet | 6 | Siege | None | 2 |
+| yuna | Dun Banner Medic | 5 | Siege | Medic | 1 |
+| kiri | Kaedweni Siege Expert | 1 | Siege | Morale Boost | 3 |
+| luma | Thaler | 1 | Siege | Spy | 1 |
+| vela | Imlerith | 10 | Close Combat | Hero | 1 |
+| tala | Fiend | 6 | Close Combat | None | 1 |
+| vera | Werewolf | 5 | Close Combat | None | 1 |
+| kora | Arachas | 4 | Close Combat | Muster | 3 |
+| rhea | Botchling | 4 | Close Combat | None | 1 |
+| lyra | Grave Hag | 5 | Ranged | None | 1 |
+| fia | Wyvern | 2 | Ranged | None | 1 |
+| juno | Earth Elemental | 6 | Siege | None | 1 |
+| zuri | Ice Giant | 5 | Siege | None | 1 |
+| asha | Harpy | 2 | Agile (Close/Ranged) | Agile | 1 |
+| iris | Vesemir | 6 | Close Combat | None | 1 |
+| wren | Zoltan Chivay | 5 | Close Combat | None | 1 |
 
-The [reference audit](RULES_AUDIT.md) covers all 185 names and copy counts and flags source omissions. Treat workbook mechanics as provisional. The decision to pursue authentic rules supersedes the alias approval question above. This audit leaves live behavior unchanged.
+See [verification scope and exceptions](RULES_AUDIT.md). The two leader differences remain open.

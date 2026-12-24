@@ -110,8 +110,8 @@ test("secure pass and cheapest winning play after opponent passes", () => {
 test("preserve cards with a round in hand but fight elimination", () => {
   const { p, q } = setup();
   p.wins = 1;
-  p.hand = [card("iona")];
-  q.board = [unit("eira")];
+  p.hand = [card("nami")];
+  q.board = [unit("eira"),unit("mira")];
   expect(decide(p, q).kind).toBe("pass");
   q.wins = 1;
   expect(decide(p, q).kind).toBe("play");
@@ -133,10 +133,10 @@ test("weather, Spy, Medic, Muster and Decoy opportunities", () => {
   q.board = [unit("eira"), unit("eira")];
   expect(decide(p, q)).toMatchObject({ index: 0 });
   q.board = [];
-  p.pile = [card("nyra"), card("nyra")];
+  p.pile = [deck(1)[6], deck(1)[6]];
   p.hand = [card("luma"), card("mira")];
   expect(decide(p, q)).toMatchObject({ index: 0 });
-  p.hand = [card("nyra"), card("eira")];
+  p.hand = [deck(1)[6], card("eira")];
   expect(decide(p, q)).toMatchObject({ index: 0 });
   p.hand = [card("yuna")];
   p.discard = [card("eira"), card("mira")];
@@ -161,8 +161,8 @@ test("hidden identities and future order cannot change a decision", () => {
 test("strategic mulligan protects Spy and returns duplicate Muster", () => {
   const hand = [
     card("luma"),
-    card("nyra"),
-    card("nyra"),
+    deck(1)[6],
+    deck(1)[6],
     card("clear"),
     card("scorch"),
   ];
@@ -192,7 +192,8 @@ test("Hard keeps a lead against the public Clear Weather reply", () => {
     .map((c) => ({ ...c, row: "Siege" }));
   q.hand = [];
   q.board = deck(1)
-    .filter((c) => c.id === "vera")
+    .filter((c) => c.id === "rhea" || c.id === "vera")
+    .slice(0, 4)
     .map((c) => ({ ...c, row: "Melee" }));
   // Existing fog keeps Cinder available even before the Frost play.
   p.weather = ["Ranged"];
@@ -212,7 +213,7 @@ test("Hard keeps a lead against the public Clear Weather reply", () => {
   }
   expect(afterReply("Normal")).toMatchObject({
     action: { index: 0 },
-    lead: -8,
+    lead: -5,
   });
-  expect(afterReply("Hard")).toMatchObject({ action: { index: 1 }, lead: 1 });
+  expect(afterReply("Hard")).toMatchObject({ action: { index: 1 }, lead: 5 });
 });
