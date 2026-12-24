@@ -168,9 +168,19 @@ function candidates(side: Side, turn: number, p: Own, q: Public) {
     seen.add(card.id);
     const targets = choices(card, p);
     // Leave room for later cards even when a Medic has many revival paths.
+    // Keep at least one full Medic chain in a bounded sample even if it is last.
     const limit = Math.min(targets.length, 12);
+    const chain =
+      targets.length > limit
+        ? targets.find((t) => (t.chain?.length ?? 0) > 1)
+        : undefined;
+    const sample = Array.from(
+      { length: limit },
+      (_, i) => targets[Math.floor((i * targets.length) / limit)],
+    );
+    if (chain && !sample.includes(chain)) sample[limit - 1] = chain;
     for (let i = 0; i < limit && moves.length < 64; i++) {
-      const choice = targets[Math.floor((i * targets.length) / limit)];
+      const choice = sample[i];
       const { row, target, revival } = choice;
       const a = copy(p),
         b = { ...copy(q), discard: q.discard };

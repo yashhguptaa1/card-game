@@ -225,3 +225,15 @@ test("Hard keeps a lead against the possible Clear Weather reply", () => {
   });
   expect(afterReply("Hard")).toMatchObject({ action: { index: 1 }, lead: 5 });
 });
+
+test("bounded Medic search considers a chain at the end of a large discard", () => {
+  const { p, q } = setup();
+  p.used = true;
+  p.hand = [card("yuna")];
+  p.discard = [...deck(0).slice(0, 11), card("mira"), card("yuna")];
+  const move = decide(p, q);
+  if (move.kind !== "play") throw Error("Expected Medic");
+  const path = JSON.parse(move.revival!);
+  expect(path).toHaveLength(2);
+  expect(path[0].index).toBe(12);
+});

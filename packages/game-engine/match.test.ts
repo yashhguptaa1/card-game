@@ -706,3 +706,61 @@ test("receiving Medic can replay a Scorched Spy and draw twice", () => {
   expect(after.players[1].board.at(-1)).toMatchObject({ id: "luma", owner: 0 });
   expect(after.players[0].pile.length).toBe(p.pile.length - 2);
 });
+
+test("one Medic action resolves both revivals before control changes", () => {
+  const m = scenario(),
+    p = m.players[0],
+    cards = deck(0);
+  m.players[1].passed = false;
+  m.players[1].hand = [deck(1)[0]];
+  p.hand = [cards[17], cards[0]];
+  p.discard = [cards[18], cards[13], cards[21], cards[30]];
+  const choice = choices(p.hand[0], p).find((c) => c.chain?.length === 2)!;
+  const n = act(
+    m,
+    { side: 0, turn: m.turn, kind: "play", index: 0, revival: choice.revival },
+    10,
+  ).state;
+  expect(n.active).toBe(1);
+  expect(n.turn).toBe(m.turn + 1);
+  expect(n.players[0].board.map((c) => c.instanceId)).toEqual([
+    "0-17",
+    "0-18",
+    "0-13",
+  ]);
+  expect(n.players[0].discard).toEqual([cards[21], cards[30]]);
+});
+test("Muster takes only hand and pile matches and leaves a discarded copy alone", () => {
+  const m = scenario(),
+    p = m.players[0],
+    cards = deck(1);
+  p.hand = [cards[6], cards[0]];
+  p.pile = [cards[7], cards[1]];
+  p.discard = [cards[8]];
+  const n = cast(m, "kora").players[0];
+  expect(n.board.map((c) => c.instanceId)).toEqual(["1-6", "1-7"]);
+  expect(n.discard).toEqual([cards[8]]);
+  expect(n.pile).toEqual([cards[1]]);
+});
+test.each(["tie", "loss"] as const)(
+  "provisional Monsters retention after a %s",
+  (outcome) => {
+    const m = scenario();
+    m.players[0].board = [placed(outcome === "tie" ? "mira" : "eira")];
+    m.players[1].board = [placed("mira"), placed("decoy")];
+    const n = step(m);
+    expect(n.result).toBeNull();
+    expect(n.players[1].board).toEqual([placed("mira")]);
+  },
+);
+test("provisional combined Siege effects recalculate after Clear Weather", () => {
+  const m = scenario();
+  m.players[0].board = ["nami", "nami", "kiri"].map((id) =>
+    placed(id, "Siege"),
+  );
+  const wet = cast(cast(m, "rain"), "horn", { row: "Siege" });
+  const row = wet.players[0];
+  expect(total(row.board, row)).toBe(14);
+  const clear = cast(wet, "clear").players[0];
+  expect(total(clear.board, clear)).toBe(70);
+});

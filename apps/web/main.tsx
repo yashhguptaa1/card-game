@@ -460,9 +460,9 @@ function Game({
                         ({
                           Spy: "Spy · Play on the opposing row. Draw up to two cards. Decoy lets the opposing player take and replay this Spy.",
                           Medic:
-                            "Medic · Revive a discarded non-Hero and resolve its ability. Choose a full sequence below.",
+                            "Medic · Choose a full revival sequence if available. Each revived unit acts immediately, including another Medic.",
                           Muster:
-                            "Muster · Summon matching units from hand and deck, then shuffle.",
+                            "Muster · Summon matching units from hand and deck once, then shuffle. Discarded copies stay put.",
                           Agile: "Agile · Choose one of the listed rows.",
                           "Tight Bond":
                             "Tight Bond · Multiply strength by matching units in this row.",

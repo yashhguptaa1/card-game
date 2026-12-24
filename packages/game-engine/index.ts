@@ -46,7 +46,7 @@ export const leaders = [
     id: "solenne",
     ...naming("solenne"),
     ability:
-      "Double friendly non-Hero Siege units unless Siege already has a Horn.",
+      "Double friendly Siege units. Requires a non-Hero there and no Horn.",
     bonus: "Draw one after an outright win if the match continues.",
   },
   {
@@ -332,31 +332,32 @@ export function deploy(
   events: string[],
 ) {
   const chain = choice.chain ?? [];
-  const units = [
-    { card, row: choice.row! },
-    ...chain.map((step) => ({
-      card: zones.discard[step.index],
-      row: step.row,
-    })),
-  ];
-  for (const step of [...chain].sort((a, b) => b.index - a.index))
-    zones.discard.splice(step.index, 1);
-  for (const [i, unit] of units.entries()) {
-    const { card, row } = unit;
-    if (i) events.push("Revived " + card.name);
-    if (card.abilities.includes("Spy")) {
-      enemy.board.push({ ...card, row, owner: side });
+  // Choice indices refer to the original discard. Remove each target when its Medic resolves.
+  const original = chain.length ? zones.discard.slice() : [];
+  for (let i = 0; i <= chain.length; i++) {
+    const step = i === 0 ? undefined : chain[i - 1];
+    const unit = step ? original[step.index] : card;
+    const row = step ? step.row : choice.row!;
+    if (step) {
+      const offset = chain
+        .slice(0, i - 1)
+        .filter((prev) => prev.index < step.index).length;
+      zones.discard.splice(step.index - offset, 1);
+      events.push("Revived " + unit.name);
+    }
+    if (unit.abilities.includes("Spy")) {
+      enemy.board.push({ ...unit, row, owner: side });
       const draws = zones.pile.splice(0, 2);
       zones.hand.push(...draws);
       events.push("Drew " + draws.length);
       continue;
     }
-    own.board.push({ ...card, row });
-    if (!card.musterGroup) continue;
+    own.board.push({ ...unit, row });
+    if (!unit.musterGroup) continue;
     const names: string[] = [];
     for (const zone of [zones.hand, zones.pile]) {
       for (let j = zone.length - 1; j >= 0; j--) {
-        if (zone[j].musterGroup !== card.musterGroup) continue;
+        if (zone[j].musterGroup !== unit.musterGroup) continue;
         const [ally] = zone.splice(j, 1);
         own.board.push({ ...ally, row: ally.eligibleRows[0] });
         names.push(ally.name);
@@ -480,13 +481,13 @@ export function act(state: Match, a: Action, now: number) {
     if (!choice) return ignored;
     const enemy = m.players[other(a.side)];
     p.hand.splice(a.index, 1);
+    events.push("played " + card.name);
     if (card.special) {
       const { spent, removed, returned } = resolve(card, choice, p, enemy);
       p.discard.push(...spent);
       enemy.discard.push(...removed);
       if (returned) p.hand.push(returned);
     } else deploy(card, choice, a.side, p, enemy, p, m.seed ^ m.turn, events);
-    events.push("played " + card.name);
   } else {
     p.passed = true;
     events.push(expired ? "timed out" : "passed");

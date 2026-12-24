@@ -48,3 +48,7 @@ Foltest doubles eligible Siege units only and cannot stack with Horn. Eredin cho
 
 ## Milestone 7 catalogue
 The builder searches display names and filters faction, rarity, eligible row and ability. Hero, standard units and each special are separately filterable. Both starter lists keep their existing abilities. Lists contain at least 22 units and at most 10 specials with one faction plus neutrals and printed copy limits. Leaders remain separate. In mirrors each player has independent leader usage and retention candidates. Spy discard routing follows battlefield side in mirrors too.
+
+## 9.1D timing and evidence
+
+One action resolves all selected Medic revivals in sequence. Each revived unit triggers immediately. Muster pulls from hand and deck once and leaves discarded copies untouched. See the [interaction review](RULES_AUDIT.md) for unresolved prompts, shuffle behavior, combined scoring, retention and leader availability.
