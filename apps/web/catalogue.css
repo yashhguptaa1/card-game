@@ -1,0 +1,73 @@
+.library summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: #ffda94;
+}
+.library .coverage,
+.library-bar,
+.library .record summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.library .coverage {
+  padding: 6px 0;
+}
+.library .coverage small {
+  flex: none;
+}
+.library-bar {
+  background: #142538;
+  color: #97e8d7;
+  padding: 8px;
+  border-radius: 9px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.library-bar button {
+  padding: 6px 9px;
+  font-size: 14px;
+}
+.library .record {
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #42536b;
+  padding: 4px;
+}
+.library .record summary > span:not(.artwork) {
+  flex: 1;
+}
+.library .record small {
+  display: block;
+  margin-top: 3px;
+}
+.library .record .artwork,
+.library .record summary > i {
+  width: 40px;
+}
+.library .record summary > i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  aspect-ratio: 2/3;
+  background: linear-gradient(135deg, #305166, #101827);
+  font: 24px Georgia;
+  border: 1px solid #587086;
+  border-radius: 6px;
+}
+.library em {
+  font: 12px system-ui;
+  color: #a0e9dc;
+  max-width: 64px;
+  text-align: right;
+}
+.library code {
+  display: block;
+  padding: 10px 0;
+  color: #add7ef;
+}
+.library .record[open] {
+  background: #1c293b;
+  border-radius: 8px;
+}

@@ -421,3 +421,35 @@ test("failed artwork keeps its layout and recovers on faction switch", async ({
   await expect(page.locator("dialog .artwork img")).toHaveCount(0);
   await expect(page.getByRole("dialog")).toContainText("Yarpen Zigrin");
 });
+
+test("read-only collection filters unsupported cards and preserves setup", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("CPU deck").selectOption("0");
+  await page.getByRole("button", { name: "Browse catalogue" }).click();
+  const count = page.getByRole("status");
+  await expect(count).toHaveText("185 of 185 entries");
+  await page
+    .getByRole("combobox", { name: "Status", exact: true })
+    .selectOption("Collectible");
+  await expect(count).toHaveText("181 of 185 entries");
+  await page
+    .getByRole("combobox", { name: "Faction", exact: true })
+    .selectOption("Skellige");
+  await page.getByLabel("Search catalogue").fill("sk_cerys");
+  await expect(count).toHaveText("1 of 185 entries");
+  await page.locator(".record summary").click();
+  await expect(page.locator(".record")).toContainText("Unsupported ability");
+  await expect(page.getByRole("button", { name: /Add / })).toHaveCount(0);
+  await page.getByText("Reset filters").click();
+  await page
+    .getByRole("combobox", { name: "Category", exact: true })
+    .selectOption("Token");
+  await expect(page.locator(".record")).toHaveCount(4);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    375,
+  );
+  await page.getByRole("button", { name: "Match setup" }).click();
+  await expect(page.getByLabel("CPU deck")).toHaveValue("0");
+});
