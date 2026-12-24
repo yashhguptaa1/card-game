@@ -39,3 +39,6 @@ Milestone 6 merged. Milestone 7 adds local deck management, catalogue filters an
 
 ## Milestone 8 review
 Selectable CPU levels, strategic mulligans, public-information decisions and bounded reply search implemented. The README records the 480-game baseline comparison. Physical phone performance and broader custom-deck balance remain open for playtesting.
+
+## Milestone 9.1 review
+Version 1 display names and the complete text reference catalogue are mapped. Review docs/CATALOGUE_MAPPING.md before any balance changes. Future factions are Nilfgaardian Empire, Scoia'tael and Skellige. Artwork is scheduled separately for 9.2.

@@ -216,3 +216,8 @@ dialog button{max-width:100%;white-space:normal}
 
 
 @media(max-width:440px){main:not(.workshop) header{font-size:12px;letter-spacing:.05em}main:not(.workshop) header button{padding:7px 10px}}
+
+.player b{font-size:clamp(12px,3.4vw,16px)}
+.lane label{flex-basis:90px}
+.tile{font-size:12px;line-height:1.1;padding:4px;max-width:136px}
+@media(max-width:440px){.deal .card{font-size:13px}.player{gap:3px}.player small{font-size:11px}.command button{font-size:12px}.deal{grid-template-columns:repeat(4,minmax(0,1fr))}}

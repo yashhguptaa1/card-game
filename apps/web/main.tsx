@@ -19,7 +19,7 @@ import {
   ownView,
   type Level,
 } from "../../packages/bot";
-import { weatherNames, rows, type Card } from "../../packages/cards";
+import { rowName, weatherNames, rows, type Card } from "../../packages/cards";
 import "./style.css";
 
 import { Setup } from "./Setup";
@@ -33,7 +33,7 @@ function fresh(decks: Decks) {
 }
 const icons = { Melee: "⚔", Ranged: "➶", Siege: "♜" };
 const descriptions = {
-  "Biting Frost": "Melee",
+  "Biting Frost": "Close Combat",
   "Impenetrable Fog": "Ranged",
   "Torrential Rain": "Siege",
   "Clear Weather": "Clear weather from both sides.",
@@ -48,7 +48,9 @@ function Unit({ card }: { card: Card }) {
       <span aria-hidden>{icons[card.eligibleRows[0]]}</span>
       {card.hero ? "★ " : ""}
       {card.name}
-      <small>{card.special ? "Special" : card.eligibleRows.join(" / ")}</small>
+      <small>
+        {card.special ? "Special" : card.eligibleRows.map(rowName).join(" / ")}
+      </small>
     </>
   );
 }
@@ -154,7 +156,10 @@ function Game({
   function field(side: Side) {
     const p = m.players[side];
     return (
-      <section className={p.faction.toLowerCase()} data-side={side}>
+      <section
+        className={p.faction === "Northern Realms" ? "aurora" : "ember"}
+        data-side={side}
+      >
         <div className="player">
           <b>
             {p.faction} · {side ? "CPU" : "You"}
@@ -180,7 +185,7 @@ function Game({
                   <small className="weather">{weatherNames[row]}</small>
                 )}
                 {p.horns.includes(row) && <small> Horn ×2 </small>}
-                {row}
+                {rowName(row)}
                 <b aria-live="polite">{total(cards, p)}</b>
               </label>
               <div className="strip">
@@ -221,7 +226,12 @@ function Game({
         <button onClick={exit}>Setup</button>
       </header>
       {m.phase === "mulligan" ? (
-        <section className={you.faction.toLowerCase() + " opening"}>
+        <section
+          className={
+            (you.faction === "Northern Realms" ? "aurora" : "ember") +
+            " opening"
+          }
+        >
           <h1>Opening hand</h1>
           <div className="leaders">
             <b>
@@ -294,7 +304,7 @@ function Game({
               disabled={!ready || !options.length}
               onClick={() => leaderDialog.current?.showModal()}
             >
-              {leaders[0].name} ·{" "}
+              {leaders[0].name.split(":")[0]} ·{" "}
               {you.used
                 ? "Used"
                 : you.passed
@@ -305,7 +315,7 @@ function Game({
             </button>
             <details>
               <summary>
-                {leaders[1].name} ·{" "}
+                {leaders[1].name.split(":")[0]} ·{" "}
                 {cpu.used
                   ? "Used"
                   : cpu.passed
@@ -389,7 +399,9 @@ function Game({
             ))}
           </div>
           {live && (
-            <footer className={you.faction.toLowerCase()}>
+            <footer
+              className={you.faction === "Northern Realms" ? "aurora" : "ember"}
+            >
               <p>
                 Your hand · Tap to inspect{" "}
                 <small>{you.pile.length} in deck</small>
@@ -412,7 +424,7 @@ function Game({
       {preview && (
         <dialog
           ref={dialog}
-          className={you.faction.toLowerCase()}
+          className={you.faction === "Northern Realms" ? "aurora" : "ember"}
           aria-label="Card details"
           onClose={() => inspect(null)}
         >
@@ -428,7 +440,7 @@ function Game({
           </div>
           <p>
             Printed strength {preview.card.power} ·{" "}
-            {preview.card.eligibleRows.join(" / ")}
+            {preview.card.eligibleRows.map(rowName).join(" / ")}
           </p>
           <p>
             {preview.card.special
@@ -442,7 +454,7 @@ function Game({
                     .map(
                       (a) =>
                         ({
-                          Spy: "Spy · Play on the opposing row. Draw up to two cards. Decoy returns this Spy to its owner.",
+                          Spy: "Spy · Play on the opposing row. Draw up to two cards. Decoy lets the opposing player take and replay this Spy.",
                           Medic:
                             "Medic · Revive a discarded non-Hero and resolve its ability. Choose a full sequence below.",
                           Muster:

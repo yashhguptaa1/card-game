@@ -4,7 +4,7 @@ Local single-player card game. Use Node 24 LTS and npm. This checkout was verifi
 
 From the repository root run `npm ci` and then `npm run dev`. Open the URL Vite prints, normally http://localhost:5173. In Windows PowerShell use npm.cmd if script execution is disabled.
 
-Play Aurora against Ember. Tap a card to inspect it and use Replace or Undo to choose up to two swaps. Confirm starts the match. Save cards for later rounds because hands carry over without a refill. Swipe the hand horizontally and tap a unit to inspect its strength, then choose Play to place it in its indicated row. Pass to save cards for later rounds. Passing lasts until the round ends. The diamonds count round wins. First to two wins. Ties award both a win. Restart or reload for a fresh deal.
+Play Northern Realms against Monsters, reverse the pairing or choose a mirror match. Tap a card to inspect it and use Replace or Undo to choose up to two swaps. Confirm starts the match. Save cards for later rounds because hands carry over with draws only from explicit effects and faction bonuses. Swipe the hand horizontally and tap a unit to inspect its strength, then choose Play to place it in its indicated row. Pass to save cards for later rounds. Passing lasts until the round ends. The diamonds count round wins. First to two wins. Ties award both a win. Restart or reload for a fresh deal.
 
 - `npm test` runs Vitest including 80 seeded bot matches.
 - `npm run build` checks strict TypeScript and builds apps/web/dist.
@@ -28,3 +28,6 @@ Run npm test -- --reporter=verbose --silent=false to print the paired comparison
 Local Node measurements include preparing the decision view. Rendering, mulligan time and the 700 ms CPU presentation delay are excluded. Device speed and test load affect timings. These results cover starter decks and a single baseline. The two strategic levels tied on aggregate wins.
 
 The table above records the initial Milestone 8 comparison. See [the direct difficulty review](docs/DECISIONS.md#direct-difficulty-review) for the subsequent paired Hard versus Normal results and search bypass counts.
+
+## Version 1 catalogue
+Northern Realms and Monsters share Neutral cards. The battlefield uses Close Combat, Ranged and Siege. The [catalogue mapping](docs/CATALOGUE_MAPPING.md) compares playable values with the 185 text references imported from All Cards (Master). Existing save IDs and deck titles carry forward. Leader and card previews show the current house rules.

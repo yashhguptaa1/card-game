@@ -1,7 +1,21 @@
-export const factions = ["Aurora", "Ember"] as const;
+import bindings from "./names.json";
+export const factions = ["Northern Realms", "Monsters"] as const;
+export const futureFactions = [
+  "Nilfgaardian Empire",
+  "Scoia'tael",
+  "Skellige",
+] as const;
+export function naming(id: string) {
+  if (!Object.hasOwn(bindings, id))
+    throw Error("Missing catalogue reference for " + id);
+  return bindings[id as keyof typeof bindings];
+}
 export type Faction = (typeof factions)[number];
 export const rows = ["Melee", "Ranged", "Siege"] as const;
 export type Row = (typeof rows)[number];
+export function rowName(row: Row) {
+  return row === "Melee" ? "Close Combat" : row;
+}
 export const weatherNames = {
   Melee: "Biting Frost",
   Ranged: "Impenetrable Fog",
@@ -19,6 +33,7 @@ const specials = [
 export type Card = {
   special?: (typeof specials)[number];
   id: string;
+  referenceId: string;
   name: string;
   faction: (typeof factions)[number] | "Neutral";
   power: number;
@@ -34,55 +49,98 @@ export type Card = {
     "Spy" | "Medic" | "Muster" | "Tight Bond" | "Morale Boost" | "Agile"
   )[];
 };
-const names = [
-  "Mira Sora Nyra Kiri Luma Nami Eira Yuna Senna Iona",
-  "Rhea Asha Kora Tala Fia Zuri Vera Lyra Juno Vela",
+const unitsById: Record<
+  string,
+  Pick<
+    Card,
+    | "power"
+    | "hero"
+    | "eligibleRows"
+    | "abilities"
+    | "bondGroup"
+    | "musterGroup"
+  >
+> = {
+  iona: { power: 10, hero: true, eligibleRows: ["Melee"], abilities: [] },
+  eira: { power: 5, hero: false, eligibleRows: ["Melee"], abilities: [] },
+  mira: { power: 2, hero: false, eligibleRows: ["Melee"], abilities: [] },
+  sora: { power: 6, hero: false, eligibleRows: ["Ranged"], abilities: [] },
+  nami: {
+    power: 8,
+    hero: false,
+    eligibleRows: ["Siege"],
+    abilities: ["Tight Bond"],
+    bondGroup: "nr_catapult",
+  },
+  senna: { power: 6, hero: false, eligibleRows: ["Siege"], abilities: [] },
+  nyra: { power: 6, hero: false, eligibleRows: ["Siege"], abilities: [] },
+  yuna: {
+    power: 5,
+    hero: false,
+    eligibleRows: ["Siege"],
+    abilities: ["Medic"],
+  },
+  kiri: {
+    power: 1,
+    hero: false,
+    eligibleRows: ["Siege"],
+    abilities: ["Morale Boost"],
+  },
+  luma: { power: 1, hero: false, eligibleRows: ["Siege"], abilities: ["Spy"] },
+  vela: { power: 10, hero: true, eligibleRows: ["Melee"], abilities: [] },
+  tala: { power: 6, hero: false, eligibleRows: ["Melee"], abilities: [] },
+  vera: { power: 5, hero: false, eligibleRows: ["Melee"], abilities: [] },
+  kora: {
+    power: 4,
+    hero: false,
+    eligibleRows: ["Melee"],
+    abilities: ["Muster"],
+    musterGroup: "muster_arachas",
+  },
+  rhea: { power: 4, hero: false, eligibleRows: ["Melee"], abilities: [] },
+  lyra: { power: 5, hero: false, eligibleRows: ["Ranged"], abilities: [] },
+  fia: { power: 2, hero: false, eligibleRows: ["Ranged"], abilities: [] },
+  juno: { power: 6, hero: false, eligibleRows: ["Siege"], abilities: [] },
+  zuri: { power: 5, hero: false, eligibleRows: ["Siege"], abilities: [] },
+  asha: {
+    power: 2,
+    hero: false,
+    eligibleRows: ["Melee", "Ranged"],
+    abilities: ["Agile"],
+  },
+  iris: { power: 6, hero: false, eligibleRows: ["Melee"], abilities: [] },
+  wren: { power: 5, hero: false, eligibleRows: ["Melee"], abilities: [] },
+};
+const unitIds = [
+  "mira sora nyra kiri luma nami eira yuna senna iona",
+  "rhea asha kora tala fia zuri vera lyra juno vela",
 ];
+const specialIds = ["frost", "fog", "rain", "clear", "horn", "scorch", "decoy"];
 export function deck(side: 0 | 1) {
   return starterDeck(factions[side]);
 }
 export function starterDeck(faction: Faction): Card[] {
   const side = factions.indexOf(faction);
-  const units = (names[side] + " Wren Iris").split(" ").flatMap((name, i) => {
+  const units = (unitIds[side] + " wren iris").split(" ").flatMap((id, i) => {
     const rarity = (["common", "rare", "epic", "legendary"] as const)[
       Math.floor(i / 3)
     ];
     const limit = { common: 3, rare: 2, epic: 2, legendary: 1 }[rarity];
     const card: Card = {
-      id: name.toLowerCase(),
-      name,
+      id,
+      ...naming(id),
       rarity,
       limit,
-      hero: i === 9,
-      bondGroup:
-        i === 5 ? ["aurora-battery", "ember-battery"][side] : undefined,
-      musterGroup:
-        i === 2 ? ["aurora-scouts", "ember-scouts"][side] : undefined,
-      abilities:
-        i === 2
-          ? ["Muster"]
-          : i === 4
-            ? ["Spy"]
-            : i === 7
-              ? ["Medic"]
-              : i === 5
-                ? ["Tight Bond"]
-                : i === 3
-                  ? ["Morale Boost"]
-                  : i === 1
-                    ? ["Agile"]
-                    : [],
+      ...structuredClone(unitsById[id]),
       faction: i >= 10 ? "Neutral" : factions[side],
       type: "unit",
-      eligibleRows: i === 1 ? ["Melee", "Ranged"] : [rows[i % rows.length]],
-      power: [3, 6, 4, 7, 2, 5, 8, 4, 6, 9, 5, 7][i],
     };
     return Array<Card>(limit).fill(card);
   });
   const cards = units.concat(
     specials.map((special, i): Card => ({
-      id: ["frost", "fog", "rain", "clear", "horn", "scorch", "decoy"][i],
-      name: special,
+      id: specialIds[i],
+      ...naming(specialIds[i]),
       special,
       type: "special",
       eligibleRows: [],
@@ -160,6 +218,7 @@ export function valid(cards: unknown): cards is Card[] {
       known.eligibleRows.some((row, i) => row !== card.eligibleRows[i]) ||
       known.rarity !== card.rarity ||
       known.name !== card.name ||
+      known.referenceId !== card.referenceId ||
       !Array.isArray(card.abilities) ||
       card.abilities.length !== known.abilities.length ||
       !known.abilities.every((ability, i) => ability === card.abilities[i])
