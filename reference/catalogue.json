@@ -95,8 +95,10 @@
     "available": false,
     "collectibleCopies": 1,
     "verification": {
-      "status": "unverified",
-      "sources": []
+      "status": "effect-checked",
+      "sources": [
+        "https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types"
+      ]
     }
   },
   {
@@ -2440,8 +2442,10 @@
     "available": false,
     "collectibleCopies": 1,
     "verification": {
-      "status": "unverified",
-      "sources": []
+      "status": "effect-checked",
+      "sources": [
+        "https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types"
+      ]
     }
   },
   {
@@ -4519,9 +4523,10 @@
     "available": false,
     "collectibleCopies": 3,
     "verification": {
-      "status": "conflicting",
+      "status": "effect-checked",
       "sources": [
-        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/"
+        "https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/",
+        "https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types"
       ]
     }
   },

@@ -111,16 +111,16 @@ test("preserve cards with a round in hand but fight elimination", () => {
   const { p, q } = setup();
   p.wins = 1;
   p.hand = [card("nami")];
-  q.board = [unit("eira"),unit("mira")];
+  q.board = [unit("eira"), unit("mira")];
   expect(decide(p, q).kind).toBe("pass");
   q.wins = 1;
   expect(decide(p, q).kind).toBe("play");
 });
 test("leader beats duplicate Horn and Scorch removes strongest opposing units", () => {
   const { p, q } = setup();
-  p.board = [unit("eira")];
+  p.board = [{ ...card("senna"), row: "Siege" }];
   p.hand = [card("horn")];
-  expect(decide(p, q)).toMatchObject({ kind: "leader", row: "Melee" });
+  expect(decide(p, q)).toMatchObject({ kind: "leader", row: "Siege" });
   p.board = [];
   p.hand = [card("scorch"), card("mira")];
   q.board = [unit("eira"), unit("eira")];
@@ -178,7 +178,7 @@ test("Hard looks past an exposed high-strength play and returns a legal choice",
   expect(decide(p, q, "Hard")).toEqual(action);
 });
 
-test("Hard keeps a lead against the public Clear Weather reply", () => {
+test("Hard keeps a lead against the possible Clear Weather reply", () => {
   const m = start(8, 0);
   m.phase = "playing";
   m.deadline = 60000;
@@ -191,6 +191,8 @@ test("Hard keeps a lead against the public Clear Weather reply", () => {
     .slice(0, 2)
     .map((c) => ({ ...c, row: "Siege" }));
   q.hand = [];
+  q.pile = [card("clear")];
+  q.discard = [card("rain"), card("fog"), card("frost")];
   q.board = deck(1)
     .filter((c) => c.id === "rhea" || c.id === "vera")
     .slice(0, 4)
@@ -204,7 +206,13 @@ test("Hard keeps a lead against the public Clear Weather reply", () => {
     expect(first.active).toBe(1);
     const reply = act(
       first,
-      { side: 1, turn: 1, kind: "leader", leader: "cinder" },
+      {
+        side: 1,
+        turn: 1,
+        kind: "leader",
+        leader: "cinder",
+        weatherId: "clear",
+      },
       2,
     ).state;
     expect(reply.players[1].used).toBe(true);

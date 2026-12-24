@@ -1,5 +1,21 @@
 # Wild Hunt reference audit
 
+## 9.1C current rules
+
+Based on the supplied workbook (All Cards master sheet, exported in reference/catalogue.json), [Prima's Wild Hunt Complete Edition ability guide](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types) and [Prima's in-game faction guide](https://primagames.com/tips/how-play-gwent-witcher-3-wild-hunt). The earlier [Spy replay tip](https://www.gwentcards.com/) agrees with the guide. The local recordings are prototype demonstrations. No Wild Hunt gameplay footage was supplied in the workspace. No tabletop or standalone rules were used.
+
+| Interaction | Evidence and implementation |
+|---|---|
+| Global Scorch | Prima's weather example removes tied one-point units. This contradicts the seven-point threshold in the earlier GosuNoob list. Snapshot both sides, ignore Heroes and specials, then discard every tied maximum simultaneously. No row variant is playable. |
+| Scoring | Prima's Catapult example gives 32 for the pair, 35 with one Siege Expert and 70 after Horn. Apply Bond before other units' Morale, then one Horn. Heroes retain printed strength and cannot be targeted by normal effects. Weather sets ordinary base to one. The exact four-effect combination under weather remains unverified. |
+| Medic | Select a non-Hero unit from your discard. A revived Spy plays across the board and draws again. Each discard position is used at most once. Chained Medic and revived Muster paths remain supported. Mandatory selection and exact chain timing are provisional. |
+| Muster | Three playable Arachas share one group. Behemoth belongs to the reference group but remains unavailable. Pull matching hand and deck units once, never discards. Seeded shuffle remains a house rule pending evidence. |
+| Spy | The player deploying it draws. Decoy transfers the card to the capturing hand. Scorch and round cleanup discard on the receiving battlefield side, even after replay. The instance ID stays unchanged. |
+| Leaders | Foltest doubles Siege only and shares the Horn slot. Requiring an occupied eligible row remains a prototype restriction. Eredin plays an actual weather card from the deck including Clear Weather. The selection list hides deck order. Each activation costs one turn and one match-wide use. |
+| Factions | Northern Realms draws after winning a continuing round. Monsters retains one random unit between rounds. Retain the prototype exclusions for Heroes, Decoy and opposing Spies pending evidence. Seeded selection, no end-of-match bonus and the 60-second turn limit remain project decisions. |
+
+The following sections describe earlier builds. This section supersedes conflicting behavior.
+
 ## 9.1B evidence and current behavior
 
 The [Wild Hunt card tables](https://www.gosunoob.com/witcher-3/witcher-3-gwent-cards-list/) corroborate the supplied unit values for the [22 live units](CATALOGUE_MAPPING.md). The status unit-fields-checked covers faction, printed strength, row, Hero flag and primary ability only. Harpy is listed under Ranged with Agile, which permits either front row or Ranged. The [Gamepressure table](https://www.gamepressure.com/thewitcher3/opponents-list-of-cards-and-players/z67870) disagrees on Botchling. I used the workbook and GosuNoob agreement on no Muster. No group membership beyond playable copies or collectible quantity is certified.

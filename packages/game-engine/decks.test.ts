@@ -79,13 +79,17 @@ for (const a of [0, 1] as const)
           const faction = side === 0 ? a : b;
           expect(player.leader).toBe(faction ? "cinder" : "solenne");
           const at = player.pile.findIndex(
-            (c) => c.type === "unit" && !c.hero && !c.abilities.includes("Spy"),
+            (c) =>
+              c.type === "unit" &&
+              !c.hero &&
+              !c.abilities.includes("Spy") &&
+              (faction || c.eligibleRows[0] === "Siege"),
           );
           const [card] = player.pile.splice(at, 1);
           player.board = [{ ...card, row: card.eligibleRows[0] }];
           player.weather = ["Melee"];
           expect(leaderOptions(side, player)[0].label).toContain(
-            faction ? "Clear" : "Double",
+            faction ? "Play" : "Double",
           );
         }
         for (const winner of [0, 1] as const) {

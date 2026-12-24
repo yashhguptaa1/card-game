@@ -77,4 +77,4 @@ All 22 identities and previous deck limits remain. Version 1 decks resolve their
 | iris | Vesemir | 6 | Close Combat | None | 1 |
 | wren | Zoltan Chivay | 5 | Close Combat | None | 1 |
 
-See [verification scope and exceptions](RULES_AUDIT.md). The two leader differences remain open.
+See [verification scope and exceptions](RULES_AUDIT.md). 9.1C aligns solenne with Siege-only doubling and cinder with choosing deck weather, including Clear Weather. IDs, roster and saved deck format are unchanged.

@@ -167,7 +167,7 @@ test("Spy draw, Siege and Medic selection on a phone", async ({ page }) => {
   await expect(page.locator(".aurora .lane").last()).toContainText("Trebuchet");
   await page.locator("aside button").tap();
   await inspect("Dun Banner Medic");
-  const option = page.getByRole("button", { name: /Revive Thaler/ }).first();
+  const option = page.getByRole("button", { name: /Revive Trebuchet/ }).first();
   await expect(option).toBeVisible();
   await page.getByRole("button", { name: "Close", exact: true }).tap();
   await inspect("Dun Banner Medic");
@@ -201,10 +201,10 @@ for (const timeout of [false, true])
       await expect(leader).toBeDisabled();
       await page
         .locator(".card")
-        .filter({ hasText: "Yarpen Zigrin" })
+        .filter({ hasText: "Trebuchet" })
         .first()
         .tap();
-      await page.getByText("Play to Close Combat").tap();
+      await page.getByText("Play to Siege").tap();
       await leader.tap();
       await page.getByText("Cancel").tap();
       await expect(leader).toBeEnabled();
@@ -213,9 +213,9 @@ for (const timeout of [false, true])
         await page.clock.fastForward(61000);
         await expect(page.locator(".notices")).toContainText("timed out");
       } else {
-        await page.getByText("Double Close Combat").tap();
+        await page.getByText("Double Siege").tap();
         await expect(leader).toContainText("Used");
-        await expect(page.locator(".aurora .lane").first()).toContainText(
+        await expect(page.locator(".aurora .lane").last()).toContainText(
           "Horn",
         );
       }
@@ -304,4 +304,33 @@ test("difficulty defaults to Normal and preserves selected decks", async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     375,
   );
+});
+
+test("Eredin offers deck weather, allows cancellation and spends one card", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(crypto, "getRandomValues", {
+      value: (a: Uint32Array) => {
+        a[0] = 17;
+        return a;
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.getByLabel("Your deck").selectOption("1");
+  await page.getByText("Deal cards").tap();
+  await page.getByText("Confirm").tap();
+  const leader = page.getByRole("button", { name: /Eredin/ });
+  await leader.tap();
+  await page.getByText("Cancel").tap();
+  await leader.tap();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", {
+      name: /Play (Biting Frost|Torrential Rain|Impenetrable Fog|Clear Weather)/,
+    })
+    .first()
+    .tap();
+  await expect(leader).toContainText("Used");
 });
