@@ -221,3 +221,5 @@ dialog button{max-width:100%;white-space:normal}
 .lane label{flex-basis:90px}
 .tile{font-size:12px;line-height:1.1;padding:4px;max-width:136px}
 @media(max-width:440px){.deal .card{font-size:13px}.player{gap:3px}.player small{font-size:11px}.command button{font-size:12px}.deal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.opener{display:block;margin:10px 0;font-size:15px}.opener select{padding:9px;background:#122236;color:white;border-radius:6px}.player{flex-wrap:wrap;height:auto;min-height:35px}.command{flex-wrap:wrap}

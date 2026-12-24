@@ -52,3 +52,17 @@ The builder searches display names and filters faction, rarity, eligible row and
 ## 9.1D timing and evidence
 
 One action resolves all selected Medic revivals in sequence. Each revived unit triggers immediately. Muster pulls from hand and deck once and leaves discarded copies untouched. See the [interaction review](RULES_AUDIT.md) for unresolved prompts, shuffle behavior, combined scoring, retention and leader availability.
+
+## 9.5 playable factions
+
+Each new starter contains 20 faction units, Zoltan and Vesemir, and seven shared specials. New deck limits are explicit in packages/cards/rosters.ts. They use the workbook quantities except for one Havekar Healer and two War Longships. Existing starter limits remain unchanged for compatibility. Collection quantities remain separate.
+
+| Faction | Passive | Leader |
+|---|---|---|
+| Northern Realms | Draw after a continuing win | Foltest doubles Siege |
+| Monsters | Retain one eligible unit | Eredin plays deck weather |
+| Nilfgaardian Empire | Win ties | Emhyr plays Rain from the deck |
+| Scoia'tael | Choose first player | Francesca doubles Ranged |
+| Skellige | Revive up to two units in round three | King Bran automatically halves weather-affected base strength, rounded up |
+
+Active leaders consume one turn once per match. Passive Bran needs no action. See [rules audit](RULES_AUDIT.md) for mirror policies and provisional details.

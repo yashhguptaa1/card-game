@@ -1,5 +1,17 @@
 # Wild Hunt reference audit
 
+## 9.5 faction passives
+
+The supplied workbook's faction table and [Prima's Wild Hunt guide](https://primagames.com/tips/how-play-gwent-witcher-3-wild-hunt) support Northern Realms drawing after a win, Nilfgaard winning ties, Scoia'tael choosing initiative and Monsters retaining a random unit. The workbook specifies the start of battle for Scoia'tael, so the choice is made once during the opening, before the clock. [Gamer Guides' Blood and Wine walkthrough](https://www.gamerguides.com/the-witcher-3-wild-hunt/guide/hearts-of-stone-dlc/walkthrough) corroborates Skellige returning two random discards in round three. [Prima's leader guide](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types) corroborates Emhyr's Rain, Francesca's Ranged doubling and Bran's always-on weather protection. No tabletop or standalone rules were used.
+
+### Resolution and provisional decisions
+
+- Record actual scores. If exactly one side is Nilfgaard it wins an equal score and starts the next round. In a Nilfgaard mirror the bonuses cancel. Ordinary ties credit both players and alternate initiative. Two Scoia'tael players keep the seeded coin toss. These mirror policies and tie initiative are project decisions.
+- Resolve the match before between-round effects. On continuing rounds the Northern Realms winner draws one if available. Monsters keeps one seeded ordinary unit even on a tie or loss, excluding Heroes, Decoys and opposing Spies. Exact retention eligibility and outcomes remain provisional.
+- Move remaining board cards to their battlefield side's discard and clear weather and Horn. On entering round three only, Skellige samples up to two non-Hero units without replacement. Resolve player then CPU with separate seeded streams. Revivals use normal deployment, including triggered abilities. Empty pools do nothing. Hero and special exclusions, trigger behavior, automatic first eligible placement and simultaneous ordering are provisional. Confirm with controlled Wild Hunt gameplay before claiming equivalence.
+- Bran halves printed power under weather, rounding up per workbook, before Bond, Morale and Horn. Occupied-row restrictions for Francesca and Foltest, rounding edge cases and combined scoring remain provisional. The timer remains a project rule.
+- CPU opening choice uses its own hand. The current Scoia'tael starter prefers to act second. Normal and Hard estimate retention and revival value from public boards and discards. All levels account for Nilfgaard ties. No strategy reads the opponent's hidden hand, pile or future draw order.
+
 ## 9.1D interaction review
 
 This section supersedes the provisional notes below where evidence permits. The sources concern the Wild Hunt minigame. No tabletop or standalone rules were used. The workbook supplies the roster and group labels. It cannot show prompts, event timing or the state of a hidden pile.

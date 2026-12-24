@@ -253,12 +253,12 @@ test("deck builder on portrait", async ({ page }) => {
   );
   await page.reload();
   await page.getByText("Deck builder").tap();
-  await page.getByLabel("Load deck").selectOption("2");
+  await page.getByLabel("Load deck").selectOption("5");
   await expect(page.getByText(/22 units/)).toBeVisible();
   await page.getByLabel("Deck name").fill("North");
   await page.getByText("Save changes").tap();
   await page.getByText("Match setup").tap();
-  await page.getByLabel("CPU deck").selectOption("2");
+  await page.getByLabel("CPU deck").selectOption("5");
   await expect(page.getByLabel("CPU leader")).toHaveValue("solenne");
   await page.getByText("Deal cards").tap();
   await page.getByText("Confirm").tap();
@@ -268,11 +268,11 @@ test("deck builder on portrait", async ({ page }) => {
   await expect(page.locator(".player").first()).toContainText("Deck 19");
   await page.getByText("Setup", { exact: true }).tap();
   await page.getByText("Deck builder").tap();
-  await page.getByLabel("Load deck").selectOption("2");
+  await page.getByLabel("Load deck").selectOption("5");
   page.once("dialog", (d) => d.accept());
   await page.getByText("Delete").tap();
   await page.reload();
-  await expect(page.getByLabel("Your deck").locator("option")).toHaveCount(2);
+  await expect(page.getByLabel("Your deck").locator("option")).toHaveCount(5);
 });
 test("damaged saved library leaves starters playable", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("game-gwent.decks", "{"));
@@ -452,4 +452,23 @@ test("read-only collection filters unsupported cards and preserves setup", async
   );
   await page.getByRole("button", { name: "Match setup" }).click();
   await expect(page.getByLabel("CPU deck")).toHaveValue("0");
+});
+
+test("five starter pairs, opening choice and passive leader on portrait", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByLabel("Your deck").locator("option")).toHaveCount(5);
+  await page.getByLabel("Your deck").selectOption("3");
+  await page.getByLabel("CPU deck").selectOption("4");
+  await expect(page.getByText(/Always active/)).toBeVisible();
+  await page.getByText("Deal cards").tap();
+  await page.getByLabel("Opening player").selectOption("0");
+  await page.getByText("Confirm").tap();
+  await expect(page.getByText("Your turn", { exact: true })).toBeVisible();
+  await expect(page.getByText(/chose you to start/)).toBeVisible();
+  await expect(page.locator(".lane")).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    375,
+  );
 });

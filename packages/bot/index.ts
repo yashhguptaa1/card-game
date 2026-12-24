@@ -1,6 +1,8 @@
 import { starterDeck, type Card } from "../cards";
 import {
   total,
+  tieAdvantage,
+  ordinaryTarget,
   leaderOptions,
   applyLeader,
   retainable,
@@ -15,6 +17,9 @@ import {
 } from "../game-engine";
 export const levels = ["Easy", "Normal", "Hard"] as const;
 export type Level = (typeof levels)[number];
+export function chooseStarter(side: Side, hand: Card[]): Side {
+  return hand.some((c) => c.abilities.includes("Spy")) ? side : other(side);
+}
 export function mulligan(
   hand: Card[],
   available: number,
@@ -95,10 +100,22 @@ export function ownView(p: Player): Own {
   };
 }
 function copy(f: Field) {
-  return { board: [...f.board], horns: [...f.horns], weather: [...f.weather] };
+  return {
+    leader: f.leader,
+    board: [...f.board],
+    horns: [...f.horns],
+    weather: [...f.weather],
+  };
 }
 function margin(a: Field, b: Field) {
   return total(a.board, a) - total(b.board, b);
+}
+function skelligeValue(field: Field, discard: Card[]) {
+  const units = [...field.board, ...discard].filter(ordinaryTarget);
+  return (
+    (units.reduce((sum, c) => sum + c.power, 0) * Math.min(2, units.length)) /
+    Math.max(1, units.length)
+  );
 }
 function retention(board: Field, side: Side) {
   const pool = board.board.filter((c) => retainable(c, side));
@@ -122,20 +139,26 @@ function candidates(side: Side, turn: number, p: Own, q: Public) {
     cost: number,
     reuse = 0,
   ) {
-    const lead = margin(a, b);
+    const lead = margin(a, b) || tieAdvantage(p.faction, q.faction) * 0.5;
     const future =
       (p.wins && lead > 0) || (q.wins && lead < 0)
         ? 0
         : (p.faction === "Monsters"
             ? retention(a, side)
-            : lead > 0 && p.remaining.length
-              ? 4
-              : 0) -
+            : p.faction === "Skellige"
+              ? skelligeValue(a, p.discard) * 0.5
+              : p.faction === "Northern Realms" &&
+                  lead > 0 &&
+                  p.remaining.length
+                ? 4
+                : 0) -
           (q.faction === "Monsters"
             ? retention(b, other(side))
-            : lead < 0
-              ? 3
-              : 0);
+            : q.faction === "Skellige"
+              ? skelligeValue(b, b.discard) * 0.5
+              : q.faction === "Northern Realms" && lead < 0
+                ? 3
+                : 0);
     const value =
       lead +
       (final ? 0 : future * 0.45) -
@@ -271,7 +294,7 @@ export function choose(
     return action;
   };
   const pass: Action = { side, turn, kind: "pass" };
-  const lead = margin(p, q);
+  const lead = margin(p, q) || tieAdvantage(p.faction, q.faction) * 0.5;
   if (q.passed && (lead > 0 || (lead === 0 && p.wins > q.wins)))
     return finish("secured", pass);
   if (level === "Easy") {
@@ -289,6 +312,16 @@ export function choose(
           revival: option.revival,
         };
     }
+    const option = leaderOptions(side, p)[0];
+    if (option)
+      return {
+        kind: "leader",
+        leader: p.leader,
+        side,
+        turn,
+        row: option.row,
+        weatherId: option.weatherId,
+      };
     return pass;
   }
   const moves = candidates(side, turn, p, q);

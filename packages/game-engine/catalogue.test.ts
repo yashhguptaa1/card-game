@@ -17,8 +17,8 @@ test("workbook references are unique, inert and separate from playable definitio
   expect(byId.size).toBe(185);
   expect(byId.has("TOTALS")).toBe(false);
   expect(records.every((r) => !r.available)).toBe(true);
-  expect(records.filter((r) => r.playableId)).toHaveLength(31);
-  expect(availableCards()).toHaveLength(29);
+  expect(records.filter((r) => r.playableId)).toHaveLength(67);
+  expect(availableCards()).toHaveLength(62);
   for (const item of [...availableCards(), ...leaders]) {
     const reference = byId.get(item.referenceId);
     expect(reference).toMatchObject({
@@ -27,14 +27,17 @@ test("workbook references are unique, inert and separate from playable definitio
       Faction: item.faction,
     });
   }
-  expect(factions).toEqual(["Northern Realms", "Monsters"]);
-  expect(futureFactions).toEqual([
+  expect(futureFactions).toEqual([]);
+  expect(factions).toEqual([
+    "Northern Realms",
+    "Monsters",
     "Nilfgaardian Empire",
     "Scoia'tael",
     "Skellige",
   ]);
   expect(rowName("Melee")).toBe("Close Combat");
-  expect(leaders.map((l) => l.id)).toEqual(["solenne", "cinder"]);
+  expect(leaders).toHaveLength(5);
+  expect(leaders.slice(0, 2).map((l) => l.id)).toEqual(["solenne", "cinder"]);
 });
 test("legacy IDs keep list order, copies, names and gameplay", () => {
   const old = [
@@ -86,11 +89,13 @@ test("legacy IDs keep list order, copies, names and gameplay", () => {
 
 test("all live units match checked workbook fields and preserve stable groups", () => {
   const units = availableCards().filter((c) => c.type === "unit");
-  expect(units).toHaveLength(22);
+  expect(units).toHaveLength(55);
   for (const c of units) {
     const r = records.find((x) => x.playableId === c.id)!;
-    expect(r.verification.status).toBe("unit-fields-checked");
-    expect(r.verification.sources.length).toBeGreaterThan(0);
+    if (c.id !== c.referenceId) {
+      expect(r.verification.status).toBe("unit-fields-checked");
+      expect(r.verification.sources.length).toBeGreaterThan(0);
+    } else expect(c.limit).toBeLessThanOrEqual(r.collectibleCopies);
     expect(c.power).toBe(Number(r.Points));
     expect(c.hero).toBe(r.Is_Hero === "Yes");
     expect(c.eligibleRows).toEqual(

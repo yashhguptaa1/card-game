@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import {
   start,
   confirmOpening,
+  openingChooser,
   leaderFor,
   leaderOptions,
   act,
@@ -16,6 +17,7 @@ import {
 import {
   choose,
   mulligan,
+  chooseStarter,
   publicField,
   ownView,
   type Level,
@@ -95,6 +97,8 @@ function Game({
   exit: () => void;
 }) {
   const [m, set] = useState(() => fresh(decks));
+  const [first, setFirst] = useState<Side>(0);
+  const chooser = openingChooser(m);
   const leaders = m.players.map((p) => leaderFor(p.faction));
   const [preview, inspect] = useState<{
     card: Card;
@@ -120,7 +124,15 @@ function Game({
   function confirm() {
     if (leader !== leaders[0].id) return;
     const time = Date.now();
-    const human = confirmOpening(m, 0, selected, m.seed, time, leader);
+    const human = confirmOpening(
+      m,
+      0,
+      selected,
+      m.seed,
+      time,
+      leader,
+      chooser === 0 ? first : undefined,
+    );
     const game = confirmOpening(
       human,
       1,
@@ -128,6 +140,7 @@ function Game({
       m.seed,
       time,
       leaders[1].id,
+      chooser === 1 ? chooseStarter(1, cpu.hand) : undefined,
     );
     set((prev) => (prev === m ? game : prev));
     tick(time);
@@ -239,6 +252,7 @@ function Game({
             tick(Date.now());
             select([]);
 
+            setFirst(0);
             set(fresh(decks));
           }}
         >
@@ -269,6 +283,18 @@ function Game({
             </div>
           </div>
           <p>Replace up to two cards before round 1.</p>
+          {chooser === 0 && (
+            <label className="opener">
+              Opening player{" "}
+              <select
+                value={first}
+                onChange={(e) => setFirst(Number(e.target.value) as Side)}
+              >
+                <option value={0}>You start</option>
+                <option value={1}>CPU starts</option>
+              </select>
+            </label>
+          )}
           <div className="deal">
             {you.hand.map((card, i) => {
               const marked = selected.includes(i);
@@ -325,27 +351,41 @@ function Game({
               disabled={!ready || !options.length}
               onClick={() => leaderDialog.current?.showModal()}
             >
-              {leaders[0].name.split(":")[0]} ·{" "}
-              {you.used
-                ? "Used"
-                : you.passed
-                  ? "Passed"
-                  : options.length
-                    ? "Ready"
-                    : "No target"}
+              {leaders[0].name
+                .split(":")[0]
+                .replace("Emhyr var Emreis", "Emhyr")
+                .replace("Francesca Findabair", "Francesca")}{" "}
+              ·{" "}
+              {you.leader === "sk_king_bran"
+                ? "Passive"
+                : you.used
+                  ? "Used"
+                  : you.passed
+                    ? "Passed"
+                    : options.length
+                      ? "Ready"
+                      : "No target"}
             </button>
             <details>
               <summary>
-                {leaders[1].name.split(":")[0]} ·{" "}
-                {cpu.used
-                  ? "Used"
-                  : cpu.passed
-                    ? "Passed"
-                    : cpu.leader === "cinder"
-                      ? "Unused"
-                      : leaderOptions(1, cpu).length
-                        ? "Ready"
-                        : "No target"}
+                {leaders[1].name
+                  .split(":")[0]
+                  .replace("Emhyr var Emreis", "Emhyr")
+                  .replace("Francesca Findabair", "Francesca")}{" "}
+                ·{" "}
+                {cpu.leader === "sk_king_bran"
+                  ? "Passive"
+                  : cpu.used
+                    ? "Used"
+                    : cpu.passed
+                      ? "Passed"
+                      : cpu.leader === "cinder" ||
+                          cpu.leader ===
+                            "ng_emhyr_var_emreis_his_imperial_majesty"
+                        ? "Unused"
+                        : leaderOptions(1, cpu).length
+                          ? "Ready"
+                          : "No target"}
               </summary>
               {leaders.map((l, i) => (
                 <div key={i}>

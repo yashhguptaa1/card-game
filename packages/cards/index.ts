@@ -1,10 +1,13 @@
+import { rosters } from "./rosters";
 import bindings from "./names.json";
-export const factions = ["Northern Realms", "Monsters"] as const;
-export const futureFactions = [
+export const factions = [
+  "Northern Realms",
+  "Monsters",
   "Nilfgaardian Empire",
   "Scoia'tael",
   "Skellige",
 ] as const;
+export const futureFactions = [] as const;
 export function naming(id: string) {
   if (!Object.hasOwn(bindings, id))
     throw Error("Missing catalogue reference for " + id);
@@ -121,22 +124,43 @@ export function deck(side: 0 | 1) {
 }
 export function starterDeck(faction: Faction): Card[] {
   const side = factions.indexOf(faction);
-  const units = (unitIds[side] + " wren iris").split(" ").flatMap((id, i) => {
-    const rarity = (["common", "rare", "epic", "legendary"] as const)[
-      Math.floor(i / 3)
-    ];
-    const limit = { common: 3, rare: 2, epic: 2, legendary: 1 }[rarity];
-    const card: Card = {
-      id,
-      ...naming(id),
-      rarity,
-      limit,
-      ...structuredClone(unitsById[id]),
-      faction: i >= 10 ? "Neutral" : factions[side],
-      type: "unit",
-    };
-    return Array<Card>(limit).fill(card);
-  });
+  const roster = rosters[faction];
+  const units = roster
+    ? roster
+        .flatMap((unit): Card[] =>
+          Array.from({ length: unit.limit }, () => ({
+            ...structuredClone(unit),
+            ...naming(unit.id),
+            faction,
+            type: "unit",
+            rarity: unit.hero
+              ? "legendary"
+              : unit.abilities.length
+                ? "rare"
+                : "common",
+          })),
+        )
+        .concat(
+          starterDeck("Northern Realms").filter(
+            (c) => c.type === "unit" && c.faction === "Neutral",
+          ),
+        )
+    : (unitIds[side] + " wren iris").split(" ").flatMap((id, i) => {
+        const rarity = (["common", "rare", "epic", "legendary"] as const)[
+          Math.floor(i / 3)
+        ];
+        const limit = { common: 3, rare: 2, epic: 2, legendary: 1 }[rarity];
+        const card: Card = {
+          id,
+          ...naming(id),
+          rarity,
+          limit,
+          ...structuredClone(unitsById[id]),
+          faction: i >= 10 ? "Neutral" : factions[side],
+          type: "unit",
+        };
+        return Array<Card>(limit).fill(card);
+      });
   const cards = units.concat(
     specials.map((special, i): Card => ({
       id: specialIds[i],

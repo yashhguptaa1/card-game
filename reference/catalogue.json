@@ -813,7 +813,7 @@
     "Character_Art_Description": "Emperor Emhyr seated on the Nilfgaardian throne in black and gold.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Emhyr_var_Emreis%3A_His_Imperial_Majesty_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "ng_emhyr_var_emreis_his_imperial_majesty",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -913,7 +913,7 @@
     "Character_Art_Description": "Muscular Viper School witcher Letho holding dual daggers.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Letho_of_Gulet_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "ng_letho_of_gulet",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -963,7 +963,7 @@
     "Character_Art_Description": "Imperial coroner Stefan Skellen ('Tawny Owl') in dark cloak.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Stefan_Skellen_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "ng_stefan_skellen",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1038,7 +1038,7 @@
     "Character_Art_Description": "Nilfgaardian envoy mounted on horseback carrying imperial dispatches.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Young_Emissary_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "ng_young_emissary",
     "available": false,
     "collectibleCopies": 2,
     "verification": {
@@ -1113,7 +1113,7 @@
     "Character_Art_Description": "Elite Impera Brigade guardsman with golden sun emblem.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Impera_Brigade_Guard_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "ng_impera_brigade_guard",
     "available": false,
     "collectibleCopies": 4,
     "verification": {
@@ -1163,7 +1163,7 @@
     "Character_Art_Description": "Heavy Nilfgaardian cavalryman charging with lance.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Nausicaa_Cavalry_Rider_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "ng_nausicaa_cavalry_rider",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -1213,7 +1213,7 @@
     "Character_Art_Description": "Armored Nilfgaardian marksman drawing a heavy recurve bow.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Black_Infantry_Archer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "ng_black_infantry_archer",
     "available": false,
     "collectibleCopies": 2,
     "verification": {
@@ -1238,7 +1238,7 @@
     "Character_Art_Description": "Imperial champion Tibor Eggebracht in polished black armor.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Tibor_Eggebracht_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "ng_tibor_eggebracht",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1263,7 +1263,7 @@
     "Character_Art_Description": "Nilfgaardian sorceress Assire with her cat and arcane tome.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Assire_var_Anahid_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "ng_assire_var_anahid",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1463,7 +1463,7 @@
     "Character_Art_Description": "Etolian auxiliary bowman assisting wounded allies.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Etolian_Auxiliary_Archers_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "ng_etolian_auxiliary_archers",
     "available": false,
     "collectibleCopies": 2,
     "verification": {
@@ -1488,7 +1488,7 @@
     "Character_Art_Description": "Giant iron-clad Zerrikanian flame-hurling siege engine.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Heavy_Zerrikanian_Fire_Scorpion_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "ng_heavy_zerrikanian_fire_scorpion",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1513,7 +1513,7 @@
     "Character_Art_Description": "General Morvran Voorhis in ornate gold-and-black imperial armor.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Morvran_Voorhis_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "ng_morvran_voorhis",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1538,7 +1538,7 @@
     "Character_Art_Description": "Nilfgaardian artillery engineer calculating firing angles.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Siege_Engineer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "ng_siege_engineer",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1738,7 +1738,7 @@
     "Character_Art_Description": "Regal portrait of Francesca Findabair with silver tiara.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Francesca_Findabair%3A_The_Beautiful_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "st_francesca_findabair_the_beautiful",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1788,7 +1788,7 @@
     "Character_Art_Description": "Armored Mahakaman dwarven captain with heavy halberd.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Dennis_Cranmer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "st_dennis_cranmer",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1813,7 +1813,7 @@
     "Character_Art_Description": "Cloaked arms smuggler supplying Scoia'tael guerrillas.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Havekar_Smuggler_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "st_havekar_smuggler",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -1838,7 +1838,7 @@
     "Character_Art_Description": "Stalwart dwarven defender wielding warhammer and iron shield.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Mahakaman_Defender_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "st_mahakaman_defender",
     "available": false,
     "collectibleCopies": 5,
     "verification": {
@@ -1863,7 +1863,7 @@
     "Character_Art_Description": "Fierce dwarven guerrilla charging with axes.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Dwarven_Skirmisher_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "st_dwarven_skirmisher",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -1888,7 +1888,7 @@
     "Character_Art_Description": "Silver-haired Queen of Brokilon Dryads drawing a wooden bow.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Eithn%C3%A9_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "st_eithne",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1913,7 +1913,7 @@
     "Character_Art_Description": "One-eyed Scoia'tael commander Iorveth in red headscarf with bow.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Iorveth_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "st_iorveth",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1938,7 +1938,7 @@
     "Character_Art_Description": "Master archer Maria Barring (Milva) aiming through forest canopy.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Milva_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "st_milva",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1988,7 +1988,7 @@
     "Character_Art_Description": "Red-haired Aen Seidhe sage Ida Emean weaving elven magic.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Ida_Emean_aep_Sivney_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "st_ida_emean_aep_sivney",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2138,7 +2138,7 @@
     "Character_Art_Description": "Traveling herbalist healer carrying medicinal satchels.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Havekar_Healer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "st_havekar_healer",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -2213,7 +2213,7 @@
     "Character_Art_Description": "Agile elven ranger dual-wielding dagger and bow.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Dol_Blathanna_Scout_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
-    "playableId": null,
+    "playableId": "st_dol_blathanna_scout",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -3385,7 +3385,7 @@
     "Character_Art_Description": "Aged King Bran Tuirseach in fur-lined Skellige royal cloak.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/King_Bran_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Leader",
-    "playableId": null,
+    "playableId": "sk_king_bran",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3435,7 +3435,7 @@
     "Character_Art_Description": "Young Skellige warrior Blueboy Lugos with painted face and axe.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Blueboy_Lugos_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_blueboy_lugos",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3460,7 +3460,7 @@
     "Character_Art_Description": "Fierce an Craite clansman charging with greatsword.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clan_an_Craite_Warrior_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_clan_an_craite_warrior",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -3485,7 +3485,7 @@
     "Character_Art_Description": "Wild-eyed Jarl Madman Lugos raising his war axe.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Madman_Lugos_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_madman_lugos",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3535,7 +3535,7 @@
     "Character_Art_Description": "Fierce Skellige shieldmaiden holding spear and painted shield.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clan_Drummond_Shield_Maiden_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_clan_drummond_shield_maiden",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -3560,7 +3560,7 @@
     "Character_Art_Description": "Skellige bard singing war sagas with lute.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clan_Heymaey_Skald_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_clan_heymaey_skald",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3585,7 +3585,7 @@
     "Character_Art_Description": "Master island smith forging steel at an anvil.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clan_Tordarroch_Armorsmith_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_clan_tordarroch_armorsmith",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3610,7 +3610,7 @@
     "Character_Art_Description": "Elder Jarl Donar of Hindarsfjall holding ceremonial axe.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Donar_an_Hindar_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_donar_an_hindar",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3735,7 +3735,7 @@
     "Character_Art_Description": "Hjalmar an Craite with scar across his cheek and battle-worn armor.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Hjalmar_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "sk_hjalmar",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3785,7 +3785,7 @@
     "Character_Art_Description": "Skellige hunter aiming a longbow over rocky fjords.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clan_Brokvar_Archer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "sk_clan_brokvar_archer",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -3835,7 +3835,7 @@
     "Character_Art_Description": "Swift Skellige raiding vessel slicing through icy waves.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Light_Longship_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "sk_light_longship",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -3885,7 +3885,7 @@
     "Character_Art_Description": "Massive dragon-prowed Skellige warship braced for battle.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/War_Longship_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "sk_war_longship",
     "available": false,
     "collectibleCopies": 3,
     "verification": {

@@ -1,4 +1,4 @@
-# Complete reference catalogue (9.4)
+# Complete reference catalogue (9.5)
 
 Open **Browse catalogue** in Match setup. Search by name, reference ID, old ID, group or ability. Combine faction, category, row, ability, expansion and status filters. Open an entry for rules, group and quantity. Status distinguishes collectible, token, playable and reference-only entries. The separate deck builder still offers only the existing playable cards.
 
@@ -8,9 +8,9 @@ The normalized view in `packages/cards/catalogue.ts` imports the existing 16-fie
 
 All 185 definitions are distinct. There are 150 collectible unit definitions (205 copies), 22 leaders, four specials, five weather definitions and four zero-copy tokens. The 181 collectible definitions include leaders. Two transformed Vildkaarl records and the summoned Hemdall and Bovine Defense Force are tokens. The six faction totals are Northern Realms 30, Nilfgaardian Empire 34, Scoia'tael 28, Monsters 40, Skellige 29 and Neutral 24.
 
-Only 29 deck cards and two leaders have live counterparts. The 154 other entries are reference-only. The raw records stay inert. Existing deck limits are independent of workbook quantities. Never construct game cards from the reference view. The existing engine validates against its own trusted definitions. Version 1 saved lists still contain ordered legacy IDs. No rewrite is required.
+62 deck cards (55 units and seven specials) and five leaders have live counterparts. The 118 other entries are reference-only. The raw records stay inert. Existing deck limits are independent of workbook quantities. Never construct game cards from the reference view. The existing engine validates against its own trusted definitions. Version 1 saved lists still contain ordered legacy IDs. No rewrite is required.
 
-Faction profiles list leader IDs and passive keys for Northern Realms and Monsters. Three future passives are pending. Neutral has no leader or passive. Leader metadata uses the reference ID as its effect key and preserves the original target link. No new effect handlers ship in this milestone.
+All five faction profiles now expose a passive key and a list of catalogue leader IDs. Neutral remains shared. Existing IDs stay unchanged. For new cards the internal ID equals the reference ID. The 33 new units and three new leaders use the supplied definitions, with the existing fallback when artwork is absent. The full leader roster remains deferred.
 
 ## Source audit
 
@@ -38,27 +38,27 @@ Counts reflect linked definitions using each label. A partial label may have a w
 
 | Ability | Linked | Total | Coverage |
 |---|---:|---:|---|
-| Agile | 1 | 11 | Partial |
+| Agile | 2 | 11 | Partial |
 | Berserker | 0 | 2 | Unsupported |
 | Commander's Horn | 1 | 3 | Partial |
 | Decoy | 1 | 1 | Linked |
 | Global Scorch | 1 | 2 | Partial |
-| Hero | 2 | 25 | Partial |
+| Hero | 8 | 25 | Partial |
 | Leader: Cancel Leader | 0 | 1 | Unsupported |
 | Leader: Clear Weather | 0 | 1 | Unsupported |
 | Leader: Close Horn | 0 | 1 | Unsupported |
 | Leader: Double Spies | 0 | 1 | Unsupported |
 | Leader: Extra Card | 0 | 1 | Unsupported |
 | Leader: Graveyard to Hand | 0 | 1 | Unsupported |
-| Leader: Halve Weather | 0 | 1 | Unsupported |
+| Leader: Halve Weather | 1 | 1 | Linked |
 | Leader: Optimize Agile | 0 | 1 | Unsupported |
 | Leader: Peek Hand | 0 | 1 | Unsupported |
 | Leader: Play Fog | 0 | 1 | Unsupported |
 | Leader: Play Frost | 0 | 1 | Unsupported |
-| Leader: Play Rain | 0 | 1 | Unsupported |
+| Leader: Play Rain | 1 | 1 | Linked |
 | Leader: Play Weather | 1 | 1 | Linked |
 | Leader: Random Medics | 0 | 1 | Unsupported |
-| Leader: Ranged Horn | 0 | 1 | Unsupported |
+| Leader: Ranged Horn | 1 | 1 | Linked |
 | Leader: Scorch Close | 0 | 1 | Unsupported |
 | Leader: Scorch Ranged | 0 | 1 | Unsupported |
 | Leader: Scorch Siege | 0 | 1 | Unsupported |
@@ -67,18 +67,18 @@ Counts reflect linked definitions using each label. A partial label may have a w
 | Leader: Steal Graveyard | 0 | 1 | Unsupported |
 | Leader: Tutor Card | 0 | 1 | Unsupported |
 | Mardroeme | 0 | 2 | Unsupported |
-| Medic | 1 | 7 | Partial |
-| Morale Boost | 1 | 7 | Partial |
+| Medic | 3 | 7 | Partial |
+| Morale Boost | 2 | 7 | Partial |
 | Muster (Shield Maidens) | 0 | 1 | Unsupported |
-| Muster | 1 | 18 | Partial |
-| None | 14 | 65 | Partial |
+| Muster | 4 | 18 | Partial |
+| None | 27 | 65 | Partial |
 | Row Scorch (Close) | 0 | 1 | Unsupported |
 | Row Scorch (Ranged) | 0 | 1 | Unsupported |
 | Row Scorch (Siege) | 0 | 1 | Unsupported |
-| Spy | 1 | 7 | Partial |
+| Spy | 2 | 7 | Partial |
 | Summon Avenger | 0 | 2 | Unsupported |
 | Summoned Token | 0 | 2 | Unsupported |
-| Tight Bond | 1 | 11 | Partial |
+| Tight Bond | 7 | 11 | Partial |
 | Transformed Token | 0 | 2 | Unsupported |
 | Weather: Clear | 1 | 1 | Linked |
 | Weather: Fog | 1 | 1 | Linked |
@@ -86,11 +86,9 @@ Counts reflect linked definitions using each label. A partial label may have a w
 | Weather: Rain | 1 | 1 | Linked |
 | Weather: Skellige Storm | 0 | 1 | Unsupported |
 
-## Legacy mappings
+## Playable mappings
 
-Canonical bindings are in `packages/cards/names.json`. The runtime exposes both directions and tests the links against the source export.
-
-| Legacy ID | Catalogue ID | Name |
+| Internal ID | Catalogue ID | Name |
 |---|---|---|
 | solenne | nr_foltest_the_siegemaster | Foltest: The Siegemaster |
 | iona | nr_vernon_roche | Vernon Roche |
@@ -103,6 +101,30 @@ Canonical bindings are in `packages/cards/names.json`. The runtime exposes both 
 | yuna | nr_dun_banner_medic | Dun Banner Medic |
 | kiri | nr_kaedweni_siege_expert | Kaedweni Siege Expert |
 | luma | nr_thaler | Thaler |
+| ng_emhyr_var_emreis_his_imperial_majesty | ng_emhyr_var_emreis_his_imperial_majesty | Emhyr var Emreis: His Imperial Majesty |
+| ng_letho_of_gulet | ng_letho_of_gulet | Letho of Gulet |
+| ng_stefan_skellen | ng_stefan_skellen | Stefan Skellen |
+| ng_young_emissary | ng_young_emissary | Young Emissary |
+| ng_impera_brigade_guard | ng_impera_brigade_guard | Impera Brigade Guard |
+| ng_nausicaa_cavalry_rider | ng_nausicaa_cavalry_rider | Nausicaa Cavalry Rider |
+| ng_black_infantry_archer | ng_black_infantry_archer | Black Infantry Archer |
+| ng_tibor_eggebracht | ng_tibor_eggebracht | Tibor Eggebracht |
+| ng_assire_var_anahid | ng_assire_var_anahid | Assire var Anahid |
+| ng_etolian_auxiliary_archers | ng_etolian_auxiliary_archers | Etolian Auxiliary Archers |
+| ng_heavy_zerrikanian_fire_scorpion | ng_heavy_zerrikanian_fire_scorpion | Heavy Zerrikanian Fire Scorpion |
+| ng_morvran_voorhis | ng_morvran_voorhis | Morvran Voorhis |
+| ng_siege_engineer | ng_siege_engineer | Siege Engineer |
+| st_francesca_findabair_the_beautiful | st_francesca_findabair_the_beautiful | Francesca Findabair: The Beautiful |
+| st_dennis_cranmer | st_dennis_cranmer | Dennis Cranmer |
+| st_havekar_smuggler | st_havekar_smuggler | Havekar Smuggler |
+| st_mahakaman_defender | st_mahakaman_defender | Mahakaman Defender |
+| st_dwarven_skirmisher | st_dwarven_skirmisher | Dwarven Skirmisher |
+| st_eithne | st_eithne | Eithné |
+| st_iorveth | st_iorveth | Iorveth |
+| st_milva | st_milva | Milva |
+| st_ida_emean_aep_sivney | st_ida_emean_aep_sivney | Ida Emean aep Sivney |
+| st_havekar_healer | st_havekar_healer | Havekar Healer |
+| st_dol_blathanna_scout | st_dol_blathanna_scout | Dol Blathanna Scout |
 | cinder | mo_eredin_king_of_the_wild_hunt | Eredin: King of the Wild Hunt |
 | vela | mo_imlerith | Imlerith |
 | tala | mo_fiend | Fiend |
@@ -114,6 +136,18 @@ Canonical bindings are in `packages/cards/names.json`. The runtime exposes both 
 | juno | mo_earth_elemental | Earth Elemental |
 | zuri | mo_ice_giant | Ice Giant |
 | asha | mo_harpy | Harpy |
+| sk_king_bran | sk_king_bran | King Bran |
+| sk_blueboy_lugos | sk_blueboy_lugos | Blueboy Lugos |
+| sk_clan_an_craite_warrior | sk_clan_an_craite_warrior | Clan an Craite Warrior |
+| sk_madman_lugos | sk_madman_lugos | Madman Lugos |
+| sk_clan_drummond_shield_maiden | sk_clan_drummond_shield_maiden | Clan Drummond Shield Maiden |
+| sk_clan_heymaey_skald | sk_clan_heymaey_skald | Clan Heymaey Skald |
+| sk_clan_tordarroch_armorsmith | sk_clan_tordarroch_armorsmith | Clan Tordarroch Armorsmith |
+| sk_donar_an_hindar | sk_donar_an_hindar | Donar an Hindar |
+| sk_hjalmar | sk_hjalmar | Hjalmar |
+| sk_clan_brokvar_archer | sk_clan_brokvar_archer | Clan Brokvar Archer |
+| sk_light_longship | sk_light_longship | Light Longship |
+| sk_war_longship | sk_war_longship | War Longship |
 | iris | neu_vesemir | Vesemir |
 | wren | neu_zoltan_chivay | Zoltan Chivay |
 | horn | neu_commanders_horn | Commander's Horn |
@@ -123,3 +157,124 @@ Canonical bindings are in `packages/cards/names.json`. The runtime exposes both 
 | fog | neu_impenetrable_fog | Impenetrable Fog |
 | rain | neu_torrential_rain | Torrential Rain |
 | clear | neu_clear_weather | Clear Weather |
+
+## Remaining reference-only entries
+
+- nr_foltest_king_of_temeria / Foltest: King of Temeria (Leader: Play Fog)
+- nr_foltest_lord_commander_of_the_north / Foltest: Lord Commander of the North (Leader: Clear Weather)
+- nr_foltest_son_of_medell / Foltest: Son of Medell (Leader: Scorch Ranged)
+- nr_foltest_the_steel_forged / Foltest: The Steel-Forged (Leader: Scorch Siege)
+- nr_esterad_thyssen / Esterad Thyssen (Hero)
+- nr_john_natalis / John Natalis (Hero)
+- nr_prince_stennis / Prince Stennis (Spy)
+- nr_siegfried_of_denesle / Siegfried of Denesle (None)
+- nr_blue_stripes_commando / Blue Stripes Commando (Tight Bond)
+- nr_sigismund_dijkstra / Sigismund Dijkstra (Spy)
+- nr_poor_fucking_infantry / Poor Fucking Infantry (Tight Bond)
+- nr_redanian_foot_soldier / Redanian Foot Soldier (None)
+- nr_philippa_eilhart / Philippa Eilhart (Hero)
+- nr_crinfrid_reavers_dragon_hunter / Crinfrid Reavers Dragon Hunter (Tight Bond)
+- nr_keira_metz / Keira Metz (None)
+- nr_sile_de_tansarville / Síle de Tansarville (None)
+- nr_sabrina_glevissig / Sabrina Glevissig (None)
+- nr_sheldon_skaggs / Sheldon Skaggs (None)
+- nr_siege_tower / Siege Tower (None)
+- ng_emhyr_var_emreis_emperor_of_nilfgaard / Emhyr var Emreis: Emperor of Nilfgaard (Leader: Peek Hand)
+- ng_emhyr_var_emreis_invader_of_the_north / Emhyr var Emreis: Invader of the North (Leader: Random Medics)
+- ng_emhyr_var_emreis_the_relentless / Emhyr var Emreis: The Relentless (Leader: Steal Graveyard)
+- ng_emhyr_var_emreis_the_white_flame / Emhyr var Emreis: The White Flame (Leader: Cancel Leader)
+- ng_menno_coehoorn / Menno Coehoorn (Hero + Medic)
+- ng_shilard_fitz_oesterlen / Shilard Fitz-Oesterlen (Spy)
+- ng_cahir_mawr_dyffryn_aep_ceallach / Cahir Mawr Dyffryn aep Ceallach (None)
+- ng_rainfarn / Rainfarn (None)
+- ng_vattier_de_rideaux / Vattier de Rideaux (Spy)
+- ng_morteisen / Morteisen (None)
+- ng_vreemde / Vreemde (None)
+- ng_fringilla_vigo / Fringilla Vigo (None)
+- ng_renuald_aep_matsen / Renuald aep Matsen (None)
+- ng_cynthia / Cynthia (None)
+- ng_vanhemar / Vanhemar (None)
+- ng_puttkammer / Puttkammer (None)
+- ng_albrich / Albrich (None)
+- ng_sweers / Sweers (None)
+- ng_zerrikanian_fire_scorpion / Zerrikanian Fire Scorpion (None)
+- ng_rotten_mangonel / Rotten Mangonel (None)
+- ng_siege_technician / Siege Technician (Medic)
+- st_francesca_findabair_daisy_of_the_valley / Francesca Findabair: Daisy of the Valley (Leader: Extra Card)
+- st_francesca_findabair_hope_of_the_aen_seidhe / Francesca Findabair: Hope of the Aen Seidhe (Leader: Optimize Agile)
+- st_francesca_findabair_pureblood_elf / Francesca Findabair: Pureblood Elf (Leader: Play Frost)
+- st_francesca_findabair_queen_of_dol_blathanna / Francesca Findabair: Queen of Dol Blathanna (Leader: Scorch Close)
+- st_isengrim_faoiltiarna / Isengrim Faoiltiarna (Hero + Morale Boost)
+- st_saesenthessis / Saesenthessis (Hero)
+- st_dol_blathanna_archer / Dol Blathanna Archer (None)
+- st_vrihedd_brigade_recruit / Vrihedd Brigade Recruit (None)
+- st_elven_skirmisher / Elven Skirmisher (Muster)
+- st_toruviel / Toruviel (None)
+- st_riordain / Riordain (None)
+- st_schirru / Schirrú (Row Scorch (Siege))
+- st_barclay_els / Barclay Els (Agile)
+- st_filavandrel_aen_fidhail / Filavandrel aén Fidháil (Agile)
+- st_yaevinn / Yaevinn (Agile)
+- st_vrihedd_brigade_veteran / Vrihedd Brigade Veteran (Agile)
+- st_ciaran_aep_easnillien / Ciaran aep Easnillien (Agile)
+- mo_eredin_breacc_glas_the_treacherous / Eredin Bréacc Glas: The Treacherous (Leader: Double Spies)
+- mo_eredin_bringer_of_death / Eredin: Bringer of Death (Leader: Graveyard to Hand)
+- mo_eredin_commander_of_the_red_riders / Eredin: Commander of the Red Riders (Leader: Close Horn)
+- mo_eredin_destroyer_of_worlds / Eredin: Destroyer of Worlds (Leader: Tutor Card)
+- mo_draug / Draug (Hero)
+- mo_crone_brewess / Crone: Brewess (Muster)
+- mo_crone_weavess / Crone: Weavess (Muster)
+- mo_crone_whispess / Crone: Whispess (Muster)
+- mo_forktail / Forktail (None)
+- mo_frightener / Frightener (None)
+- mo_griffin / Griffin (None)
+- mo_plague_maiden / Plague Maiden (None)
+- mo_vampire_katakan / Vampire: Katakan (Muster)
+- mo_vampire_bruxa / Vampire: Bruxa (Muster)
+- mo_vampire_ekimmara / Vampire: Ekimmara (Muster)
+- mo_vampire_fleder / Vampire: Fleder (Muster)
+- mo_vampire_garkain / Vampire: Garkain (Muster)
+- mo_foglet / Foglet (None)
+- mo_nekker / Nekker (Muster)
+- mo_ghoul / Ghoul (Muster)
+- mo_leshen / Leshen (Hero)
+- mo_toad / Toad (Row Scorch (Ranged))
+- mo_cockatrice / Cockatrice (None)
+- mo_endrega / Endrega (None)
+- mo_gargoyle / Gargoyle (None)
+- mo_arachas_behemoth / Arachas Behemoth (Muster)
+- mo_fire_elemental / Fire Elemental (None)
+- mo_kayran / Kayran (Hero + Agile + Morale Boost)
+- mo_celaeno_harpy / Celaeno Harpy (Agile)
+- sk_crach_an_craite / Crach an Craite (Leader: Shuffle Graveyards)
+- sk_cerys / Cerys (Hero + Muster (Shield Maidens))
+- sk_berserker / Berserker (Berserker)
+- sk_svanrige / Svanrige (None)
+- sk_udalryk / Udalryk (None)
+- sk_birna_bran / Birna Bran (Medic)
+- sk_kambi / Kambi (Summon Avenger)
+- sk_ermion / Ermion (Hero + Mardroeme)
+- sk_clan_dimun_pirate / Clan Dimun Pirate (Global Scorch)
+- sk_young_berserker / Young Berserker (Berserker)
+- sk_holger_blackhand / Holger Blackhand (None)
+- sk_draig_bon_dhu / Draig Bon-Dhu (Commander's Horn)
+- sk_olaf / Olaf (Agile + Morale Boost)
+- sk_mardroeme / Mardroeme (Mardroeme)
+- sk_transformed_vildkaarl / Transformed Vildkaarl (Morale Boost + Transformed Token)
+- sk_hemdall / Hemdall (Hero + Summoned Token)
+- sk_transformed_young_vildkaarl / Transformed Young Vildkaarl (Tight Bond + Transformed Token)
+- neu_cirilla_fiona_elen_riannon / Cirilla Fiona Elen Riannon (Hero)
+- neu_geralt_of_rivia / Geralt of Rivia (Hero)
+- neu_triss_merigold / Triss Merigold (Hero)
+- neu_villentretenmerth / Villentretenmerth (Row Scorch (Close))
+- neu_emiel_regis_rohellec_terzieff / Emiel Regis Rohellec Terzieff (None)
+- neu_roach / Roach (None)
+- neu_dandelion / Dandelion (Commander's Horn)
+- neu_mysterious_elf / Mysterious Elf (Hero + Spy)
+- neu_yennefer_of_vengerberg / Yennefer of Vengerberg (Hero + Medic)
+- neu_gaunter_odimm_darkness / Gaunter O'Dimm: Darkness (Muster)
+- neu_cow / Cow (Summon Avenger)
+- neu_gaunter_odimm / Gaunter O'Dimm (Muster)
+- neu_olgierd_von_everec / Olgierd von Everec (Agile + Morale Boost)
+- neu_skellige_storm / Skellige Storm (Weather: Skellige Storm)
+- neu_bovine_defense_force / Bovine Defense Force (Summoned Token)
