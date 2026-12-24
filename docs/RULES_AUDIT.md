@@ -1,5 +1,17 @@
 # Wild Hunt reference audit
 
+## 9.6 leader evidence and limits
+
+Compared the supplied workbook leader entries with [Prima's Wild Hunt Complete Edition guide](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types). The catalogue mapping lists the identities and the typed definitions record the implemented targets. Neither list assigns group summoning to a leader. Muster remains a unit trigger.
+
+The following interactions are provisional pending recorded Wild Hunt edge cases.
+
+- White Flame cancels opposing leaders before opening bonuses, including passives. Two cancellers neutralize each other. Faction bonuses survive.
+- Row Scorch counts Heroes toward the threshold but removes only tied strongest ordinary units. Double Spy strength applies once across both sides after morale and before Horn. Identical passives do not compound.
+- Random revival samples eligible ordinary units at each step and uses a legal default row. It also randomizes discard retrieval. Retrieval excludes Heroes. Crach includes specials and Heroes when reshuffling.
+- Peek uses a private snapshot. CPU decisions do not retain revealed identities or depend on hidden draw order. Search is bounded. The 60-second clock during targeting remains a house rule.
+
+
 ## 9.5 faction passives
 
 The supplied workbook's faction table and [Prima's Wild Hunt guide](https://primagames.com/tips/how-play-gwent-witcher-3-wild-hunt) support Northern Realms drawing after a win, Nilfgaard winning ties, Scoia'tael choosing initiative and Monsters retaining a random unit. The workbook specifies the start of battle for Scoia'tael, so the choice is made once during the opening, before the clock. [Gamer Guides' Blood and Wine walkthrough](https://www.gamerguides.com/the-witcher-3-wild-hunt/guide/hearts-of-stone-dlc/walkthrough) corroborates Skellige returning two random discards in round three. [Prima's leader guide](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types) corroborates Emhyr's Rain, Francesca's Ranged doubling and Bran's always-on weather protection. No tabletop or standalone rules were used.

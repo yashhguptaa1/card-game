@@ -1,4 +1,4 @@
-# Complete reference catalogue (9.5)
+# Complete reference catalogue (9.6)
 
 Open **Browse catalogue** in Match setup. Search by name, reference ID, old ID, group or ability. Combine faction, category, row, ability, expansion and status filters. Open an entry for rules, group and quantity. Status distinguishes collectible, token, playable and reference-only entries. The separate deck builder still offers only the existing playable cards.
 
@@ -8,9 +8,9 @@ The normalized view in `packages/cards/catalogue.ts` imports the existing 16-fie
 
 All 185 definitions are distinct. There are 150 collectible unit definitions (205 copies), 22 leaders, four specials, five weather definitions and four zero-copy tokens. The 181 collectible definitions include leaders. Two transformed Vildkaarl records and the summoned Hemdall and Bovine Defense Force are tokens. The six faction totals are Northern Realms 30, Nilfgaardian Empire 34, Scoia'tael 28, Monsters 40, Skellige 29 and Neutral 24.
 
-62 deck cards (55 units and seven specials) and five leaders have live counterparts. The 118 other entries are reference-only. The raw records stay inert. Existing deck limits are independent of workbook quantities. Never construct game cards from the reference view. The existing engine validates against its own trusted definitions. Version 1 saved lists still contain ordered legacy IDs. No rewrite is required.
+62 deck cards (55 units and seven specials) and 22 leaders have live counterparts. The 101 other entries are reference-only. The raw records stay inert. Existing deck limits are independent of workbook quantities. Never construct game cards from the reference view. The existing engine validates against its own trusted definitions. Version 1 saved lists still contain ordered legacy IDs. No rewrite is required.
 
-All five faction profiles now expose a passive key and a list of catalogue leader IDs. Neutral remains shared. Existing IDs stay unchanged. For new cards the internal ID equals the reference ID. The 33 new units and three new leaders use the supplied definitions, with the existing fallback when artwork is absent. The full leader roster remains deferred.
+All five faction profiles now expose a passive key and a list of catalogue leader IDs. Neutral remains shared. Existing IDs stay unchanged. For new cards the internal ID equals the reference ID. All 22 leaders are selectable. Missing portraits use faction artwork. Coverage counts refer to catalogue labels, so unlinked unit variants of row Scorch remain listed even though leaders support row Scorch.
 
 ## Source audit
 
@@ -44,28 +44,28 @@ Counts reflect linked definitions using each label. A partial label may have a w
 | Decoy | 1 | 1 | Linked |
 | Global Scorch | 1 | 2 | Partial |
 | Hero | 8 | 25 | Partial |
-| Leader: Cancel Leader | 0 | 1 | Unsupported |
-| Leader: Clear Weather | 0 | 1 | Unsupported |
-| Leader: Close Horn | 0 | 1 | Unsupported |
-| Leader: Double Spies | 0 | 1 | Unsupported |
-| Leader: Extra Card | 0 | 1 | Unsupported |
-| Leader: Graveyard to Hand | 0 | 1 | Unsupported |
+| Leader: Cancel Leader | 1 | 1 | Linked |
+| Leader: Clear Weather | 1 | 1 | Linked |
+| Leader: Close Horn | 1 | 1 | Linked |
+| Leader: Double Spies | 1 | 1 | Linked |
+| Leader: Extra Card | 1 | 1 | Linked |
+| Leader: Graveyard to Hand | 1 | 1 | Linked |
 | Leader: Halve Weather | 1 | 1 | Linked |
-| Leader: Optimize Agile | 0 | 1 | Unsupported |
-| Leader: Peek Hand | 0 | 1 | Unsupported |
-| Leader: Play Fog | 0 | 1 | Unsupported |
-| Leader: Play Frost | 0 | 1 | Unsupported |
+| Leader: Optimize Agile | 1 | 1 | Linked |
+| Leader: Peek Hand | 1 | 1 | Linked |
+| Leader: Play Fog | 1 | 1 | Linked |
+| Leader: Play Frost | 1 | 1 | Linked |
 | Leader: Play Rain | 1 | 1 | Linked |
 | Leader: Play Weather | 1 | 1 | Linked |
-| Leader: Random Medics | 0 | 1 | Unsupported |
+| Leader: Random Medics | 1 | 1 | Linked |
 | Leader: Ranged Horn | 1 | 1 | Linked |
-| Leader: Scorch Close | 0 | 1 | Unsupported |
-| Leader: Scorch Ranged | 0 | 1 | Unsupported |
-| Leader: Scorch Siege | 0 | 1 | Unsupported |
-| Leader: Shuffle Graveyards | 0 | 1 | Unsupported |
+| Leader: Scorch Close | 1 | 1 | Linked |
+| Leader: Scorch Ranged | 1 | 1 | Linked |
+| Leader: Scorch Siege | 1 | 1 | Linked |
+| Leader: Shuffle Graveyards | 1 | 1 | Linked |
 | Leader: Siege Horn | 1 | 1 | Linked |
-| Leader: Steal Graveyard | 0 | 1 | Unsupported |
-| Leader: Tutor Card | 0 | 1 | Unsupported |
+| Leader: Steal Graveyard | 1 | 1 | Linked |
+| Leader: Tutor Card | 1 | 1 | Linked |
 | Mardroeme | 0 | 2 | Unsupported |
 | Medic | 3 | 7 | Partial |
 | Morale Boost | 2 | 7 | Partial |
@@ -90,7 +90,11 @@ Counts reflect linked definitions using each label. A partial label may have a w
 
 | Internal ID | Catalogue ID | Name |
 |---|---|---|
+| nr_foltest_king_of_temeria | nr_foltest_king_of_temeria | Foltest: King of Temeria |
+| nr_foltest_lord_commander_of_the_north | nr_foltest_lord_commander_of_the_north | Foltest: Lord Commander of the North |
+| nr_foltest_son_of_medell | nr_foltest_son_of_medell | Foltest: Son of Medell |
 | solenne | nr_foltest_the_siegemaster | Foltest: The Siegemaster |
+| nr_foltest_the_steel_forged | nr_foltest_the_steel_forged | Foltest: The Steel-Forged |
 | iona | nr_vernon_roche | Vernon Roche |
 | eira | nr_ves | Ves |
 | mira | nr_yarpen_zigrin | Yarpen Zigrin |
@@ -101,7 +105,11 @@ Counts reflect linked definitions using each label. A partial label may have a w
 | yuna | nr_dun_banner_medic | Dun Banner Medic |
 | kiri | nr_kaedweni_siege_expert | Kaedweni Siege Expert |
 | luma | nr_thaler | Thaler |
+| ng_emhyr_var_emreis_emperor_of_nilfgaard | ng_emhyr_var_emreis_emperor_of_nilfgaard | Emhyr var Emreis: Emperor of Nilfgaard |
 | ng_emhyr_var_emreis_his_imperial_majesty | ng_emhyr_var_emreis_his_imperial_majesty | Emhyr var Emreis: His Imperial Majesty |
+| ng_emhyr_var_emreis_invader_of_the_north | ng_emhyr_var_emreis_invader_of_the_north | Emhyr var Emreis: Invader of the North |
+| ng_emhyr_var_emreis_the_relentless | ng_emhyr_var_emreis_the_relentless | Emhyr var Emreis: The Relentless |
+| ng_emhyr_var_emreis_the_white_flame | ng_emhyr_var_emreis_the_white_flame | Emhyr var Emreis: The White Flame |
 | ng_letho_of_gulet | ng_letho_of_gulet | Letho of Gulet |
 | ng_stefan_skellen | ng_stefan_skellen | Stefan Skellen |
 | ng_young_emissary | ng_young_emissary | Young Emissary |
@@ -114,6 +122,10 @@ Counts reflect linked definitions using each label. A partial label may have a w
 | ng_heavy_zerrikanian_fire_scorpion | ng_heavy_zerrikanian_fire_scorpion | Heavy Zerrikanian Fire Scorpion |
 | ng_morvran_voorhis | ng_morvran_voorhis | Morvran Voorhis |
 | ng_siege_engineer | ng_siege_engineer | Siege Engineer |
+| st_francesca_findabair_daisy_of_the_valley | st_francesca_findabair_daisy_of_the_valley | Francesca Findabair: Daisy of the Valley |
+| st_francesca_findabair_hope_of_the_aen_seidhe | st_francesca_findabair_hope_of_the_aen_seidhe | Francesca Findabair: Hope of the Aen Seidhe |
+| st_francesca_findabair_pureblood_elf | st_francesca_findabair_pureblood_elf | Francesca Findabair: Pureblood Elf |
+| st_francesca_findabair_queen_of_dol_blathanna | st_francesca_findabair_queen_of_dol_blathanna | Francesca Findabair: Queen of Dol Blathanna |
 | st_francesca_findabair_the_beautiful | st_francesca_findabair_the_beautiful | Francesca Findabair: The Beautiful |
 | st_dennis_cranmer | st_dennis_cranmer | Dennis Cranmer |
 | st_havekar_smuggler | st_havekar_smuggler | Havekar Smuggler |
@@ -125,6 +137,10 @@ Counts reflect linked definitions using each label. A partial label may have a w
 | st_ida_emean_aep_sivney | st_ida_emean_aep_sivney | Ida Emean aep Sivney |
 | st_havekar_healer | st_havekar_healer | Havekar Healer |
 | st_dol_blathanna_scout | st_dol_blathanna_scout | Dol Blathanna Scout |
+| mo_eredin_breacc_glas_the_treacherous | mo_eredin_breacc_glas_the_treacherous | Eredin Bréacc Glas: The Treacherous |
+| mo_eredin_bringer_of_death | mo_eredin_bringer_of_death | Eredin: Bringer of Death |
+| mo_eredin_commander_of_the_red_riders | mo_eredin_commander_of_the_red_riders | Eredin: Commander of the Red Riders |
+| mo_eredin_destroyer_of_worlds | mo_eredin_destroyer_of_worlds | Eredin: Destroyer of Worlds |
 | cinder | mo_eredin_king_of_the_wild_hunt | Eredin: King of the Wild Hunt |
 | vela | mo_imlerith | Imlerith |
 | tala | mo_fiend | Fiend |
@@ -136,6 +152,7 @@ Counts reflect linked definitions using each label. A partial label may have a w
 | juno | mo_earth_elemental | Earth Elemental |
 | zuri | mo_ice_giant | Ice Giant |
 | asha | mo_harpy | Harpy |
+| sk_crach_an_craite | sk_crach_an_craite | Crach an Craite |
 | sk_king_bran | sk_king_bran | King Bran |
 | sk_blueboy_lugos | sk_blueboy_lugos | Blueboy Lugos |
 | sk_clan_an_craite_warrior | sk_clan_an_craite_warrior | Clan an Craite Warrior |
@@ -160,10 +177,6 @@ Counts reflect linked definitions using each label. A partial label may have a w
 
 ## Remaining reference-only entries
 
-- nr_foltest_king_of_temeria / Foltest: King of Temeria (Leader: Play Fog)
-- nr_foltest_lord_commander_of_the_north / Foltest: Lord Commander of the North (Leader: Clear Weather)
-- nr_foltest_son_of_medell / Foltest: Son of Medell (Leader: Scorch Ranged)
-- nr_foltest_the_steel_forged / Foltest: The Steel-Forged (Leader: Scorch Siege)
 - nr_esterad_thyssen / Esterad Thyssen (Hero)
 - nr_john_natalis / John Natalis (Hero)
 - nr_prince_stennis / Prince Stennis (Spy)
@@ -179,10 +192,6 @@ Counts reflect linked definitions using each label. A partial label may have a w
 - nr_sabrina_glevissig / Sabrina Glevissig (None)
 - nr_sheldon_skaggs / Sheldon Skaggs (None)
 - nr_siege_tower / Siege Tower (None)
-- ng_emhyr_var_emreis_emperor_of_nilfgaard / Emhyr var Emreis: Emperor of Nilfgaard (Leader: Peek Hand)
-- ng_emhyr_var_emreis_invader_of_the_north / Emhyr var Emreis: Invader of the North (Leader: Random Medics)
-- ng_emhyr_var_emreis_the_relentless / Emhyr var Emreis: The Relentless (Leader: Steal Graveyard)
-- ng_emhyr_var_emreis_the_white_flame / Emhyr var Emreis: The White Flame (Leader: Cancel Leader)
 - ng_menno_coehoorn / Menno Coehoorn (Hero + Medic)
 - ng_shilard_fitz_oesterlen / Shilard Fitz-Oesterlen (Spy)
 - ng_cahir_mawr_dyffryn_aep_ceallach / Cahir Mawr Dyffryn aep Ceallach (None)
@@ -200,10 +209,6 @@ Counts reflect linked definitions using each label. A partial label may have a w
 - ng_zerrikanian_fire_scorpion / Zerrikanian Fire Scorpion (None)
 - ng_rotten_mangonel / Rotten Mangonel (None)
 - ng_siege_technician / Siege Technician (Medic)
-- st_francesca_findabair_daisy_of_the_valley / Francesca Findabair: Daisy of the Valley (Leader: Extra Card)
-- st_francesca_findabair_hope_of_the_aen_seidhe / Francesca Findabair: Hope of the Aen Seidhe (Leader: Optimize Agile)
-- st_francesca_findabair_pureblood_elf / Francesca Findabair: Pureblood Elf (Leader: Play Frost)
-- st_francesca_findabair_queen_of_dol_blathanna / Francesca Findabair: Queen of Dol Blathanna (Leader: Scorch Close)
 - st_isengrim_faoiltiarna / Isengrim Faoiltiarna (Hero + Morale Boost)
 - st_saesenthessis / Saesenthessis (Hero)
 - st_dol_blathanna_archer / Dol Blathanna Archer (None)
@@ -217,10 +222,6 @@ Counts reflect linked definitions using each label. A partial label may have a w
 - st_yaevinn / Yaevinn (Agile)
 - st_vrihedd_brigade_veteran / Vrihedd Brigade Veteran (Agile)
 - st_ciaran_aep_easnillien / Ciaran aep Easnillien (Agile)
-- mo_eredin_breacc_glas_the_treacherous / Eredin Bréacc Glas: The Treacherous (Leader: Double Spies)
-- mo_eredin_bringer_of_death / Eredin: Bringer of Death (Leader: Graveyard to Hand)
-- mo_eredin_commander_of_the_red_riders / Eredin: Commander of the Red Riders (Leader: Close Horn)
-- mo_eredin_destroyer_of_worlds / Eredin: Destroyer of Worlds (Leader: Tutor Card)
 - mo_draug / Draug (Hero)
 - mo_crone_brewess / Crone: Brewess (Muster)
 - mo_crone_weavess / Crone: Weavess (Muster)
@@ -246,7 +247,6 @@ Counts reflect linked definitions using each label. A partial label may have a w
 - mo_fire_elemental / Fire Elemental (None)
 - mo_kayran / Kayran (Hero + Agile + Morale Boost)
 - mo_celaeno_harpy / Celaeno Harpy (Agile)
-- sk_crach_an_craite / Crach an Craite (Leader: Shuffle Graveyards)
 - sk_cerys / Cerys (Hero + Muster (Shield Maidens))
 - sk_berserker / Berserker (Berserker)
 - sk_svanrige / Svanrige (None)

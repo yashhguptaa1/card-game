@@ -6,6 +6,7 @@ import {
   confirmOpening,
   openingChooser,
   leaderFor,
+  type LeaderId,
   leaderOptions,
   act,
   total,
@@ -27,11 +28,12 @@ import "./style.css";
 
 import { Setup } from "./Setup";
 type Decks = [Card[], Card[]];
-function fresh(decks: Decks) {
+function fresh(decks: Decks, ids: [LeaderId, LeaderId]) {
   return start(
     crypto.getRandomValues(new Uint32Array(1))[0],
     Date.now(),
     decks,
+    ids,
   );
 }
 const descriptions = {
@@ -76,11 +78,21 @@ function Unit({ card }: { card: Card }) {
 function App() {
   const [difficulty, setDifficulty] = useState<Level>("Normal");
   const [decks, play] = useState<Decks | null>(null);
+  const [ids, selectLeaders] = useState<[LeaderId, LeaderId]>([
+    "solenne",
+    "cinder",
+  ]);
   return decks ? (
-    <Game difficulty={difficulty} decks={decks} exit={() => play(null)} />
+    <Game
+      ids={ids}
+      difficulty={difficulty}
+      decks={decks}
+      exit={() => play(null)}
+    />
   ) : (
     <Setup
-      play={(decks, level) => {
+      play={(decks, level, chosen) => {
+        selectLeaders(chosen);
         setDifficulty(level);
         play(decks);
       }}
@@ -88,18 +100,20 @@ function App() {
   );
 }
 function Game({
+  ids,
   decks,
   exit,
   difficulty,
 }: {
   difficulty: Level;
+  ids: [LeaderId, LeaderId];
   decks: Decks;
   exit: () => void;
 }) {
-  const [m, set] = useState(() => fresh(decks));
+  const [m, set] = useState(() => fresh(decks, ids));
   const [first, setFirst] = useState<Side>(0);
   const chooser = openingChooser(m);
-  const leaders = m.players.map((p) => leaderFor(p.faction));
+  const leaders = m.players.map((p) => leaderFor(p.faction, p.leader));
   const [preview, inspect] = useState<{
     card: Card;
     effective?: number;
@@ -117,7 +131,8 @@ function Game({
   const ready = m.phase === "playing" && active === 0;
   const leader = you.leader;
   const leaderDialog = React.useRef<HTMLDialogElement>(null);
-  const options = leaderOptions(0, you);
+  const options = leaderOptions(0, you, cpu);
+  const [drop, markDrop] = useState<number[]>([]);
   useEffect(() => {
     leaderDialog.current?.close();
   }, [m]);
@@ -253,7 +268,7 @@ function Game({
             select([]);
 
             setFirst(0);
-            set(fresh(decks));
+            set(fresh(decks, ids));
           }}
         >
           Restart
@@ -349,22 +364,27 @@ function Game({
           <div className="command">
             <button
               disabled={!ready || !options.length}
-              onClick={() => leaderDialog.current?.showModal()}
+              onClick={() => {
+                markDrop([]);
+                leaderDialog.current?.showModal();
+              }}
             >
               {leaders[0].name
                 .split(":")[0]
                 .replace("Emhyr var Emreis", "Emhyr")
                 .replace("Francesca Findabair", "Francesca")}{" "}
               ·{" "}
-              {you.leader === "sk_king_bran"
-                ? "Passive"
-                : you.used
-                  ? "Used"
-                  : you.passed
-                    ? "Passed"
-                    : options.length
-                      ? "Ready"
-                      : "No target"}
+              {you.cancelled
+                ? "Cancelled"
+                : leaders[0].passive
+                  ? "Passive"
+                  : you.used
+                    ? "Used"
+                    : you.passed
+                      ? "Passed"
+                      : options.length
+                        ? "Ready"
+                        : "No target"}
             </button>
             <details>
               <summary>
@@ -373,19 +393,15 @@ function Game({
                   .replace("Emhyr var Emreis", "Emhyr")
                   .replace("Francesca Findabair", "Francesca")}{" "}
                 ·{" "}
-                {cpu.leader === "sk_king_bran"
-                  ? "Passive"
-                  : cpu.used
-                    ? "Used"
-                    : cpu.passed
-                      ? "Passed"
-                      : cpu.leader === "cinder" ||
-                          cpu.leader ===
-                            "ng_emhyr_var_emreis_his_imperial_majesty"
-                        ? "Unused"
-                        : leaderOptions(1, cpu).length
-                          ? "Ready"
-                          : "No target"}
+                {cpu.cancelled
+                  ? "Cancelled"
+                  : leaders[1].passive
+                    ? "Passive"
+                    : cpu.used
+                      ? "Used"
+                      : cpu.passed
+                        ? "Passed"
+                        : "Unused"}
               </summary>
               {leaders.map((l, i) => (
                 <div key={i}>
@@ -400,9 +416,31 @@ function Game({
           >
             <b>{leaders[0].name} · Once per match</b>
             <p>{leaders[0].ability}</p>
+            {leaders[0].effect.kind === "tutor" && (
+              <fieldset>
+                <legend>Discard two, then choose a draw</legend>
+                {you.hand.map((card, i) => (
+                  <button
+                    key={i}
+                    aria-pressed={drop.includes(i)}
+                    disabled={!drop.includes(i) && drop.length === 2}
+                    onClick={() =>
+                      markDrop(
+                        drop.includes(i)
+                          ? drop.filter((j) => j !== i)
+                          : [...drop, i],
+                      )
+                    }
+                  >
+                    {card.name} #{i + 1}
+                  </button>
+                ))}
+              </fieldset>
+            )}
             {options.map((option) => (
               <button
                 key={option.label}
+                disabled={!!option.take && drop.length !== 2}
                 onClick={() =>
                   send({
                     kind: "leader",
@@ -411,6 +449,9 @@ function Game({
                     leader: you.leader,
                     row: option.row,
                     weatherId: option.weatherId,
+                    pick: option.pick,
+                    take: option.take,
+                    drop: option.take ? drop : undefined,
                   })
                 }
               >
@@ -421,6 +462,12 @@ function Game({
               Cancel
             </button>
           </dialog>
+          {you.inspected && (
+            <details open>
+              <summary>Scouted cards at activation</summary>
+              {you.inspected.join(", ")}
+            </details>
+          )}
           {m.bonuses.length > 0 && (
             <small role="status">{m.bonuses.join(" · ")}</small>
           )}
@@ -517,8 +564,9 @@ function Game({
                       (a) =>
                         ({
                           Spy: "Spy · Play on the opposing row. Draw up to two cards. Decoy lets the opposing player take and replay this Spy.",
-                          Medic:
-                            "Medic · Choose a full revival sequence if available. Each revived unit acts immediately, including another Medic.",
+                          Medic: you.randomMedic
+                            ? "Medic / Random revival on both sides."
+                            : "Medic · Choose a full revival sequence if available. Each revived unit acts immediately, including another Medic.",
                           Muster:
                             "Muster · Summon matching units from hand and deck once, then shuffle. Discarded copies stay put.",
                           Agile: "Agile · Choose one of the listed rows.",
