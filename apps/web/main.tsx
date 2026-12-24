@@ -1,3 +1,4 @@
+import { CardArtwork } from "./CardArtwork";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -31,7 +32,6 @@ function fresh(decks: Decks) {
     decks,
   );
 }
-const icons = { Melee: "⚔", Ranged: "➶", Siege: "♜" };
 const descriptions = {
   "Biting Frost": "Close Combat",
   "Impenetrable Fog": "Ranged",
@@ -45,10 +45,26 @@ const descriptions = {
 function Unit({ card }: { card: Card }) {
   return (
     <>
-      <strong>{card.special ? "✦" : card.power}</strong>
-      <span aria-hidden>{icons[card.eligibleRows[0]]}</span>
-      {card.hero ? "★ " : ""}
-      {card.name}
+      <CardArtwork
+        card={card}
+        badge={
+          card.special
+            ? undefined
+            : card.eligibleRows
+                .map(
+                  (r) =>
+                    ({ Melee: "\u2694", Ranged: "\u27b6", Siege: "\u265c" })[r],
+                )
+                .join("")
+        }
+      />
+      <strong className="power">{card.special ? "✦" : card.power}</strong>
+      <b className="face-name">
+        {" "}
+        {card.hero ? "★ " : ""}
+        {card.name}
+      </b>
+      {card.abilities.length > 0 && <em>{card.abilities.join(" / ")}</em>}
       <small>
         {card.special ? "Special" : card.eligibleRows.map(rowName).join(" / ")}
       </small>
@@ -198,9 +214,13 @@ function Game({
                       inspect({ card, effective: strength(cards, i, p) })
                     }
                   >
-                    {card.hero ? "★ " : ""}
-                    {card.owner !== undefined ? "Spy · " : ""}
-                    {card.name} <b>{strength(cards, i, p)}</b>
+                    <CardArtwork card={card} />
+                    <span className="tile-name">
+                      {card.hero ? "★ " : ""}
+                      {card.owner !== undefined ? "Spy · " : ""}
+                      {card.name}
+                    </span>{" "}
+                    <b>{strength(cards, i, p)}</b>
                   </button>
                 ))}
               </div>
@@ -439,9 +459,7 @@ function Game({
           {preview.effective !== undefined && (
             <p>Effective strength {preview.effective}</p>
           )}
-          <div className="crest" aria-hidden>
-            {icons[preview.card.eligibleRows[0]]}
-          </div>
+          <CardArtwork card={preview.card} />
           <p>
             Printed strength {preview.card.power} ·{" "}
             {preview.card.eligibleRows.map(rowName).join(" / ")}

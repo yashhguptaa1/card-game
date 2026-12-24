@@ -1,3 +1,4 @@
+import { CardArtwork } from "./CardArtwork";
 import React, { useState } from "react";
 import {
   availableCards,
@@ -138,6 +139,7 @@ export function Setup({
               className={faction === "Northern Realms" ? "aurora" : "ember"}
               key={i}
             >
+              <CardArtwork card={leader} />
               <label>
                 {who} deck
                 <select
@@ -298,6 +300,7 @@ export function Setup({
         return (
           <article key={card.id}>
             <button className="entry" onClick={() => inspect(card)}>
+              <CardArtwork card={card} />
               {card.name} · {card.special ? "✦" : card.power}
               <small>
                 {card.faction} · {card.rarity} · {tags(card).join(" ")}
@@ -342,6 +345,7 @@ export function Setup({
           onClose={() => inspect(null)}
         >
           <h2>{preview.name}</h2>
+          <CardArtwork card={preview} />
           <p>
             {preview.faction} · {preview.rarity}
           </p>

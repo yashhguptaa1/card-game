@@ -1,0 +1,193 @@
+.artwork {
+  --shade: #155765;
+  --glint: #a3f2dd;
+  display: inline-grid;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2/3;
+  flex: none;
+  overflow: hidden;
+  border-radius: 6px;
+  background: radial-gradient(ellipse at 50% 38%, var(--shade), #081326 85%);
+  color: var(--glint);
+  isolation: isolate;
+  container-type: inline-size;
+}
+.artwork[data-faction="Monsters"] {
+  --shade: #923743;
+  --glint: #ffcb8a;
+}
+.artwork[data-faction="Neutral"] {
+  --shade: #54417e;
+  --glint: #ffdd94;
+}
+.artwork i {
+  position: absolute;
+  inset: 6%;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  font: normal 50cqw/1 Georgia;
+  transform: scale(0.95);
+  color: var(--glint);
+}
+.artwork i:before {
+  content: "";
+  position: absolute;
+  width: 65%;
+  aspect-ratio: 1;
+  border: 1px solid;
+  transform: rotate(45deg);
+  opacity: 0.55;
+}
+.artwork img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card .artwork {
+  display: grid;
+  font-size: inherit;
+  line-height: 1;
+  width: 100%;
+  height: clamp(55px, 9vh, 96px);
+  aspect-ratio: auto;
+  border-radius: 5px 5px 0 0;
+}
+.card .artwork img {
+  object-position: center 28%;
+}
+.card:has(.artwork) {
+  position: relative;
+  padding: 0 0 5px;
+  align-content: start;
+  grid-template-columns: 100%;
+  gap: 3px;
+  overflow: hidden;
+}
+.card .power {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  z-index: 1;
+  font: bold 18px/24px Georgia;
+  background: #091325ed;
+  color: #ffe2a2;
+  border: 1px solid #e4be7b;
+  border-radius: 50%;
+  min-width: 26px;
+}
+.card .face-name {
+  font: bold 14px/1.1 Georgia;
+  padding: 0 3px;
+}
+.card small {
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 0 2px;
+}
+.card em {
+  font: 600 11px/1.2 system-ui;
+  color: #ffda94;
+}
+.tile:has(.artwork) {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 4px 2px 2px;
+  max-width: 146px;
+}
+.tile .artwork {
+  width: 23px;
+  border-radius: 4px;
+}
+.tile .tile-name {
+  min-width: 0;
+  line-height: 1.05;
+}
+.tile b {
+  font-size: 15px;
+}
+dialog .artwork {
+  display: grid;
+  width: min(56vw, 185px, 30dvh);
+  margin: 10px auto;
+  box-shadow: 0 6px 18px #03091588;
+}
+.workshop .entry .artwork {
+  float: left;
+  width: 40px;
+  margin: 0 9px 0 0;
+}
+.workshop section:has(.artwork) {
+  display: grid;
+  grid-template-columns: clamp(64px, 20vw, 116px) minmax(0, 1fr);
+  column-gap: 14px;
+}
+.workshop section > .artwork {
+  grid-row: 1/3;
+  align-self: center;
+}
+.workshop section:has(.artwork) p {
+  grid-column: 1/-1;
+}
+.workshop .counts {
+  z-index: 2;
+}
+@media (max-width: 440px) {
+  .deal .face-name {
+    font-size: 12px;
+  }
+  .deal .card small {
+    font-size: 10px;
+  }
+  .deal .card .artwork {
+    height: 55px;
+  }
+  .workshop section:has(.artwork) {
+    padding: 10px;
+    column-gap: 9px;
+  }
+  .workshop .entry .artwork {
+    width: 32px;
+  }
+}
+@media (min-width: 760px) {
+  footer .card:has(.artwork) {
+    width: 112px;
+  }
+  .tile .artwork {
+    width: clamp(23px, 3vh, 33px);
+  }
+}
+
+.workshop section:has(.artwork) > small {
+  grid-column: 1/-1;
+  margin-top: 4px;
+}
+.deal > div {
+  display: flex;
+  flex-direction: column;
+}
+.deal > div > .card {
+  flex: 1 0 auto;
+}
+.deal .face-name {
+  hyphens: auto;
+}
+.artwork .role {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  min-width: 20px;
+  padding: 0 2px;
+  line-height: 20px;
+  text-align: center;
+  background: #081424e6;
+  border-radius: 50%;
+  font: 16px/20px Georgia;
+  color: #ffdc98;
+}
