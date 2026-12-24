@@ -1,6 +1,17 @@
 # Local card artwork
 
-All 29 playable cards and two leaders have original geometric placeholder landscapes. The tower, horned mask and compass distinguish Northern Realms, Monsters and Neutral. They are faction emblems, not character portraits. Only replace them with art you have rights to use. Record the creator, permission and source before release.
+## Milestone 9.3 portrait sources
+
+The 22 playable units and both leaders use 24 original fantasy anime illustrations generated with OpenAI image generation for this project. Four six-panel sheets were made from text prompts and separated into individual 408 x 612 WebPs at quality 82. Only the optimized assets are included. The artwork uses original designs, with no third-party character images or game screenshots as inputs. The existing card names identify gameplay slots. The siege equipment slots feature their operators.
+
+| Group | Portraits | Visual direction |
+| --- | ---: | --- |
+| Northern Realms | 10 units and one leader | Blue and gold uniforms, a crowned king, a silver-armored champion and siege crews |
+| Monsters | 10 units and one leader | A crowned demon, horned armored champion, airborne creatures and elemental beasts |
+| Neutral | 2 units | Dwarf smith and veteran sword instructor |
+| Specials | 0 | Seven geometric landscapes from the 9.2 placeholder generator remain |
+
+The optional script below can only regenerate the geometric placeholders. Restore a lost portrait from Git. For new illustrations use artwork you have rights to use and record creator, permission and source here.
 
 ## Files and naming
 
