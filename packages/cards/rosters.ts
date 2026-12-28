@@ -9,8 +9,8 @@ type StarterUnit = Pick<
   | "abilities"
   | "bondGroup"
   | "musterGroup"
->;
-// Explicit supported subset. Deck limits are independent from collection quantities.
+> & { starterCount?: number };
+// Starter quantities default to the deck maximum unless specified.
 export const rosters: Partial<Record<Faction, StarterUnit[]>> = {
   "Nilfgaardian Empire": [
     {
@@ -174,7 +174,8 @@ export const rosters: Partial<Record<Faction, StarterUnit[]>> = {
     },
     {
       id: "st_havekar_healer",
-      limit: 1,
+      starterCount: 1,
+      limit: 3,
       power: 0,
       eligibleRows: ["Ranged"],
       hero: false,
@@ -283,7 +284,8 @@ export const rosters: Partial<Record<Faction, StarterUnit[]>> = {
     },
     {
       id: "sk_war_longship",
-      limit: 2,
+      starterCount: 2,
+      limit: 3,
       power: 6,
       eligibleRows: ["Siege"],
       hero: false,

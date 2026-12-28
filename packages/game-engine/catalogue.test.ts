@@ -39,7 +39,7 @@ test("workbook references are unique, inert and separate from playable definitio
   expect(leaders).toHaveLength(22);
   expect(leaders.slice(0, 2).map((l) => l.id)).toEqual(["solenne", "cinder"]);
 });
-test("legacy IDs keep list order, copies, names and gameplay", () => {
+test("legacy starter lists migrate excess copies without rewriting storage", () => {
   const old = [
     "mira sora nyra kiri luma nami eira yuna senna iona",
     "rhea asha kora tala fia zuri vera lyra juno vela",
@@ -60,12 +60,12 @@ test("legacy IDs keep list order, copies, names and gameplay", () => {
       throw Error("Unexpected rewrite");
     },
   });
-  expect(loaded.warning).toBe("");
+  expect(loaded.warning).toContain("Adjusted");
   for (const side of [0, 1] as const) {
     const saved = loaded.decks[side];
     expect(saved.name).toBe(decks[side].name);
-    expect(saved.cards.map((c) => c.id)).toEqual(decks[side].ids);
-    expect(deck(side).map((c) => c.id)).toEqual(decks[side].ids);
+    expect(saved.cards.map((c) => c.id)).toEqual(deck(side).map((c) => c.id));
+    expect(saved.cards).toHaveLength(decks[side].ids.length);
     expect(valid(saved.cards)).toBe(true);
     expect(saved.cards[0].name).toBe(side ? "Botchling" : "Yarpen Zigrin");
     expect(saved.cards[13]).toMatchObject({

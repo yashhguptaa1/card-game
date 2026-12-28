@@ -122,11 +122,7 @@ test("every collectible has a playable route and runtime tokens are absent", () 
       c!.id,
     ).toBe(1);
   }
-  expect(limits.sort()).toEqual(
-    "eira=2/1 mira=3/1 sora=3/1 nyra=3/2 yuna=2/1 kiri=2/3 luma=2/1 st_havekar_healer=1/3 tala=2/1 vera=2/1 rhea=3/1 lyra=2/1 fia=2/1 juno=2/1 zuri=2/1 asha=3/1 sk_war_longship=2/3 horn=1/3 decoy=1/3 scorch=1/3 frost=1/3 fog=1/3 rain=1/3 clear=1/3"
-      .split(" ")
-      .sort(),
-  );
+  expect(limits).toEqual([]);
 });
 const inventory = (m: Match) =>
   m.players

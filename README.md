@@ -1,5 +1,10 @@
 # Game Gwent
 
+## 9.9 acceptance
+
+Use the [manual checklist](docs/MANUAL_ACCEPTANCE.md) for deck recipes, phone testing and bug reports. All deck definitions now use the unlocked copy pool in [Catalogue](docs/CATALOGUE.md). Old legal lists keep their IDs. Review any version-one replacement warning before saving. The first save over a version-one library keeps its original JSON under game-gwent.decks.before-9.9 on that origin. Preview and production storage are separate.
+
+
 ## Single-player audit (9.8)
 
 Run `npm ci` and `npm run dev` from the repository root. Choose a starter or save a custom list in Deck builder. To try transformations, load the Skellige starter and add Young Berserker, Ermion, Mardroeme and Skellige Storm. Select your saved list in Match setup. Storage is local to each browser origin.

@@ -129,6 +129,13 @@ const unitsById: Record<
   iris: { power: 6, hero: false, eligibleRows: ["Melee"], abilities: [] },
   wren: { power: 5, hero: false, eligibleRows: ["Melee"], abilities: [] },
 };
+const classicCopies: Record<string, number> = {
+  kiri: 3,
+  nyra: 2,
+  nami: 2,
+  senna: 2,
+  kora: 3,
+};
 const unitIds = [
   "mira sora nyra kiri luma nami eira yuna senna iona",
   "rhea asha kora tala fia zuri vera lyra juno vela",
@@ -137,13 +144,13 @@ const specialIds = ["frost", "fog", "rain", "clear", "horn", "scorch", "decoy"];
 export function deck(side: 0 | 1) {
   return starterDeck(factions[side]);
 }
-export function starterDeck(faction: Faction): Card[] {
+function starterTemplate(faction: Faction): Card[] {
   const side = factions.indexOf(faction);
   const roster = rosters[faction];
   const units = roster
     ? roster
-        .flatMap((unit): Card[] =>
-          Array.from({ length: unit.limit }, () => ({
+        .flatMap(({ starterCount, ...unit }): Card[] =>
+          Array.from({ length: starterCount ?? unit.limit }, () => ({
             ...structuredClone(unit),
             ...naming(unit.id),
             faction,
@@ -156,7 +163,7 @@ export function starterDeck(faction: Faction): Card[] {
           })),
         )
         .concat(
-          starterDeck("Northern Realms").filter(
+          starterTemplate("Northern Realms").filter(
             (c) => c.type === "unit" && c.faction === "Neutral",
           ),
         )
@@ -164,17 +171,17 @@ export function starterDeck(faction: Faction): Card[] {
         const rarity = (["common", "rare", "epic", "legendary"] as const)[
           Math.floor(i / 3)
         ];
-        const limit = { common: 3, rare: 2, epic: 2, legendary: 1 }[rarity];
+        const quantity = i < 3 ? 3 : i < 9 ? 2 : 1;
         const card: Card = {
           id,
           ...naming(id),
           rarity,
-          limit,
+          limit: classicCopies[id] ?? 1,
           ...structuredClone(unitsById[id]),
           faction: i >= 10 ? "Neutral" : factions[side],
           type: "unit",
         };
-        return Array<Card>(limit).fill(card);
+        return Array<Card>(quantity).fill(card);
       });
   const cards = units.concat(
     specials.map((special, i): Card => ({
@@ -186,18 +193,15 @@ export function starterDeck(faction: Faction): Card[] {
       power: 0,
       hero: false,
       abilities: [],
-      limit: 1,
+      limit: 3,
       rarity: "rare",
       faction: "Neutral",
     })),
   );
-  return cards.map((card, index) => ({
-    ...card,
-    instanceId: side + "-" + index,
-  }));
+  return cards;
 }
 const catalogue = new Map(
-  factions.flatMap(starterDeck).map((card) => [card.id, card]),
+  factions.flatMap(starterTemplate).map((card) => [card.id, card]),
 );
 
 for (const [id, special, faction] of [
@@ -224,6 +228,51 @@ for (const unit of additions)
     type: "unit",
     rarity: unit.hero ? "legendary" : unit.abilities.length ? "rare" : "common",
   });
+// Only excess slots change. Reserve every legal original before choosing replacements.
+const replacements: Partial<Record<Faction, string[]>> = {
+  "Northern Realms":
+    "nr_redanian_foot_soldier nr_redanian_foot_soldier nr_keira_metz nr_sile_de_tansarville nr_siege_tower nr_sigismund_dijkstra nr_siegfried_of_denesle nr_sabrina_glevissig".split(
+      " ",
+    ),
+  Monsters:
+    "mo_forktail mo_griffin mo_celaeno_harpy mo_foglet mo_frightener mo_cockatrice mo_fire_elemental mo_plague_maiden mo_endrega mo_gargoyle".split(
+      " ",
+    ),
+};
+export function reconcileCopies(cards: Card[]): Card[] {
+  const f = cards.find((c) => c.faction !== "Neutral")?.faction;
+  if (!f || f === "Neutral" || !replacements[f]) return cards;
+  const counts = new Map<string, number>();
+  const excess = new Set<number>();
+  cards.forEach((c, i) => {
+    const n = counts.get(c.id) ?? 0;
+    if (n >= c.limit) excess.add(i);
+    else counts.set(c.id, n + 1);
+  });
+  if (!excess.size) return cards;
+  const used = new Set<string>();
+  const pool = [...replacements[f]!, ...catalogue.keys()].flatMap((id) => {
+    const c = catalogue.get(id)!;
+    if (used.has(id) || c.faction !== f || c.type !== "unit") return [];
+    used.add(id);
+    return Array<Card>(c.limit - (counts.get(id) ?? 0)).fill(c);
+  });
+  return cards.map((c, i) =>
+    excess.has(i) && pool.length ? structuredClone(pool.shift()!) : c,
+  );
+}
+const starters = new Map<Faction, Card[]>();
+export function starterDeck(faction: Faction): Card[] {
+  const cached = starters.get(faction);
+  if (cached) return structuredClone(cached);
+  const template = starterTemplate(faction).map((c) => catalogue.get(c.id)!);
+  const cards = reconcileCopies(template).map((c, i) => ({
+    ...structuredClone(c),
+    instanceId: factions.indexOf(faction) + "-" + i,
+  }));
+  starters.set(faction, cards);
+  return structuredClone(cards);
+}
 export function availableCards(): Card[] {
   return structuredClone([...catalogue.values()]).map(
     ({ instanceId, ...card }) => card,

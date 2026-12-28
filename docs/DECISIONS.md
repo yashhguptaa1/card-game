@@ -1,5 +1,14 @@
 # Decisions
 
+## 9.9 collection and save policy
+
+This supersedes the 9.8 exceptions. Use the complete unlocked collection as the maximum for each deck definition. Starter counts are independent. Preserve the original Northern and Monsters slot order wherever legal. Keep one Healer and two War Longships in their starters even though three are allowed.
+
+Loading never writes. For version one, reserve all legal original instances first. Replace only excess unit slots, preferring the revised starter substitutes and then unused units of the same faction in catalogue order. Report each substitution. No unknown IDs, tokens, mixed factions or previously excessive duplicate counts are repaired into playable decks. Skip unresolved invalid lists, including those with insufficient replacement capacity. Other legal decks remain available. The first save over version one preserves the raw library in game-gwent.decks.before-9.9 if absent. A failed backup blocks overwriting. New version-two lists use the same ordered IDs with strict validation. Older clients cannot read version two.
+
+Paired rerun with the 9.8 methodology and updated lists completed 150 games and 3,621 turns. Easy vs Normal went 14/34/2, Normal vs Hard 24/26/0, Hard vs Easy 32/15/3 (wins/losses/draws). Hard previously split 25/25 against Normal. A two-game difference over 50 games is weak evidence. Local p95 choose times were 0.016, 0.156 and 1.145 ms for Easy, Normal and Hard. No CPU redesign or physical-phone benchmark.
+
+
 ## 9.8 compatibility and CPU evaluation
 
 Keep existing deck limits separate from collectible quantities. A change could invalidate saved decks and starter lists. The exact 24 exceptions are pinned in audit.test.ts. A weather search acts on a definition ID, so duplicate physical copies share a choice and only one instance moves. Record notices after resolving automatic actions so they reflect the final state.
