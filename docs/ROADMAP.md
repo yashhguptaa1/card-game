@@ -1,5 +1,10 @@
 # Version 1 roadmap
 
+## 9.9 final single-player acceptance
+
+The 24 copy differences are reconciled. Starter sizes remain unchanged. Automated checks cover the collection, matches, saved lists, browser layouts and CPU fairness. [Manual device acceptance](MANUAL_ACCEPTANCE.md) remains for review. Multiplayer remains postponed.
+
+
 ## 9.8 single-player audit
 
 Ready for review. Verified 185 catalogue records, exercised each deck card, all 22 leader selections and all 25 ordered faction pairings. Repeated Storm copies now produce one leader choice. The action log includes forced passes and round completion. The browser suite includes a persisted custom Skellige match at 375 x 812 and complete games at 768 x 1024 and 1440 x 900. No multiplayer or account work is included. Remaining evidence gaps are in RULES_AUDIT.md.

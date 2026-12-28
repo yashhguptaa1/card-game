@@ -229,7 +229,7 @@ for (const timeout of [false, true])
 
 test("deck builder on portrait", async ({ page }) => {
   await page.goto("/");
-  await page.getByText("Deck builder").tap();
+  await page.getByRole("button", { name: "Deck builder", exact: true }).tap();
   await page.getByLabel("Search").fill("Yarp");
   await page.getByLabel("Faction").selectOption("Northern Realms");
   await page.getByLabel("Rarity").selectOption("common");
@@ -239,13 +239,17 @@ test("deck builder on portrait", async ({ page }) => {
   await page.getByLabel("Ability").selectOption("Standard");
   await expect(page.locator("article")).toHaveCount(1);
   await page.locator(".entry").tap();
-  await expect(page.getByRole("dialog")).toContainText("Limit 3");
+  await expect(page.getByRole("dialog")).toContainText("Limit 1");
   await page.getByRole("button", { name: "Close", exact: true }).tap();
   const remove = page.getByLabel("Remove Yarpen Zigrin");
   await expect(page.getByLabel("Add Yarpen Zigrin")).toBeDisabled();
-  for (let i = 0; i < 3; i++) await remove.tap();
+  await remove.tap();
+  await page.getByLabel("Search").fill("Redanian Foot Soldier");
+  for (let i = 0; i < 2; i++)
+    await page.getByLabel("Remove Redanian Foot Soldier").tap();
   await expect(page.getByText(/22 minimum/)).toBeVisible();
   await expect(page.getByText("Save deck")).toBeDisabled();
+  await page.getByLabel("Search").fill("Yarp");
   await page.getByLabel("Add Yarpen Zigrin").tap();
   await page.getByLabel("Deck name").fill("Dawn");
   await page.getByText("Save deck").tap();
@@ -254,7 +258,7 @@ test("deck builder on portrait", async ({ page }) => {
     375,
   );
   await page.reload();
-  await page.getByText("Deck builder").tap();
+  await page.getByRole("button", { name: "Deck builder", exact: true }).tap();
   await page.getByLabel("Load deck").selectOption("5");
   await expect(page.getByText(/22 units/)).toBeVisible();
   await page.getByLabel("Deck name").fill("North");
@@ -269,7 +273,7 @@ test("deck builder on portrait", async ({ page }) => {
   );
   await expect(page.locator(".player").first()).toContainText("Deck 19");
   await page.getByText("Setup", { exact: true }).tap();
-  await page.getByText("Deck builder").tap();
+  await page.getByRole("button", { name: "Deck builder", exact: true }).tap();
   await page.getByLabel("Load deck").selectOption("5");
   page.once("dialog", (d) => d.accept());
   await page.getByText("Delete").tap();
@@ -372,7 +376,9 @@ for (const width of [375, 768, 1440]) {
     };
     await loaded(".workshop section");
     expect(urls.size).toBeLessThanOrEqual(2);
-    await page.getByText("Deck builder").click();
+    await page
+      .getByRole("button", { name: "Deck builder", exact: true })
+      .click();
     await loaded(".entry");
     await page.locator(".entry").first().click();
     await loaded("dialog");
@@ -417,7 +423,7 @@ test("failed artwork keeps its layout and recovers on faction switch", async ({
     )
     .toBeGreaterThan(0);
   expect((await frame.boundingBox())?.height).toBe(before?.height);
-  await page.getByText("Deck builder").click();
+  await page.getByRole("button", { name: "Deck builder", exact: true }).click();
   await page.locator(".entry").first().click();
   await expect(page.locator("dialog .artwork i")).toBeVisible();
   await expect(page.locator("dialog .artwork img")).toHaveCount(0);
@@ -565,7 +571,9 @@ for (const [width, height, human, cpu] of [
     );
     await page.goto("/");
     if (width === 375) {
-      await page.getByText("Deck builder").click();
+      await page
+        .getByRole("button", { name: "Deck builder", exact: true })
+        .click();
       await page.getByLabel("Load deck").selectOption(String(human));
       for (const title of [
         "Young Berserker",
@@ -638,4 +646,43 @@ test("timeout dismisses a leader picker without activation", async ({
   await page.clock.fastForward(61000);
   await expect(page.getByRole("dialog")).not.toBeVisible();
   await expect(leader).toContainText("Passed");
+});
+test("legacy Northern list is reviewed before saving with a recoverable backup", async ({
+  page,
+}) => {
+  const ids =
+    "mira mira mira sora sora sora nyra nyra nyra kiri kiri luma luma nami nami eira eira yuna yuna senna senna iona wren iris frost fog rain clear horn scorch decoy".split(
+      " ",
+    );
+  const raw = JSON.stringify({
+    version: 1,
+    decks: [{ name: "Legacy North", ids }],
+  });
+  await page.goto("/");
+  await page.evaluate(
+    (data) => localStorage.setItem("game-gwent.decks", data),
+    raw,
+  );
+  await page.reload();
+  await expect(page.getByRole("alert")).toContainText(
+    "Yarpen Zigrin -> Redanian Foot Soldier",
+  );
+  expect(
+    await page.evaluate(() => localStorage.getItem("game-gwent.decks")),
+  ).toBe(raw);
+  await page.getByRole("button", { name: "Deck builder", exact: true }).click();
+  await page.getByLabel("Load deck").selectOption("5");
+  await expect(page.getByLabel("Add Yarpen Zigrin")).toBeDisabled();
+  await page.getByText("Save changes").click();
+  await expect(page.getByRole("status")).toContainText("Saved Legacy North");
+  expect(
+    await page.evaluate(() =>
+      localStorage.getItem("game-gwent.decks.before-9.9"),
+    ),
+  ).toBe(raw);
+  await page.reload();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await page.getByLabel("Your deck").selectOption("5");
+  await page.getByText("Deal cards").click();
+  await expect(page.getByText("Opening hand")).toBeVisible();
 });

@@ -1,5 +1,12 @@
 # Wild Hunt reference audit
 
+## 9.9 reconciliation
+
+[Prima's Wild Hunt deck rules](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/basics-of-gwent) tie unit availability to the collection. [Gamer Guides' Wild Hunt walkthrough](https://www.gamerguides.com/the-witcher-3-wild-hunt/guide/walkthrough/white-orchard) corroborates one leader, at least 22 units and at most ten specials. The game unlocks the full pool for each seat. See [individual evidence](CATALOGUE.md) for copy decisions.
+
+[Prima's ability guide](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types) supports Horn bonuses on transformed units and recommends Mardroeme for revived Berserkers. It does not demonstrate both special slots, the later deployment sequence or the exact returned card after each removal. Retain all three 9.8 interpretations and earlier provisional rulings pending direct Wild Hunt evidence. The timer, mirrored faction conflicts and free collection remain project choices.
+
+
 ## 9.8 evidence review
 
 [Prima's Wild Hunt Complete Edition guide, Berserker and Mardroeme](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types) supports transforming deployed Berserkers and applying Horn bonuses to transformed units. Three implementation choices remain provisional.

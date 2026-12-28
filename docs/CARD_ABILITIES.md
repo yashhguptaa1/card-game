@@ -1,5 +1,10 @@
 # Card abilities
 
+## 9.9 construction
+
+The three-copy maxima for Siege Expert, Havekar Healer, War Longship, Horn, Decoy, Scorch and the four original weather cards apply independently of starter counts. Each owner can include up to ten special and weather cards combined. Extra copies do not stack identical weather or allow repeated Horn placement. Repeated Healers still require distinct discard targets. Older starter notes below describe previous releases.
+
+
 ## 9.8 search and round feedback
 
 Eredin offers one choice per distinct weather card in the deck. Choosing Storm spends one copy even with three available. Its two rows resolve together. Automatic passes now distinguish an empty hand from a hand with no legal move. Round and match endings are included in the action history.

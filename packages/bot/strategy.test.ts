@@ -194,7 +194,7 @@ test("Hard keeps a lead against the possible Clear Weather reply", () => {
   q.pile = [card("clear")];
   q.discard = [card("rain"), card("fog"), card("frost")];
   q.board = deck(1)
-    .filter((c) => c.id === "rhea" || c.id === "vera")
+    .filter((c) => c.id === "kora" || c.id === "vera")
     .slice(0, 4)
     .map((c) => ({ ...c, row: "Melee" }));
   // Existing fog keeps Cinder available even before the Frost play.

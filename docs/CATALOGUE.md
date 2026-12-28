@@ -1,36 +1,38 @@
-# Complete reference catalogue (9.8)
+# Complete reference catalogue (9.9)
 
-## 9.8 workbook comparison
+## 9.9 collection reconciliation
 
-All 185 unique master IDs matched the JSON export across 16 fields (2,960 comparisons, no mismatches). Engine tests check 159 playable deck definitions in legal contexts, 22 leader effect mappings and four token exclusions. The following deck maximums differ from the collectible counts in the workbook. These are compatibility decisions. No saved IDs or limits changed.
+All 159 deck definitions now match workbook quantities. The 22 leaders and four runtime tokens are separate. [Prima's Complete Edition checklist](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/complete-card-checklist-chart) lists individual acquisition entries. U denotes the named unit rows in that chart. S denotes special sources. W denotes [Prima's weather section](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types), which lists three of each. The unlock-all model uses these quantities per deck. These are availability decisions, not evidence of a separate universal three-copy rule.
 
-| ID | Name | Deck maximum | Workbook copies |
-|---|---|---:|---:|
-| eira | Ves | 2 | 1 |
-| mira | Yarpen Zigrin | 3 | 1 |
-| sora | Dethmold | 3 | 1 |
-| nyra | Trebuchet | 3 | 2 |
-| yuna | Dun Banner Medic | 2 | 1 |
-| kiri | Kaedweni Siege Expert | 2 | 3 |
-| luma | Thaler | 2 | 1 |
-| st_havekar_healer | Havekar Healer | 1 | 3 |
-| tala | Fiend | 2 | 1 |
-| vera | Werewolf | 2 | 1 |
-| rhea | Botchling | 3 | 1 |
-| lyra | Grave Hag | 2 | 1 |
-| fia | Wyvern | 2 | 1 |
-| juno | Earth Elemental | 2 | 1 |
-| zuri | Ice Giant | 2 | 1 |
-| asha | Harpy | 3 | 1 |
-| sk_war_longship | War Longship | 2 | 3 |
-| horn | Commander's Horn | 1 | 3 |
-| decoy | Decoy | 1 | 3 |
-| scorch | Scorch | 1 | 3 |
-| frost | Biting Frost | 1 | 3 |
-| fog | Impenetrable Fog | 1 | 3 |
-| rain | Torrential Rain | 1 | 3 |
-| clear | Clear Weather | 1 | 3 |
+| Stable ID | Name | Old maximum | New maximum and workbook | Evidence |
+|---|---|---:|---:|---|
+| eira | Ves | 2 | 1 | U, 1 listed |
+| mira | Yarpen Zigrin | 3 | 1 | U, 1 listed |
+| sora | Dethmold | 3 | 1 | U, 1 listed |
+| nyra | Trebuchet | 3 | 2 | U, 2 listed |
+| yuna | Dun Banner Medic | 2 | 1 | U, 1 listed |
+| kiri | Kaedweni Siege Expert | 2 | 3 | U, 3 listed |
+| luma | Thaler | 2 | 1 | U, 1 listed |
+| st_havekar_healer | Havekar Healer | 1 | 3 | U, 3 listed |
+| tala | Fiend | 2 | 1 | U, 1 listed |
+| vera | Werewolf | 2 | 1 | U, 1 listed |
+| rhea | Botchling | 3 | 1 | U, 1 listed |
+| lyra | Grave Hag | 2 | 1 | U, 1 listed |
+| fia | Wyvern | 2 | 1 | U, 1 listed |
+| juno | Earth Elemental | 2 | 1 | U, 1 listed |
+| zuri | Ice Giant | 2 | 1 | U, 1 listed |
+| asha | Harpy | 3 | 1 | U, 1 listed |
+| sk_war_longship | War Longship | 2 | 3 | U, 3 listed |
+| horn | Commander's Horn | 1 | 3 | S, four vendor listings. Three per workbook, provisional. |
+| decoy | Decoy | 1 | 3 | S, three sources |
+| scorch | Scorch | 1 | 3 | S, three sources |
+| frost | Biting Frost | 1 | 3 | W, three each |
+| fog | Impenetrable Fog | 1 | 3 | W, three each |
+| rain | Torrential Rain | 1 | 3 | W, three each |
+| clear | Clear Weather | 1 | 3 | W, three each |
 
+
+Horn has four purchase listings in the checklist. Three simultaneous row slots do not establish a deck cap. We use the workbook value of three pending verification that a fourth copy can be held and included.
 
 Open **Browse catalogue** in Match setup. Search by name, reference ID, old ID, group or ability. Combine faction, category, row, ability, expansion and status filters. Open an entry for rules, group and quantity. Status distinguishes collectibles, summons and transformations. The separate deck builder still offers only the existing playable cards.
 
@@ -40,9 +42,9 @@ The normalized view in `packages/cards/catalogue.ts` imports the existing 16-fie
 
 All 185 definitions are distinct. There are 150 collectible unit definitions (205 copies), 22 leaders, four specials, five weather definitions and four zero-copy tokens. The 181 collectible definitions include leaders. Two transformed Vildkaarl records and the summoned Hemdall and Bovine Defense Force are tokens. The six faction totals are Northern Realms 30, Nilfgaardian Empire 34, Scoia'tael 28, Monsters 40, Skellige 29 and Neutral 24.
 
-159 deck cards (150 units, four specials and five weather cards) plus 22 leaders yield 181 selectable entries. Two summon-only and two transformation-only tokens complete all 185 entries. None are unsupported. The raw records stay inert. Existing deck limits are independent of workbook quantities. Never construct game cards from the reference view. The existing engine validates against its own trusted definitions. Version 1 saved lists still contain ordered legacy IDs. No rewrite is required.
+159 deck cards (150 units, four specials and five weather cards) plus 22 leaders yield 181 selectable entries. Two summon-only and two transformation-only tokens complete all 185 entries. None are unsupported. The raw records stay inert. The unlocked pool determines deck limits. Never construct game cards from the reference view. The existing engine validates against its own trusted definitions. See DECISIONS.md for version-one migration and backup.
 
-All five faction profiles now expose a passive key and a list of catalogue leader IDs. Neutral remains shared. Existing IDs stay unchanged. For new cards the internal ID equals the reference ID. All 22 leaders are selectable. Missing portraits use faction artwork. Northern Realms has 25 units, Nilfgaard 29, Scoia'tael 23, Monsters 35, Skellige 23 and Neutral 15. New limits follow workbook copies. Legacy limits stay unchanged for saved lists.
+All five faction profiles now expose a passive key and a list of catalogue leader IDs. Neutral remains shared. Existing IDs stay unchanged. For new cards the internal ID equals the reference ID. All 22 leaders are selectable. Missing portraits use faction artwork. Northern Realms has 25 units, Nilfgaard 29, Scoia'tael 23, Monsters 35, Skellige 23 and Neutral 15. Starter quantities may be below the limit.
 
 ## Source audit
 

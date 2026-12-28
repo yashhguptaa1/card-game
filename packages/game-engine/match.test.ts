@@ -10,7 +10,7 @@ import {
   other,
   type Match,
 } from "./index";
-import { deck, valid } from "../cards";
+import { deck, valid, availableCards } from "../cards";
 import { choose, mulligan, publicField, ownView } from "../bot";
 function start(seed: number, now: number) {
   const m = deal(seed, now);
@@ -222,22 +222,30 @@ test("reject invalid, stale and unavailable swaps", () => {
 });
 test("split rounds carry both hands into round three", () => {
   const m = start(4, 0);
-  m.players.forEach((p) =>
-    p.hand.sort(
-      (a, b) =>
-        Number(b.type === "unit" && !b.abilities.length) -
-        Number(a.type === "unit" && !a.abilities.length),
-    ),
-  );
+  // Play each faction's Hero so Monsters cannot retain the first winner.
+  for (const p of m.players) {
+    const pool = p.hand.concat(p.pile);
+    const [hero] = pool.splice(
+      pool.findIndex((c) => c.hero),
+      1,
+    );
+    p.hand = [hero, ...pool.splice(0, 9)];
+    p.pile = pool;
+  }
   const second = step(step(step(m, 0)));
   expect(second.players[m.active].hand).toEqual(
-    m.players[m.active].hand.slice(1),
+    second.players[m.active].faction === "Northern Realms"
+      ? m.players[m.active].hand.slice(1).concat(m.players[m.active].pile[0])
+      : m.players[m.active].hand.slice(1),
   );
   const third = step(step(step(second), 0));
   expect(third.history).toHaveLength(2);
   third.players.forEach((p, i) => {
-    expect(p.hand).toEqual(m.players[i].hand.slice(1));
-    expect(p.pile).toEqual(m.players[i].pile);
+    const extra = p.faction === "Northern Realms" ? 1 : 0;
+    expect(p.hand).toEqual(
+      m.players[i].hand.slice(1).concat(m.players[i].pile.slice(0, extra)),
+    );
+    expect(p.pile).toEqual(m.players[i].pile.slice(extra));
   });
 });
 
@@ -474,8 +482,14 @@ test("Medic validates a full chain, revives another Medic and resolves Spy once"
   const m = scenario(),
     p = m.players[0],
     cards = deck(0);
-  p.hand = [cards[17], cards[0]];
-  p.discard = [cards[18], cards[11], cards[21], cards[29]];
+  p.hand = [
+    {
+      ...availableCards().find((c) => c.id === "neu_yennefer_of_vengerberg")!,
+      instanceId: "yen",
+    },
+    cards[0],
+  ];
+  p.discard = [cards[17], cards[11], cards[21], cards[29]];
   const options = choices(p.hand[0], p);
   expect(options).toHaveLength(2);
   const play = {
@@ -713,8 +727,14 @@ test("one Medic action resolves both revivals before control changes", () => {
     cards = deck(0);
   m.players[1].passed = false;
   m.players[1].hand = [deck(1)[0]];
-  p.hand = [cards[17], cards[0]];
-  p.discard = [cards[18], cards[13], cards[21], cards[30]];
+  p.hand = [
+    {
+      ...availableCards().find((c) => c.id === "neu_yennefer_of_vengerberg")!,
+      instanceId: "yen",
+    },
+    cards[0],
+  ];
+  p.discard = [cards[17], cards[13], cards[21], cards[30]];
   const choice = choices(p.hand[0], p).find((c) => c.chain?.length === 2)!;
   const n = act(
     m,
@@ -724,8 +744,8 @@ test("one Medic action resolves both revivals before control changes", () => {
   expect(n.active).toBe(1);
   expect(n.turn).toBe(m.turn + 1);
   expect(n.players[0].board.map((c) => c.instanceId)).toEqual([
+    "yen",
     "0-17",
-    "0-18",
     "0-13",
   ]);
   expect(n.players[0].discard).toEqual([cards[21], cards[30]]);
