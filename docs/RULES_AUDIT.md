@@ -8,7 +8,7 @@ The following interactions are provisional pending recorded Wild Hunt edge cases
 
 - White Flame cancels opposing leaders before opening bonuses, including passives. Two cancellers neutralize each other. Faction bonuses survive.
 - Row Scorch counts Heroes toward the threshold but removes only tied strongest ordinary units. Double Spy strength applies once across both sides after morale and before Horn. Identical passives do not compound.
-- Random revival samples eligible ordinary units at each step and uses a legal default row. It also randomizes discard retrieval. Retrieval excludes Heroes. Crach includes specials and Heroes when reshuffling.
+- Random revival samples eligible ordinary units at each step and uses a legal default row. Invader affects battlefield revival only. Both hand retrieval leaders always require an explicit choice, even against Invader. Prima excludes Heroes for Bringer of Death and describes The Relentless as taking a non-Hero. Both examples follow Medic eligibility. Special and weather cards remain provisionally excluded pending Wild Hunt footage showing selectable targets. The guide mentions leader effects returning units to play without demonstrating either hand picker. Crach includes specials and Heroes when reshuffling.
 - Peek uses a private snapshot. CPU decisions do not retain revealed identities or depend on hidden draw order. Search is bounded. The 60-second clock during targeting remains a house rule.
 
 

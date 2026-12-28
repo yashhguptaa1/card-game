@@ -270,20 +270,55 @@ test("a cancelled active leader cannot be played even with a target", () => {
     ).state,
   ).toBe(m);
 });
-test("random restoration is symmetric and does not reveal a chosen target", () => {
-  const m = game(byKind("restore"), byKind("random"));
-  const p = m.players[0];
-  p.discard = [card("mira"), card("wren")];
-  const options = leaderOptions(0, p, m.players[1]);
-  expect(options).toHaveLength(1);
-  expect(options[0].pick).toBeUndefined();
-  const action = {
-    kind: "leader" as const,
-    side: 0 as const,
-    turn: 0,
-    leader: p.leader,
-  };
-  const n = act(m, action, 1).state;
-  expect(n.players[0].discard).toHaveLength(1);
-  expect(n).toEqual(act(m, action, 1).state);
-});
+for (const kind of ["restore", "steal"])
+  for (const invader of [false, true]) {
+    test(
+      kind + " chooses the exact discard instance, Invader=" + invader,
+      () => {
+        const m = game(byKind(kind), invader ? byKind("random") : leaders[0]);
+        const [p, q] = m.players,
+          source = kind === "restore" ? 0 : 1;
+        const pile = m.players[source].discard;
+        const action = {
+          kind: "leader" as const,
+          side: 0 as const,
+          turn: 0,
+          leader: p.leader,
+        };
+        expect(leaderOptions(0, p, q)).toEqual([]);
+        pile.push(
+          ...["iona", "decoy", "scorch", "frost"].map((id) => card(id)),
+        );
+        expect(leaderOptions(0, p, q)).toEqual([]);
+        pile.push(
+          { ...card("wren"), instanceId: "first" },
+          { ...card("wren"), instanceId: "second" },
+        );
+        expect(leaderOptions(0, p, q).map((o) => o.pick)).toEqual([4, 5]);
+        for (const pick of [undefined, 0, 1, 2, 3, 6])
+          expect(act(m, { ...action, pick }, 1).state).toBe(m);
+        const n = act(m, { ...action, pick: 5 }, 1).state;
+        expect(n.players[0].hand.at(-1)?.instanceId).toBe("second");
+        expect(n.players[source].discard.at(-1)?.instanceId).toBe("first");
+        expect(n.players[1].hand).toEqual(q.hand);
+        expect(ids(n)).toEqual(ids(m));
+        p.pile.push(...p.hand.splice(0));
+        for (const level of levels) {
+          const move = choose(
+            0,
+            0,
+            ownView(p),
+            publicField(q, q.hand.length),
+            level,
+          );
+          expect(move).toMatchObject({
+            kind: "leader",
+            pick: expect.any(Number),
+          });
+          const after = act(m, move, 1).state;
+          expect(after.players[0].hand[0].id).toBe("wren");
+          expect(ids(after)).toEqual(ids(m));
+        }
+      },
+    );
+  }

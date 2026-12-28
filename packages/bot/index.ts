@@ -205,8 +205,6 @@ function leaderMoves(side: Side, turn: number, p: Own, q: Public) {
         benefit =
           worth(p.remaining.find((c) => c.id === option.take)!) -
           drop.reduce((sum, d) => sum + d.v, 0);
-      if (option.pick === undefined && (kind === "steal" || kind === "restore"))
-        benefit = 6;
       if (kind === "peek") benefit = Math.min(3, q.cards);
       if (kind === "shuffle")
         benefit =

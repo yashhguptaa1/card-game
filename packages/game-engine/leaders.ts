@@ -97,13 +97,14 @@ const definitions = [
     faction: "Nilfgaardian Empire",
     effect: { kind: "random" },
     ability:
-      "Both sides revive random eligible units instead of selecting Medic targets.",
+      "Both sides revive random eligible units instead of selecting Medic targets. Hand retrieval stays selectable.",
   },
   {
     id: "ng_emhyr_var_emreis_the_relentless",
     faction: "Nilfgaardian Empire",
     effect: { kind: "steal" },
-    ability: "Take one non-Hero unit from the opposing discard into your hand.",
+    ability:
+      "Choose one non-Hero unit from the opposing discard into your hand.",
   },
   {
     id: "ng_emhyr_var_emreis_the_white_flame",
@@ -148,7 +149,8 @@ const definitions = [
     id: "mo_eredin_bringer_of_death",
     faction: "Monsters",
     effect: { kind: "restore" },
-    ability: "Return one non-Hero unit from your discard to your hand.",
+    ability:
+      "Choose one non-Hero unit to return from your discard to your hand.",
   },
   {
     id: "mo_eredin_commander_of_the_red_riders",

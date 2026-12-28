@@ -512,8 +512,6 @@ export function leaderOptions(
     case "restore":
     case "steal": {
       const pool = (effect.kind === "restore" ? p : enemy)?.discard ?? [];
-      if (p.randomMedic)
-        return one(pool.some(ordinaryTarget), "Take a random eligible unit");
       return pool.flatMap((card, index) =>
         ordinaryTarget(card)
           ? [{ pick: index, label: "Take " + card.name + " #" + (index + 1) }]
@@ -603,11 +601,7 @@ function activate(m: Match, a: Extract<Action, { kind: "leader" }>) {
     );
   } else if (kind === "restore" || kind === "steal") {
     const pool = (kind === "restore" ? p : q).discard;
-    const indices = pool.flatMap((c, i) => (ordinaryTarget(c) ? [i] : []));
-    const pick =
-      option.pick ??
-      indices[((Math.imul(seed, 1664525) + 1013904223) >>> 0) % indices.length];
-    p.hand.push(...pool.splice(pick, 1));
+    p.hand.push(...pool.splice(option.pick!, 1));
   } else if (kind === "peek") {
     const cards = q.hand.slice();
     shuffleCards(cards, seed);
