@@ -37,6 +37,10 @@ function fresh(decks: Decks, ids: [LeaderId, LeaderId]) {
   );
 }
 const descriptions = {
+  Mardroeme:
+    "Fill a free friendly row slot. Transform Berserkers here now and as they arrive this round.",
+  "Skellige Storm":
+    "Both sides use base 1 on Ranged and Siege until cleared. Heroes are immune and King Bran halves strength instead.",
   "Biting Frost": "Close Combat",
   "Impenetrable Fog": "Ranged",
   "Torrential Rain": "Siege",
@@ -227,8 +231,11 @@ function Game({
             <div className="lane" key={row}>
               <label>
                 {p.weather.includes(row) && (
-                  <small className="weather">{weatherNames[row]}</small>
+                  <small className="weather">
+                    {p.storm && row !== "Melee" ? "Storm" : weatherNames[row]}
+                  </small>
                 )}
+                {p.mardroeme?.includes(row) && <small>Mardroeme</small>}
                 {p.horns.includes(row) && <small> Horn ×2 </small>}
                 {rowName(row)}
                 <b aria-live="polite">{total(cards, p)}</b>
@@ -564,6 +571,12 @@ function Game({
                     .map(
                       (a) =>
                         ({
+                          Mardroeme:
+                            "Transform current and arriving friendly Young Berserkers on Ranged.",
+                          Berserker:
+                            preview.card.id === "sk_berserker"
+                              ? "Mardroeme transforms this into a 14-point Vildkaarl with Morale Boost."
+                              : "Mardroeme or Ermion transforms this into an 8-point Young Vildkaarl with Tight Bond.",
                           Spy: "Spy · Play on the opposing row. Draw up to two cards. Decoy lets the opposing player take and replay this Spy.",
                           Medic: you.randomMedic
                             ? "Medic / Random revival on both sides."

@@ -1,6 +1,6 @@
-# Complete reference catalogue (9.7A)
+# Complete reference catalogue (9.7B)
 
-Open **Browse catalogue** in Match setup. Search by name, reference ID, old ID, group or ability. Combine faction, category, row, ability, expansion and status filters. Open an entry for rules, group and quantity. Status distinguishes collectible, token, playable and reference-only entries. The separate deck builder still offers only the existing playable cards.
+Open **Browse catalogue** in Match setup. Search by name, reference ID, old ID, group or ability. Combine faction, category, row, ability, expansion and status filters. Open an entry for rules, group and quantity. Status distinguishes collectibles, summons and transformations. The separate deck builder still offers only the existing playable cards.
 
 ## Data and trust boundary
 
@@ -8,9 +8,9 @@ The normalized view in `packages/cards/catalogue.ts` imports the existing 16-fie
 
 All 185 definitions are distinct. There are 150 collectible unit definitions (205 copies), 22 leaders, four specials, five weather definitions and four zero-copy tokens. The 181 collectible definitions include leaders. Two transformed Vildkaarl records and the summoned Hemdall and Bovine Defense Force are tokens. The six faction totals are Northern Realms 30, Nilfgaardian Empire 34, Scoia'tael 28, Monsters 40, Skellige 29 and Neutral 24.
 
-154 deck cards (147 units and seven special or weather cards) and 22 leaders have live counterparts. 176 of 185 entries are selectable. Nine entries remain outside selection, including two working summons. The raw records stay inert. Existing deck limits are independent of workbook quantities. Never construct game cards from the reference view. The existing engine validates against its own trusted definitions. Version 1 saved lists still contain ordered legacy IDs. No rewrite is required.
+159 deck cards (150 units, four specials and five weather cards) plus 22 leaders yield 181 selectable entries. Two summon-only and two transformation-only tokens complete all 185 entries. None are unsupported. The raw records stay inert. Existing deck limits are independent of workbook quantities. Never construct game cards from the reference view. The existing engine validates against its own trusted definitions. Version 1 saved lists still contain ordered legacy IDs. No rewrite is required.
 
-All five faction profiles now expose a passive key and a list of catalogue leader IDs. Neutral remains shared. Existing IDs stay unchanged. For new cards the internal ID equals the reference ID. All 22 leaders are selectable. Missing portraits use faction artwork. Northern Realms has 25 units, Nilfgaard 29, Scoia'tael 23, Monsters 35, Skellige 20 and Neutral 15. New limits follow workbook copies. Legacy limits stay unchanged for saved lists.
+All five faction profiles now expose a passive key and a list of catalogue leader IDs. Neutral remains shared. Existing IDs stay unchanged. For new cards the internal ID equals the reference ID. All 22 leaders are selectable. Missing portraits use faction artwork. Northern Realms has 25 units, Nilfgaard 29, Scoia'tael 23, Monsters 35, Skellige 23 and Neutral 15. New limits follow workbook copies. Legacy limits stay unchanged for saved lists.
 
 ## Source audit
 
@@ -32,20 +32,20 @@ The script reads the supplied inline-string master worksheet and JSON directly f
 
 The supplied Python script constructs `cards/<card_id>.png` from the manifest ID. That ID equals workbook Card_ID and application referenceId. Its default mode saves original bytes under a PNG suffix without transcoding. Optional WebP conversion writes `<card_id>.webp` and updates the output manifest. The resulting filenames collide with deployable portraits.
 
-Keep the kit, output directory, logs and archive outside the repository and Vercel project. Do not follow the kit README's public-directory example. No script was executed and no external artwork was fetched. Only existing linked entries render the project's local art, with the existing fallback. Unlinked entries use category marks. See [local artwork](CARD_ARTWORK.md).
+Keep the kit, output directory, logs and archive outside the repository and Vercel project. Do not follow the kit README's public-directory example. No script was executed and no external artwork was fetched. All entries use local artwork with faction or card fallbacks. See [local artwork](CARD_ARTWORK.md).
 
 ## Capability matrix
 
-Counts reflect linked definitions using each label. A partial label may have a working handler for only a subset of entries. A shared label does not enable a new combination, leader, group, token or faction. Secondary combinations contribute to each named label. Unsupported means no linked definition uses that label. The same coverage is available in the catalogue.
+Counts include runtime token handlers and linked definitions using each label. A partial label may have a working handler for only a subset of entries. A shared label does not enable a new combination, leader, group, token or faction. Secondary combinations contribute to each named label. Unsupported means no linked definition uses that label. The same coverage is available in the catalogue.
 
 | Ability | Linked | Total | Coverage |
 |---|---:|---:|---|
 | Agile | 11 | 11 | Linked |
-| Berserker | 0 | 2 | Unsupported |
+| Berserker | 2 | 2 | Linked |
 | Commander's Horn | 3 | 3 | Linked |
 | Decoy | 1 | 1 | Linked |
 | Global Scorch | 2 | 2 | Linked |
-| Hero | 23 | 25 | Partial |
+| Hero | 25 | 25 | Linked |
 | Leader: Cancel Leader | 1 | 1 | Linked |
 | Leader: Clear Weather | 1 | 1 | Linked |
 | Leader: Close Horn | 1 | 1 | Linked |
@@ -68,9 +68,9 @@ Counts reflect linked definitions using each label. A partial label may have a w
 | Leader: Siege Horn | 1 | 1 | Linked |
 | Leader: Steal Graveyard | 1 | 1 | Linked |
 | Leader: Tutor Card | 1 | 1 | Linked |
-| Mardroeme | 0 | 2 | Unsupported |
+| Mardroeme | 2 | 2 | Linked |
 | Medic | 7 | 7 | Linked |
-| Morale Boost | 6 | 7 | Partial |
+| Morale Boost | 7 | 7 | Linked |
 | Muster (Shield Maidens) | 1 | 1 | Linked |
 | Muster | 18 | 18 | Linked |
 | None | 65 | 65 | Linked |
@@ -79,14 +79,14 @@ Counts reflect linked definitions using each label. A partial label may have a w
 | Row Scorch (Siege) | 1 | 1 | Linked |
 | Spy | 7 | 7 | Linked |
 | Summon Avenger | 2 | 2 | Linked |
-| Summoned Token | 0 | 2 | Unsupported |
-| Tight Bond | 10 | 11 | Partial |
-| Transformed Token | 0 | 2 | Unsupported |
+| Summoned Token | 2 | 2 | Linked |
+| Tight Bond | 11 | 11 | Linked |
+| Transformed Token | 2 | 2 | Linked |
 | Weather: Clear | 1 | 1 | Linked |
 | Weather: Fog | 1 | 1 | Linked |
 | Weather: Frost | 1 | 1 | Linked |
 | Weather: Rain | 1 | 1 | Linked |
-| Weather: Skellige Storm | 0 | 1 | Unsupported |
+| Weather: Skellige Storm | 1 | 1 | Linked |
 
 ## Playable mappings
 
@@ -230,6 +230,7 @@ Counts reflect linked definitions using each label. A partial label may have a w
 | sk_blueboy_lugos | sk_blueboy_lugos | Blueboy Lugos |
 | sk_clan_an_craite_warrior | sk_clan_an_craite_warrior | Clan an Craite Warrior |
 | sk_madman_lugos | sk_madman_lugos | Madman Lugos |
+| sk_berserker | sk_berserker | Berserker |
 | sk_clan_drummond_shield_maiden | sk_clan_drummond_shield_maiden | Clan Drummond Shield Maiden |
 | sk_clan_heymaey_skald | sk_clan_heymaey_skald | Clan Heymaey Skald |
 | sk_clan_tordarroch_armorsmith | sk_clan_tordarroch_armorsmith | Clan Tordarroch Armorsmith |
@@ -239,13 +240,16 @@ Counts reflect linked definitions using each label. A partial label may have a w
 | sk_birna_bran | sk_birna_bran | Birna Bran |
 | sk_kambi | sk_kambi | Kambi |
 | sk_hjalmar | sk_hjalmar | Hjalmar |
+| sk_ermion | sk_ermion | Ermion |
 | sk_clan_brokvar_archer | sk_clan_brokvar_archer | Clan Brokvar Archer |
 | sk_clan_dimun_pirate | sk_clan_dimun_pirate | Clan Dimun Pirate |
 | sk_light_longship | sk_light_longship | Light Longship |
+| sk_young_berserker | sk_young_berserker | Young Berserker |
 | sk_war_longship | sk_war_longship | War Longship |
 | sk_holger_blackhand | sk_holger_blackhand | Holger Blackhand |
 | sk_draig_bon_dhu | sk_draig_bon_dhu | Draig Bon-Dhu |
 | sk_olaf | sk_olaf | Olaf |
+| sk_mardroeme | sk_mardroeme | Mardroeme |
 | neu_cirilla_fiona_elen_riannon | neu_cirilla_fiona_elen_riannon | Cirilla Fiona Elen Riannon |
 | neu_geralt_of_rivia | neu_geralt_of_rivia | Geralt of Rivia |
 | neu_triss_merigold | neu_triss_merigold | Triss Merigold |
@@ -268,17 +272,11 @@ Counts reflect linked definitions using each label. A partial label may have a w
 | fog | neu_impenetrable_fog | Impenetrable Fog |
 | rain | neu_torrential_rain | Torrential Rain |
 | clear | neu_clear_weather | Clear Weather |
+| neu_skellige_storm | neu_skellige_storm | Skellige Storm |
 
-## Outside deck and leader selection
+## Runtime tokens
 
-Hemdall and Bovine Defense Force work as runtime summons only. The seven other entries are unimplemented.
-
-- sk_berserker / Berserker (Berserker)
-- sk_ermion / Ermion (Hero + Mardroeme)
-- sk_young_berserker / Young Berserker (Berserker)
-- sk_mardroeme / Mardroeme (Mardroeme)
-- sk_transformed_vildkaarl / Transformed Vildkaarl (Morale Boost + Transformed Token)
-- sk_hemdall / Hemdall (Hero + Summoned Token)
-- sk_transformed_young_vildkaarl / Transformed Young Vildkaarl (Tight Bond + Transformed Token)
-- neu_skellige_storm / Skellige Storm (Weather: Skellige Storm)
-- neu_bovine_defense_force / Bovine Defense Force (Summoned Token)
+- sk_transformed_vildkaarl / Transformed Vildkaarl / transformation only
+- sk_hemdall / Hemdall / summon only
+- sk_transformed_young_vildkaarl / Transformed Young Vildkaarl / transformation only
+- neu_bovine_defense_force / Bovine Defense Force / summon only
