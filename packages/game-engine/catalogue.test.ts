@@ -17,8 +17,8 @@ test("workbook references are unique, inert and separate from playable definitio
   expect(byId.size).toBe(185);
   expect(byId.has("TOTALS")).toBe(false);
   expect(records.every((r) => !r.available)).toBe(true);
-  expect(records.filter((r) => r.playableId)).toHaveLength(84);
-  expect(availableCards()).toHaveLength(62);
+  expect(records.filter((r) => r.playableId)).toHaveLength(176);
+  expect(availableCards()).toHaveLength(154);
   for (const item of [...availableCards(), ...leaders]) {
     const reference = byId.get(item.referenceId);
     expect(reference).toMatchObject({
@@ -89,7 +89,7 @@ test("legacy IDs keep list order, copies, names and gameplay", () => {
 
 test("all live units match checked workbook fields and preserve stable groups", () => {
   const units = availableCards().filter((c) => c.type === "unit");
-  expect(units).toHaveLength(55);
+  expect(units).toHaveLength(147);
   for (const c of units) {
     const r = records.find((x) => x.playableId === c.id)!;
     if (c.id !== c.referenceId) {
@@ -104,7 +104,9 @@ test("all live units match checked workbook fields and preserve stable groups", 
         : [r.Combat_Row === "Close Combat" ? "Melee" : r.Combat_Row],
     );
     expect(c.abilities).toEqual(
-      ["None", "Hero"].includes(r.Primary_Ability) ? [] : [r.Primary_Ability],
+      [r.Primary_Ability, ...r.Secondary_Ability.split(" + ")].filter(
+        (a) => !["None", "Hero", "-"].includes(a),
+      ),
     );
     if (c.abilities.includes("Muster"))
       expect(c.musterGroup).toBe(r.Group_Or_Link);

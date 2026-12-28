@@ -557,9 +557,10 @@ function Game({
                 (Object.values(weatherNames).includes(preview.card.special)
                   ? " · Both sides use base 1 except Heroes."
                   : "")
-              : preview.card.hero
-                ? "Immune to ordinary effects. Keeps printed strength."
-                : preview.card.abilities
+              : (preview.card.hero
+                  ? "Immune to ordinary effects. Keeps printed strength. "
+                  : "") +
+                  preview.card.abilities
                     .map(
                       (a) =>
                         ({
@@ -567,6 +568,23 @@ function Game({
                           Medic: you.randomMedic
                             ? "Medic / Random revival on both sides."
                             : "Medic · Choose a full revival sequence if available. Each revived unit acts immediately, including another Medic.",
+                          "Muster (Shield Maidens)":
+                            "Call all Shield Maidens from hand and deck.",
+                          "Row Scorch (Close)":
+                            "At 10+ opposing Close Combat points, destroy the strongest non-Hero units there.",
+                          "Row Scorch (Ranged)":
+                            "At 10+ opposing Ranged points, destroy the strongest non-Hero units there.",
+                          "Row Scorch (Siege)":
+                            "At 10+ opposing Siege points, destroy the strongest non-Hero units there.",
+                          "Global Scorch":
+                            "Destroy all strongest non-Hero units on both sides, including this unit if tied.",
+                          "Commander's Horn":
+                            "Double other non-Hero units here. Horn effects do not stack.",
+                          "Summon Avenger":
+                            "When destroyed or cleared between rounds, summon " +
+                            (preview.card.id === "sk_kambi"
+                              ? "Hemdall (11)."
+                              : "Bovine Defense Force (8)."),
                           Muster:
                             "Muster · Summon matching units from hand and deck once, then shuffle. Discarded copies stay put.",
                           Agile: "Agile · Choose one of the listed rows.",
@@ -577,7 +595,7 @@ function Game({
                         })[a],
                     )
                     .join(" ") ||
-                  "Standard unit. Adds its strength to its row."}
+                "Standard unit. Adds its strength to its row."}
           </p>
           {preview.index !== undefined &&
             preview.card.id === you.hand[preview.index]?.id &&

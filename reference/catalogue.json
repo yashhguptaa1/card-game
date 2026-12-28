@@ -143,7 +143,7 @@
     "Character_Art_Description": "King Esterad Thyssen of Kovir in ornate gold-trimmed royal robes.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Esterad_Thyssen_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "nr_esterad_thyssen",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -168,7 +168,7 @@
     "Character_Art_Description": "Constable John Natalis in heavy Temerian war armor.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/John_Natalis_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "nr_john_natalis",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -220,7 +220,7 @@
     "Character_Art_Description": "Prince Stennis of Aedirn in royal gilded breastplate.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Prince_Stennis_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "nr_prince_stennis",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -245,7 +245,7 @@
     "Character_Art_Description": "Knight of the Order of the Flaming Rose in white and red armor.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Siegfried_of_Denesle_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "nr_siegfried_of_denesle",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -297,7 +297,7 @@
     "Character_Art_Description": "Temerian special forces commando in blue-striped gambeson.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Blue_Stripes_Commando_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "nr_blue_stripes_commando",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -322,7 +322,7 @@
     "Character_Art_Description": "Redanian spymaster Dijkstra in dark embroidered coat.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Sigismund_Dijkstra_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "nr_sigismund_dijkstra",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -374,7 +374,7 @@
     "Character_Art_Description": "Ragged peasant conscripts armed with pitchforks and spears.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Poor_Fucking_Infantry_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "nr_poor_fucking_infantry",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -399,7 +399,7 @@
     "Character_Art_Description": "Redanian halberdier in crimson tunic and kettle helmet.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Redanian_Foot_Soldier_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "nr_redanian_foot_soldier",
     "available": false,
     "collectibleCopies": 2,
     "verification": {
@@ -424,7 +424,7 @@
     "Character_Art_Description": "Sorceress Philippa Eilhart wearing a blindfold with arcane magic.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Philippa_Eilhart_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "nr_philippa_eilhart",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -476,7 +476,7 @@
     "Character_Art_Description": "Rugged dragon-hunting mercenary aiming a heavy crossbow.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Crinfrid_Reavers_Dragon_Hunter_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "nr_crinfrid_reavers_dragon_hunter",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -501,7 +501,7 @@
     "Character_Art_Description": "Blonde sorceress Keira Metz casting a luminous spell.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Keira_Metz_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "nr_keira_metz",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -526,7 +526,7 @@
     "Character_Art_Description": "Kovirian sorceress Síle in dark feathered gown conjuring magic.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/S%C3%ADle_de_Tansarville_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "nr_sile_de_tansarville",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -551,7 +551,7 @@
     "Character_Art_Description": "Kaedweni sorceress Sabrina summoning flames.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Sabrina_Glevissig_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "nr_sabrina_glevissig",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -576,7 +576,7 @@
     "Character_Art_Description": "Dwarven veteran Sheldon Skaggs holding a spear and shield.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Sheldon_Skaggs_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "nr_sheldon_skaggs",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -655,7 +655,7 @@
     "Character_Art_Description": "Armored wheeled wooden siege tower rolling toward castle walls.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Siege_Tower_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "nr_siege_tower",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -938,7 +938,7 @@
     "Character_Art_Description": "Field Marshal Menno Coehoorn in gilded black Nilfgaardian plate.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Menno_Coehoorn_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "ng_menno_coehoorn",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -988,7 +988,7 @@
     "Character_Art_Description": "Nilfgaardian ambassador Shilard in aristocratic black velvet.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Shilard_Fitz-Oesterlen_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "ng_shilard_fitz_oesterlen",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1013,7 +1013,7 @@
     "Character_Art_Description": "Black knight Cahir wearing his iconic winged helmet.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Cahir_Mawr_Dyffryn_aep_Ceallach_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "ng_cahir_mawr_dyffryn_aep_ceallach",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1063,7 +1063,7 @@
     "Character_Art_Description": "Nilfgaardian knight Rainfarn of Attre with broadsword.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Rainfarn_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "ng_rainfarn",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1088,7 +1088,7 @@
     "Character_Art_Description": "Head of Nilfgaardian military intelligence with keen eyes.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vattier_de_Rideaux_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "ng_vattier_de_rideaux",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1138,7 +1138,7 @@
     "Character_Art_Description": "Veteran Nilfgaardian commander in black cuirass.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Morteisen_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "ng_morteisen",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1188,7 +1188,7 @@
     "Character_Art_Description": "Nilfgaardian officer Vreemde in feathered black helm.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vreemde_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "ng_vreemde",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1288,7 +1288,7 @@
     "Character_Art_Description": "Green-eyed Nilfgaardian sorceress Fringilla Vigo casting magic.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Fringilla_Vigo_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "ng_fringilla_vigo",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1313,7 +1313,7 @@
     "Character_Art_Description": "Imperial captain Renuald inspecting battlefield lines.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Renuald_aep_Matsen_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "ng_renuald_aep_matsen",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1338,7 +1338,7 @@
     "Character_Art_Description": "Young Nilfgaardian mage Cynthia holding a glowing artifact.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Cynthia_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "ng_cynthia",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1363,7 +1363,7 @@
     "Character_Art_Description": "Imperial battle mage Vanhemar unleashing fire magic.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vanhemar_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "ng_vanhemar",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1388,7 +1388,7 @@
     "Character_Art_Description": "Nilfgaardian officer Puttkammer pointing forward.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Puttkammer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "ng_puttkammer",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1413,7 +1413,7 @@
     "Character_Art_Description": "Nilfgaardian court mage Albrich in dark robes.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Albrich_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "ng_albrich",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1438,7 +1438,7 @@
     "Character_Art_Description": "Imperial magistrate Sweers holding a scroll.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Sweers_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "ng_sweers",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1563,7 +1563,7 @@
     "Character_Art_Description": "Compact Zerrikanian scorpion launcher firing incendiary bolts.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Zerrikanian_Fire_Scorpion_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "ng_zerrikanian_fire_scorpion",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1588,7 +1588,7 @@
     "Character_Art_Description": "Grim siege mangonel hurling diseased carcasses over walls.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Rotten_Mangonel_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "ng_rotten_mangonel",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1613,7 +1613,7 @@
     "Character_Art_Description": "Nilfgaardian support technician repairing war equipment.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Siege_Technician_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "ng_siege_technician",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1763,7 +1763,7 @@
     "Character_Art_Description": "Scarred elven commander Isengrim ('Iron Wolf') drawing his blade.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Isengrim_Faoiltiarna_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "st_isengrim_faoiltiarna",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -1963,7 +1963,7 @@
     "Character_Art_Description": "Golden dragon Saesenthessis (Saskia) soaring in fiery majesty.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Saesenthessis_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "st_saesenthessis",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2013,7 +2013,7 @@
     "Character_Art_Description": "Elven sharpshooter from the Valley of Flowers.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Dol_Blathanna_Archer_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "st_dol_blathanna_archer",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2038,7 +2038,7 @@
     "Character_Art_Description": "Young elven scout of the Vrihedd Brigade with shortbow.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vrihedd_Brigade_Recruit_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "st_vrihedd_brigade_recruit",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2063,7 +2063,7 @@
     "Character_Art_Description": "Swift woodland elf loosing arrows from cover.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Elven_Skirmisher_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "st_elven_skirmisher",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -2088,7 +2088,7 @@
     "Character_Art_Description": "Elven fighter Toruviel in dark green cloak with bow.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Toruviel_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "st_toruviel",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2113,7 +2113,7 @@
     "Character_Art_Description": "Elven ambush archer hiding among autumn leaves.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Riordain_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "st_riordain",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2163,7 +2163,7 @@
     "Character_Art_Description": "Half-elf assassin Schirrú engulfed in flames.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Schirr%C3%BA_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "st_schirru",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2188,7 +2188,7 @@
     "Character_Art_Description": "Dwarven commander Barclay Els rallying Mahakaman volunteers.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Barclay_Els_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
-    "playableId": null,
+    "playableId": "st_barclay_els",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2238,7 +2238,7 @@
     "Character_Art_Description": "Former elven king Filavandrel in silver-embroidered tunic.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Filavandrel_a%C3%A9n_Fidh%C3%A1il_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
-    "playableId": null,
+    "playableId": "st_filavandrel_aen_fidhail",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2263,7 +2263,7 @@
     "Character_Art_Description": "Scoia'tael commander Yaevinn in green coat holding blade.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Yaevinn_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
-    "playableId": null,
+    "playableId": "st_yaevinn",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2288,7 +2288,7 @@
     "Character_Art_Description": "Seasoned Vrihedd officer in scarred elven leather armor.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vrihedd_Brigade_Veteran_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
-    "playableId": null,
+    "playableId": "st_vrihedd_brigade_veteran",
     "available": false,
     "collectibleCopies": 2,
     "verification": {
@@ -2313,7 +2313,7 @@
     "Character_Art_Description": "Iorveth's lieutenant Ciaran armed for guerrilla ambush.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Ciaran_aep_Easnillien_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
-    "playableId": null,
+    "playableId": "st_ciaran_aep_easnillien",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2465,7 +2465,7 @@
     "Character_Art_Description": "Towering spectral warlord Draug clad in charred cursed armor.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Draug_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_draug",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2517,7 +2517,7 @@
     "Character_Art_Description": "Grotesque Crone of Crookback Bog wearing a woven wicker basket.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Crone%3A_Brewess_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_crone_brewess",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2542,7 +2542,7 @@
     "Character_Art_Description": "Tapestry-weaving Crone with crimson scarf and hive eye.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Crone%3A_Weavess_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_crone_weavess",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2567,7 +2567,7 @@
     "Character_Art_Description": "Eerie Crone adorned with severed ears listening through the bog.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Crone%3A_Whispess_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_crone_whispess",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2619,7 +2619,7 @@
     "Character_Art_Description": "Winged draconid with razor-sharp forked tail.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Forktail_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_forktail",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2644,7 +2644,7 @@
     "Character_Art_Description": "Giant mantis-like magical construct stalking prey.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Frightener_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_frightener",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2669,7 +2669,7 @@
     "Character_Art_Description": "Fierce royal griffin swooping down with talons bared.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Griffin_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_griffin",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2694,7 +2694,7 @@
     "Character_Art_Description": "Floating pestilent wraith surrounded by rats and green miasma.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Plague_Maiden_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_plague_maiden",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2719,7 +2719,7 @@
     "Character_Art_Description": "Bat-like higher vampire Katakan crouched in shadow.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vampire%3A_Katakan_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_vampire_katakan",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2825,7 +2825,7 @@
     "Character_Art_Description": "Pale, dark-haired vampire maiden Bruxa with blood-stained fangs.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vampire%3A_Bruxa_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_vampire_bruxa",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2850,7 +2850,7 @@
     "Character_Art_Description": "Feral crimson-skinned vampire beast Ekimmara.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vampire%3A_Ekimmara_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_vampire_ekimmara",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2875,7 +2875,7 @@
     "Character_Art_Description": "Hulking winged lesser vampire Fleder shrieking.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vampire%3A_Fleder_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_vampire_fleder",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2900,7 +2900,7 @@
     "Character_Art_Description": "Grotesque bat-faced vampire Garkain stalking ruins.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Vampire%3A_Garkain_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_vampire_garkain",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2925,7 +2925,7 @@
     "Character_Art_Description": "Gaunt, glowing swamp monster emerging from thick fog.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Foglet_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_foglet",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -2950,7 +2950,7 @@
     "Character_Art_Description": "Small subterranean monster lunging in a pack.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Nekker_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_nekker",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -2975,7 +2975,7 @@
     "Character_Art_Description": "Ravenous corpse-eating necrophage prowling battlefields.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Ghoul_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "mo_ghoul",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -3000,7 +3000,7 @@
     "Character_Art_Description": "Ancient deer-skulled forest spirit surrounded by crows and roots.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Leshen_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "mo_leshen",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3025,7 +3025,7 @@
     "Character_Art_Description": "Colossal cursed Toad Prince spitting venom in Oxenfurt sewers.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Toad_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "mo_toad",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3077,7 +3077,7 @@
     "Character_Art_Description": "Feathered reptilian beast with sharp beak and talons.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Cockatrice_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "mo_cockatrice",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3102,7 +3102,7 @@
     "Character_Art_Description": "Chitinous forest insectoid rearing its venomous stinger.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Endrega_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "mo_endrega",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3127,7 +3127,7 @@
     "Character_Art_Description": "Animated stone gargoyle crouching atop ruined pillars.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Gargoyle_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "mo_gargoyle",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3179,7 +3179,7 @@
     "Character_Art_Description": "Armored giant Arachas Behemoth crushing boulders.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Arachas_Behemoth_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "mo_arachas_behemoth",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3231,7 +3231,7 @@
     "Character_Art_Description": "Blazing magma elemental radiating intense flames.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Fire_Elemental_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "mo_fire_elemental",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3283,7 +3283,7 @@
     "Character_Art_Description": "Colossal tentacled river monster towering above water.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Kayran_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
-    "playableId": null,
+    "playableId": "mo_kayran",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3308,7 +3308,7 @@
     "Character_Art_Description": "Dream-eating winged harpy with pale plumage.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Celaeno_Harpy_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
-    "playableId": null,
+    "playableId": "mo_celaeno_harpy",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3410,7 +3410,7 @@
     "Character_Art_Description": "Cerys an Craite wielding sword and Skellige round shield.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Cerys_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_cerys",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3635,7 +3635,7 @@
     "Character_Art_Description": "Young Tuirseach heir Svanrige in Skellige chainmail.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Svanrige_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_svanrige",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3660,7 +3660,7 @@
     "Character_Art_Description": "Haunted Jarl Udalryk of Spikeroog with shadowed gaze.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Udalryk_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_udalryk",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3685,7 +3685,7 @@
     "Character_Art_Description": "Scheming Queen Birna Bran in dark Skellige furs.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Birna_Bran_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_birna_bran",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3710,7 +3710,7 @@
     "Character_Art_Description": "Mythical golden Skellige rooster Kambi crowing.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Kambi_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_kambi",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3810,7 +3810,7 @@
     "Character_Art_Description": "Raiding pirate of Clan Dimun firing from a longship deck.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Clan_Dimun_Pirate_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "sk_clan_dimun_pirate",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3910,7 +3910,7 @@
     "Character_Art_Description": "Grizzled Skellige jarl Holger Blackhand standing on a deck.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Holger_Blackhand_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "sk_holger_blackhand",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3935,7 +3935,7 @@
     "Character_Art_Description": "Skellige court skald blowing a great war horn.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Draig_Bon-Dhu_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "sk_draig_bon_dhu",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3960,7 +3960,7 @@
     "Character_Art_Description": "Enormous white Skellige bear champion Olaf roaring.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Olaf_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
-    "playableId": null,
+    "playableId": "sk_olaf",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -4085,7 +4085,7 @@
     "Character_Art_Description": "Ashen-haired witcheress Ciri lunging with sword Zireael.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Cirilla_Fiona_Elen_Riannon_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "neu_cirilla_fiona_elen_riannon",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -4110,7 +4110,7 @@
     "Character_Art_Description": "White-haired witcher Geralt drawing silver blade in combat.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Geralt_of_Rivia_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "neu_geralt_of_rivia",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -4135,7 +4135,7 @@
     "Character_Art_Description": "Red-haired sorceress Triss Merigold channeling fireballs.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Triss_Merigold_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "neu_triss_merigold",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -4160,7 +4160,7 @@
     "Character_Art_Description": "Golden dragon Borch Three Jackdaws exhaling blazing fire.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Villentretenmerth_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "neu_villentretenmerth",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -4212,7 +4212,7 @@
     "Character_Art_Description": "Gentlemanly higher vampire Regis in dark scholar's coat.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Emiel_Regis_Rohellec_Terzieff_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "neu_emiel_regis_rohellec_terzieff",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -4264,7 +4264,7 @@
     "Character_Art_Description": "Geralt's trusty brown mare Roach standing on a cottage roof.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Roach_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "neu_roach",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -4289,7 +4289,7 @@
     "Character_Art_Description": "Flamboyant bard Dandelion strumming his lute in plumed hat.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Dandelion_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "neu_dandelion",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -4314,7 +4314,7 @@
     "Character_Art_Description": "Masked Aen Elle sage Avallac'h in white cloak.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Mysterious_Elf_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "neu_mysterious_elf",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -4339,7 +4339,7 @@
     "Character_Art_Description": "Raven-haired sorceress Yennefer in black and white casting lightning.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Yennefer_of_Vengerberg_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "neu_yennefer_of_vengerberg",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -4364,7 +4364,7 @@
     "Character_Art_Description": "Shadowy demonic manifestations of Master Mirror in mist.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Gaunter_O%27Dimm%3A_Darkness_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "neu_gaunter_odimm_darkness",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -4389,7 +4389,7 @@
     "Character_Art_Description": "Peaceful spotted farm cow grazing in a sunlit field.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Cow_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "neu_cow",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -4414,7 +4414,7 @@
     "Character_Art_Description": "Unassuming merchant Gaunter O'Dimm smiling enigmatically.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Gaunter_O%27Dimm_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Sovereign",
-    "playableId": null,
+    "playableId": "neu_gaunter_odimm",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -4439,7 +4439,7 @@
     "Character_Art_Description": "Immortal nobleman Olgierd holding a curved Redanian saber.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Olgierd_von_Everec_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard / Arcana",
-    "playableId": null,
+    "playableId": "neu_olgierd_von_everec",
     "available": false,
     "collectibleCopies": 1,
     "verification": {

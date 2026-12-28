@@ -29,7 +29,7 @@ const tags = (card: Card): string[] =>
   card.special
     ? [card.special]
     : card.hero
-      ? ["Hero"]
+      ? ["Hero", ...card.abilities]
       : card.abilities.length
         ? card.abilities
         : ["Standard"];

@@ -334,5 +334,373 @@
   "sk_crach_an_craite": {
     "name": "Crach an Craite",
     "referenceId": "sk_crach_an_craite"
+  },
+  "nr_esterad_thyssen": {
+    "referenceId": "nr_esterad_thyssen",
+    "name": "Esterad Thyssen"
+  },
+  "nr_john_natalis": {
+    "referenceId": "nr_john_natalis",
+    "name": "John Natalis"
+  },
+  "nr_prince_stennis": {
+    "referenceId": "nr_prince_stennis",
+    "name": "Prince Stennis"
+  },
+  "nr_siegfried_of_denesle": {
+    "referenceId": "nr_siegfried_of_denesle",
+    "name": "Siegfried of Denesle"
+  },
+  "nr_blue_stripes_commando": {
+    "referenceId": "nr_blue_stripes_commando",
+    "name": "Blue Stripes Commando"
+  },
+  "nr_sigismund_dijkstra": {
+    "referenceId": "nr_sigismund_dijkstra",
+    "name": "Sigismund Dijkstra"
+  },
+  "nr_poor_fucking_infantry": {
+    "referenceId": "nr_poor_fucking_infantry",
+    "name": "Poor Fucking Infantry"
+  },
+  "nr_redanian_foot_soldier": {
+    "referenceId": "nr_redanian_foot_soldier",
+    "name": "Redanian Foot Soldier"
+  },
+  "nr_philippa_eilhart": {
+    "referenceId": "nr_philippa_eilhart",
+    "name": "Philippa Eilhart"
+  },
+  "nr_crinfrid_reavers_dragon_hunter": {
+    "referenceId": "nr_crinfrid_reavers_dragon_hunter",
+    "name": "Crinfrid Reavers Dragon Hunter"
+  },
+  "nr_keira_metz": {
+    "referenceId": "nr_keira_metz",
+    "name": "Keira Metz"
+  },
+  "nr_sile_de_tansarville": {
+    "referenceId": "nr_sile_de_tansarville",
+    "name": "Síle de Tansarville"
+  },
+  "nr_sabrina_glevissig": {
+    "referenceId": "nr_sabrina_glevissig",
+    "name": "Sabrina Glevissig"
+  },
+  "nr_sheldon_skaggs": {
+    "referenceId": "nr_sheldon_skaggs",
+    "name": "Sheldon Skaggs"
+  },
+  "nr_siege_tower": {
+    "referenceId": "nr_siege_tower",
+    "name": "Siege Tower"
+  },
+  "ng_menno_coehoorn": {
+    "referenceId": "ng_menno_coehoorn",
+    "name": "Menno Coehoorn"
+  },
+  "ng_shilard_fitz_oesterlen": {
+    "referenceId": "ng_shilard_fitz_oesterlen",
+    "name": "Shilard Fitz-Oesterlen"
+  },
+  "ng_cahir_mawr_dyffryn_aep_ceallach": {
+    "referenceId": "ng_cahir_mawr_dyffryn_aep_ceallach",
+    "name": "Cahir Mawr Dyffryn aep Ceallach"
+  },
+  "ng_rainfarn": {
+    "referenceId": "ng_rainfarn",
+    "name": "Rainfarn"
+  },
+  "ng_vattier_de_rideaux": {
+    "referenceId": "ng_vattier_de_rideaux",
+    "name": "Vattier de Rideaux"
+  },
+  "ng_morteisen": {
+    "referenceId": "ng_morteisen",
+    "name": "Morteisen"
+  },
+  "ng_vreemde": {
+    "referenceId": "ng_vreemde",
+    "name": "Vreemde"
+  },
+  "ng_fringilla_vigo": {
+    "referenceId": "ng_fringilla_vigo",
+    "name": "Fringilla Vigo"
+  },
+  "ng_renuald_aep_matsen": {
+    "referenceId": "ng_renuald_aep_matsen",
+    "name": "Renuald aep Matsen"
+  },
+  "ng_cynthia": {
+    "referenceId": "ng_cynthia",
+    "name": "Cynthia"
+  },
+  "ng_vanhemar": {
+    "referenceId": "ng_vanhemar",
+    "name": "Vanhemar"
+  },
+  "ng_puttkammer": {
+    "referenceId": "ng_puttkammer",
+    "name": "Puttkammer"
+  },
+  "ng_albrich": {
+    "referenceId": "ng_albrich",
+    "name": "Albrich"
+  },
+  "ng_sweers": {
+    "referenceId": "ng_sweers",
+    "name": "Sweers"
+  },
+  "ng_zerrikanian_fire_scorpion": {
+    "referenceId": "ng_zerrikanian_fire_scorpion",
+    "name": "Zerrikanian Fire Scorpion"
+  },
+  "ng_rotten_mangonel": {
+    "referenceId": "ng_rotten_mangonel",
+    "name": "Rotten Mangonel"
+  },
+  "ng_siege_technician": {
+    "referenceId": "ng_siege_technician",
+    "name": "Siege Technician"
+  },
+  "st_isengrim_faoiltiarna": {
+    "referenceId": "st_isengrim_faoiltiarna",
+    "name": "Isengrim Faoiltiarna"
+  },
+  "st_saesenthessis": {
+    "referenceId": "st_saesenthessis",
+    "name": "Saesenthessis"
+  },
+  "st_dol_blathanna_archer": {
+    "referenceId": "st_dol_blathanna_archer",
+    "name": "Dol Blathanna Archer"
+  },
+  "st_vrihedd_brigade_recruit": {
+    "referenceId": "st_vrihedd_brigade_recruit",
+    "name": "Vrihedd Brigade Recruit"
+  },
+  "st_elven_skirmisher": {
+    "referenceId": "st_elven_skirmisher",
+    "name": "Elven Skirmisher"
+  },
+  "st_toruviel": {
+    "referenceId": "st_toruviel",
+    "name": "Toruviel"
+  },
+  "st_riordain": {
+    "referenceId": "st_riordain",
+    "name": "Riordain"
+  },
+  "st_schirru": {
+    "referenceId": "st_schirru",
+    "name": "Schirrú"
+  },
+  "st_barclay_els": {
+    "referenceId": "st_barclay_els",
+    "name": "Barclay Els"
+  },
+  "st_filavandrel_aen_fidhail": {
+    "referenceId": "st_filavandrel_aen_fidhail",
+    "name": "Filavandrel aén Fidháil"
+  },
+  "st_yaevinn": {
+    "referenceId": "st_yaevinn",
+    "name": "Yaevinn"
+  },
+  "st_vrihedd_brigade_veteran": {
+    "referenceId": "st_vrihedd_brigade_veteran",
+    "name": "Vrihedd Brigade Veteran"
+  },
+  "st_ciaran_aep_easnillien": {
+    "referenceId": "st_ciaran_aep_easnillien",
+    "name": "Ciaran aep Easnillien"
+  },
+  "mo_draug": {
+    "referenceId": "mo_draug",
+    "name": "Draug"
+  },
+  "mo_crone_brewess": {
+    "referenceId": "mo_crone_brewess",
+    "name": "Crone: Brewess"
+  },
+  "mo_crone_weavess": {
+    "referenceId": "mo_crone_weavess",
+    "name": "Crone: Weavess"
+  },
+  "mo_crone_whispess": {
+    "referenceId": "mo_crone_whispess",
+    "name": "Crone: Whispess"
+  },
+  "mo_forktail": {
+    "referenceId": "mo_forktail",
+    "name": "Forktail"
+  },
+  "mo_frightener": {
+    "referenceId": "mo_frightener",
+    "name": "Frightener"
+  },
+  "mo_griffin": {
+    "referenceId": "mo_griffin",
+    "name": "Griffin"
+  },
+  "mo_plague_maiden": {
+    "referenceId": "mo_plague_maiden",
+    "name": "Plague Maiden"
+  },
+  "mo_vampire_katakan": {
+    "referenceId": "mo_vampire_katakan",
+    "name": "Vampire: Katakan"
+  },
+  "mo_vampire_bruxa": {
+    "referenceId": "mo_vampire_bruxa",
+    "name": "Vampire: Bruxa"
+  },
+  "mo_vampire_ekimmara": {
+    "referenceId": "mo_vampire_ekimmara",
+    "name": "Vampire: Ekimmara"
+  },
+  "mo_vampire_fleder": {
+    "referenceId": "mo_vampire_fleder",
+    "name": "Vampire: Fleder"
+  },
+  "mo_vampire_garkain": {
+    "referenceId": "mo_vampire_garkain",
+    "name": "Vampire: Garkain"
+  },
+  "mo_foglet": {
+    "referenceId": "mo_foglet",
+    "name": "Foglet"
+  },
+  "mo_nekker": {
+    "referenceId": "mo_nekker",
+    "name": "Nekker"
+  },
+  "mo_ghoul": {
+    "referenceId": "mo_ghoul",
+    "name": "Ghoul"
+  },
+  "mo_leshen": {
+    "referenceId": "mo_leshen",
+    "name": "Leshen"
+  },
+  "mo_toad": {
+    "referenceId": "mo_toad",
+    "name": "Toad"
+  },
+  "mo_cockatrice": {
+    "referenceId": "mo_cockatrice",
+    "name": "Cockatrice"
+  },
+  "mo_endrega": {
+    "referenceId": "mo_endrega",
+    "name": "Endrega"
+  },
+  "mo_gargoyle": {
+    "referenceId": "mo_gargoyle",
+    "name": "Gargoyle"
+  },
+  "mo_arachas_behemoth": {
+    "referenceId": "mo_arachas_behemoth",
+    "name": "Arachas Behemoth"
+  },
+  "mo_fire_elemental": {
+    "referenceId": "mo_fire_elemental",
+    "name": "Fire Elemental"
+  },
+  "mo_kayran": {
+    "referenceId": "mo_kayran",
+    "name": "Kayran"
+  },
+  "mo_celaeno_harpy": {
+    "referenceId": "mo_celaeno_harpy",
+    "name": "Celaeno Harpy"
+  },
+  "sk_cerys": {
+    "referenceId": "sk_cerys",
+    "name": "Cerys"
+  },
+  "sk_svanrige": {
+    "referenceId": "sk_svanrige",
+    "name": "Svanrige"
+  },
+  "sk_udalryk": {
+    "referenceId": "sk_udalryk",
+    "name": "Udalryk"
+  },
+  "sk_birna_bran": {
+    "referenceId": "sk_birna_bran",
+    "name": "Birna Bran"
+  },
+  "sk_kambi": {
+    "referenceId": "sk_kambi",
+    "name": "Kambi"
+  },
+  "sk_clan_dimun_pirate": {
+    "referenceId": "sk_clan_dimun_pirate",
+    "name": "Clan Dimun Pirate"
+  },
+  "sk_holger_blackhand": {
+    "referenceId": "sk_holger_blackhand",
+    "name": "Holger Blackhand"
+  },
+  "sk_draig_bon_dhu": {
+    "referenceId": "sk_draig_bon_dhu",
+    "name": "Draig Bon-Dhu"
+  },
+  "sk_olaf": {
+    "referenceId": "sk_olaf",
+    "name": "Olaf"
+  },
+  "neu_cirilla_fiona_elen_riannon": {
+    "referenceId": "neu_cirilla_fiona_elen_riannon",
+    "name": "Cirilla Fiona Elen Riannon"
+  },
+  "neu_geralt_of_rivia": {
+    "referenceId": "neu_geralt_of_rivia",
+    "name": "Geralt of Rivia"
+  },
+  "neu_triss_merigold": {
+    "referenceId": "neu_triss_merigold",
+    "name": "Triss Merigold"
+  },
+  "neu_villentretenmerth": {
+    "referenceId": "neu_villentretenmerth",
+    "name": "Villentretenmerth"
+  },
+  "neu_emiel_regis_rohellec_terzieff": {
+    "referenceId": "neu_emiel_regis_rohellec_terzieff",
+    "name": "Emiel Regis Rohellec Terzieff"
+  },
+  "neu_roach": {
+    "referenceId": "neu_roach",
+    "name": "Roach"
+  },
+  "neu_dandelion": {
+    "referenceId": "neu_dandelion",
+    "name": "Dandelion"
+  },
+  "neu_mysterious_elf": {
+    "referenceId": "neu_mysterious_elf",
+    "name": "Mysterious Elf"
+  },
+  "neu_yennefer_of_vengerberg": {
+    "referenceId": "neu_yennefer_of_vengerberg",
+    "name": "Yennefer of Vengerberg"
+  },
+  "neu_gaunter_odimm_darkness": {
+    "referenceId": "neu_gaunter_odimm_darkness",
+    "name": "Gaunter O'Dimm: Darkness"
+  },
+  "neu_cow": {
+    "referenceId": "neu_cow",
+    "name": "Cow"
+  },
+  "neu_gaunter_odimm": {
+    "referenceId": "neu_gaunter_odimm",
+    "name": "Gaunter O'Dimm"
+  },
+  "neu_olgierd_von_everec": {
+    "referenceId": "neu_olgierd_von_everec",
+    "name": "Olgierd von Everec"
   }
 }
