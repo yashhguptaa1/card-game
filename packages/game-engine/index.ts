@@ -400,6 +400,16 @@ export function resolve(card: Card, choice: Choice, own: Field, enemy: Field) {
   }
   return { spent, removed, returned };
 }
+function recruits(source: Card, candidate: Card) {
+  // Shield Maidens only have Tight Bond. This one-way call is independent of their group.
+  if (source.id === "sk_cerys")
+    return candidate.id === "sk_clan_drummond_shield_maiden";
+  return (
+    !!source.musterGroup &&
+    candidate.musterGroup === source.musterGroup &&
+    candidate.id !== "neu_gaunter_odimm"
+  );
+}
 export function deploy(
   card: Card,
   choice: Choice,
@@ -456,14 +466,7 @@ export function deploy(
     const names: string[] = [];
     for (const zone of [zones.hand, zones.pile]) {
       for (let j = zone.length - 1; j >= 0; j--) {
-        const candidate = zone[j];
-        if (
-          unit.id === "sk_cerys"
-            ? candidate.id !== "sk_clan_drummond_shield_maiden"
-            : candidate.musterGroup !== unit.musterGroup ||
-              candidate.id === "neu_gaunter_odimm"
-        )
-          continue;
+        if (!recruits(unit, zone[j])) continue;
         const [ally] = zone.splice(j, 1);
         own.board.push({ ...ally, row: ally.eligibleRows[0] });
         names.push(ally.name);

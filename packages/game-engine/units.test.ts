@@ -1,3 +1,4 @@
+import { loadDecks, saveDecks } from "../../apps/web/storage";
 import { test, expect } from "vitest";
 import {
   availableCards,
@@ -30,12 +31,89 @@ function play(id: string, p = field(), q = field()) {
   deploy(card, choices(card, p)[0], 0, p, q, p, 5, []);
   return p;
 }
-test("Cerys recruits bonded Maidens from both zones and Darkness cannot pull Gaunter", () => {
+const maiden = "sk_clan_drummond_shield_maiden";
+test.each([
+  [0, 0],
+  [1, 0],
+  [0, 1],
+  [1, 1],
+  [2, 1],
+])("Cerys recruits %i from hand and %i from pile", (hand, pile) => {
   const p = field();
-  p.hand = [get("sk_clan_drummond_shield_maiden")];
-  p.pile = structuredClone(p.hand);
+  const copies = Array.from({ length: 3 }, (_, i) => ({
+    ...get(maiden),
+    instanceId: "maiden-" + i,
+  }));
+  const count = hand + pile;
+  p.hand = [get("wren"), ...copies.slice(0, hand)];
+  p.pile = [get("iris"), ...copies.slice(hand, count)];
+  p.discard = copies.slice(count);
   play("sk_cerys", p);
-  expect(total(p.board, p)).toBe(26);
+  expect(p.hand.map((c) => c.id)).toEqual(["wren"]);
+  expect(p.pile.map((c) => c.id)).toEqual(["iris"]);
+  expect(p.discard).toEqual(copies.slice(count));
+  expect(
+    p.board
+      .slice(1)
+      .map((c) => c.instanceId)
+      .sort(),
+  ).toEqual(copies.slice(0, count).map((c) => c.instanceId));
+  expect(total(p.board, p)).toBe(10 + 4 * count * count);
+});
+test("Shield Maidens bond without recruiting Cerys or each other", () => {
+  const p = field();
+  p.hand = [get("sk_cerys")];
+  p.pile = [get(maiden)];
+  play(maiden, p);
+  play(maiden, p);
+  expect(total(p.board, p)).toBe(16);
+  expect(p.hand[0].id).toBe("sk_cerys");
+  expect(p.pile[0].id).toBe(maiden);
+});
+test.each(levels)(
+  "saved Skellige deck resolves CPU Cerys once on %s",
+  (level) => {
+    const cards = [...starterDeck("Skellige"), get("sk_cerys")];
+    let data = "";
+    const store = {
+      getItem: () => data,
+      setItem: (_key: string, value: string) => {
+        data = value;
+      },
+    };
+    saveDecks([{ name: "Cerys", cards }], store);
+    const saved = loadDecks(store).decks[0].cards;
+    expect(saved.map((c) => c.id)).toEqual(cards.map((c) => c.id));
+    let m = start(17, 0, [saved, saved]);
+    for (const side of [0, 1] as const)
+      m = confirmOpening(m, side, [], m.seed, 0);
+    const side = m.active,
+      p = m.players[side],
+      q = m.players[other(side)];
+    const pool = [...p.hand, ...p.pile];
+    p.hand = pool.filter((c) => c.id === "sk_cerys");
+    p.pile = pool.filter((c) => c.id !== "sk_cerys");
+    const before = structuredClone(m);
+    const move = choose(
+      side,
+      m.turn,
+      ownView(p),
+      publicField(q, q.hand.length),
+      level,
+    );
+    expect(m).toEqual(before);
+    expect(move).toMatchObject({ kind: "play", index: 0 });
+    const after = act(m, move, 1).state.players[side];
+    expect(total(after.board, after)).toBe(46);
+    expect(
+      [...after.hand, ...after.board, ...after.discard, ...after.pile]
+        .map((c) => c.instanceId)
+        .sort(),
+    ).toEqual(pool.map((c) => c.instanceId).sort());
+  },
+);
+test("Darkness cannot pull Gaunter and Arachas recruit across rows", () => {
+  const p = field();
   p.hand = [get("neu_gaunter_odimm")];
   play("neu_gaunter_odimm_darkness", p);
   expect(p.hand).toHaveLength(1);
