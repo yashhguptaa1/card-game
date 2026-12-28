@@ -515,3 +515,127 @@ test("select independent mirror leaders, inspect and cancel a tutor", async ({
     .click();
   await expect(leader).toContainText("Used");
 });
+test("all 22 leaders reach the opening screen in matching factions", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const seen = new Set<string>();
+  for (let i = 0; i < 5; i++) {
+    await page.getByLabel("Your deck").selectOption(String(i));
+    const list = await page
+      .getByLabel("Your leader")
+      .locator("option")
+      .evaluateAll((options) =>
+        options.slice(1).map((o) => ({
+          name: o.textContent!,
+          id: (o as HTMLOptionElement).value,
+        })),
+      );
+    for (const l of list) {
+      await page.getByLabel("Your deck").selectOption(String(i));
+      await page.getByLabel("CPU deck").selectOption(String(i));
+      await page.getByLabel("Your leader").selectOption(l.id);
+      await page.getByLabel("CPU leader").selectOption(l.id);
+      await page.getByText("Deal cards").click();
+      await expect(page.locator(".leaders b")).toHaveCount(2);
+      for (const slot of [0, 1])
+        await expect(page.locator(".leaders b").nth(slot)).toContainText(
+          l.name,
+        );
+      seen.add(l.id);
+      await page.getByRole("button", { name: "Setup", exact: true }).click();
+    }
+  }
+  expect(seen.size).toBe(22);
+});
+for (const [width, height, human, cpu] of [
+  [375, 812, 4, 1],
+  [768, 1024, 2, 4],
+  [1440, 900, 3, 0],
+]) {
+  test("complete match and restart on " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.addInitScript(() =>
+      Object.defineProperty(crypto, "getRandomValues", {
+        value: (a: Uint32Array) => {
+          a[0] = 17;
+          return a;
+        },
+      }),
+    );
+    await page.goto("/");
+    if (width === 375) {
+      await page.getByText("Deck builder").click();
+      await page.getByLabel("Load deck").selectOption(String(human));
+      for (const title of [
+        "Young Berserker",
+        "Ermion",
+        "Mardroeme",
+        "Skellige Storm",
+      ]) {
+        await page.getByLabel("Search").fill(title);
+        await page.getByLabel("Add " + title, { exact: true }).click();
+      }
+      await page.getByLabel("Deck name").fill("Storm audit");
+      await page.getByText("Save deck").click();
+      await expect(page.getByRole("status")).toContainText("Saved Storm audit");
+      await page.reload();
+    }
+    await page
+      .getByLabel("Your deck")
+      .selectOption(width === 375 ? "5" : String(human));
+    await page.getByLabel("CPU deck").selectOption(String(cpu));
+    await page.getByText("Deal cards").click();
+    await page.getByText("Confirm").click();
+    await expect(page.locator(".lane")).toHaveCount(6);
+    const pass = page.getByRole("button", { name: "Pass", exact: true });
+    const end = page.locator("aside h2");
+    const ready = page.locator("aside button:enabled,aside h2");
+    await expect(ready).toBeVisible({ timeout: 12000 });
+    const card = page
+      .locator("footer .card")
+      .filter({ hasNotText: /Special/ })
+      .first();
+    await card.click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: /Play to|Revive/ })
+      .first()
+      .click();
+    for (let n = 0; n < 4; n++) {
+      await expect(ready).toBeVisible({ timeout: 12000 });
+      if (await end.count()) break;
+      await pass.click();
+    }
+    await expect(end).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await page.getByText("Restart").click();
+    await expect(page.getByText("Opening hand")).toBeVisible();
+  });
+}
+test("timeout dismisses a leader picker without activation", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.addInitScript(() =>
+    Object.defineProperty(crypto, "getRandomValues", {
+      value: (a: Uint32Array) => {
+        a[0] = 17;
+        return a;
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.getByLabel("Your deck").selectOption("1");
+  await page.getByText("Deal cards").click();
+  await page.getByText("Confirm").click();
+  const leader = page.locator(".command button").first();
+  await leader.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.clock.fastForward(61000);
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+  await expect(leader).toContainText("Passed");
+});

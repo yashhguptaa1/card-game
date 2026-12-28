@@ -1,5 +1,12 @@
 # Game Gwent
 
+## Single-player audit (9.8)
+
+Run `npm ci` and `npm run dev` from the repository root. Choose a starter or save a custom list in Deck builder. To try transformations, load the Skellige starter and add Young Berserker, Ermion, Mardroeme and Skellige Storm. Select your saved list in Match setup. Storage is local to each browser origin.
+
+All 181 collectible entries are selectable. Four tokens appear only through play. See [catalogue exceptions](docs/CATALOGUE.md) and [provisional rules](docs/RULES_AUDIT.md). For the paired CPU benchmark run `npx vitest run packages/game-engine/audit.test.ts --disableConsoleIntercept`. The browser suite uses Microsoft Edge.
+
+
 Local single-player card game. Use Node 24 LTS and npm. This checkout was verified with Node 26.13.1 and npm 12.2.3.
 
 From the repository root run `npm ci` and then `npm run dev`. Open the URL Vite prints, normally http://localhost:5173. In Windows PowerShell use npm.cmd if script execution is disabled.

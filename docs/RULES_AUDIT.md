@@ -1,8 +1,19 @@
 # Wild Hunt reference audit
 
+## 9.8 evidence review
+
+[Prima's Wild Hunt Complete Edition guide, Berserker and Mardroeme](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types) supports transforming deployed Berserkers and applying Horn bonuses to transformed units. Three implementation choices remain provisional.
+
+1. A later Berserker, including one revived by Medic, transforms immediately under an active effect. The guide discusses the opposite play order. A recorded later deployment would settle this.
+2. Mardroeme and the Horn special share a slot. Horn bonuses can also come from a unit or coexist with Ermion. The scoring example alone cannot establish whether two specials fit. Verify by playing both specials on the same row in both orders.
+3. Decoy, Scorch and cleanup restore the original collectible identity. Prima recommends having Mardroeme ready for a revived Berserker, which supports reversion indirectly. The exact face after each exit still needs an observed hand or discard view.
+
+Earlier provisional interactions remain provisional. Automated tests establish local consistency. They cannot demonstrate exact Wild Hunt parity.
+
+
 ## 9.7B transformations and Storm
 
-The supplied master sheet defines the three Skellige units, two new deck effects and four zero-copy tokens. [Prima's Wild Hunt Complete Edition guide](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types) corroborates the two transformed strengths and abilities, Ermion?s Ranged restriction, and Storm?s two rows. The guide advises pairing a revived Berserker with Mardroeme. Its three-young example gives 24 base points. Existing Tight Bond scoring yields 72 effective points before other effects.
+The supplied master sheet defines the three Skellige units, two new deck effects and four zero-copy tokens. [Prima's Wild Hunt Complete Edition guide](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types) corroborates the two transformed strengths and abilities, Ermion's Ranged restriction, and Storm's two rows. The guide advises pairing a revived Berserker with Mardroeme. Its three-young example gives 24 base points. Existing Tight Bond scoring yields 72 effective points before other effects.
 
 Provisional interactions include applying a persistent effect to later deployments, including Medics, sharing the Horn slot with special Mardroeme, and reverting the form to the original collectible on Decoy, Scorch or round cleanup. No extra copy is created. Decoy can target transformed units but not independent Avenger summons. Storm overlaps other weather without stacking. Eredin can select Storm, while named single-weather searches retain their original restrictions.
 

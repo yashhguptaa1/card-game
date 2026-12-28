@@ -570,7 +570,7 @@ export function leaderOptions(
     legal ? [{ label }] : [];
   switch (effect.kind) {
     case "weather":
-      return pile
+      return [...new Map(pile.map((c) => [c.id, c])).values()]
         .filter((c) =>
           effect.row
             ? c.special === weatherNames[effect.row]
@@ -825,10 +825,6 @@ export function act(state: Match, a: Action, now: number) {
     p.passed = true;
     events.push(expired ? "timed out" : "passed");
   }
-  m.notices = [
-    (a.side ? "CPU" : "You") + " · " + events.join(" · "),
-    ...m.notices,
-  ].slice(0, 2);
   m.turn++;
   m.active = other(a.side);
   const [left, right] = m.players;
@@ -844,7 +840,12 @@ export function act(state: Match, a: Action, now: number) {
         !player.hand.some((card) => choices(card, player).length)
       ) {
         player.passed = true;
-        events.push("empty hand pass");
+        events.push(
+          (player === left ? "You" : "CPU") +
+            (player.hand.length
+              ? " passed (no legal play)"
+              : " passed (empty hand)"),
+        );
       }
     }
     if (!left.passed || !right.passed) {
@@ -897,5 +898,9 @@ export function act(state: Match, a: Action, now: number) {
       player.passed = false;
     }
   }
+  m.notices = [
+    (a.side ? "CPU" : "You") + " \u00b7 " + events.join(" \u00b7 "),
+    ...m.notices,
+  ].slice(0, 2);
   return { state: m, events };
 }
