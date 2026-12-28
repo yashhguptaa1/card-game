@@ -180,6 +180,8 @@ function leaderMoves(side: Side, turn: number, p: Own, q: Public) {
     (c.hero ? 3 : 0) +
     (c.abilities.includes("Spy") ? 8 : 0) +
     (c.abilities.includes("Medic") ? 5 : 0) +
+    (c.abilities.includes("Summon Avenger") ? 7 : 0) +
+    (c.musterGroup ? 4 : 0) +
     (c.special ? 3 : 0);
   const drop = p.hand
     .map((c, i) => ({ i, v: worth(c) }))
@@ -285,7 +287,7 @@ function candidates(side: Side, turn: number, p: Own, q: Public) {
       const choice = sample[i];
       const { row, target, revival } = choice;
       const a = copy(p),
-        b = { ...copy(q), discard: q.discard };
+        b = { ...copy(q), discard: [...q.discard] };
       let cost = 1,
         reuse = 0;
       if (card.special) {
@@ -310,6 +312,8 @@ function candidates(side: Side, turn: number, p: Own, q: Public) {
         };
         deploy(card, choice, side, a, b, zones, 0, []);
         cost = p.hand.length - zones.hand.length;
+        if (!final && card.abilities.includes("Summon Avenger"))
+          reuse = card.id === "sk_kambi" ? 8 : 6;
       }
       add(
         { kind: "play", index, side, turn, row, target, revival },

@@ -1,5 +1,10 @@
 # Version 1 roadmap
 
+## 9.7A unit coverage
+
+9.7A enables 92 additional collectible units. The 147 supported units and 22 leaders cover all five factions and the shared pool. Transformation work including Ermion, both Berserkers, Mardroeme and two replacement tokens stays deferred to 9.7B. Skellige Storm is still unavailable. Multiplayer remains postponed.
+
+
 The existing two-row unit prototype is a starting point. Complete each
 milestone with tests and a playable result.
 

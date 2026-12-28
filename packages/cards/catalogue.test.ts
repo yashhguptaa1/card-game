@@ -42,9 +42,9 @@ test("all references have distinct IDs, typed values and source categories", () 
   expect(factionProfiles.flatMap((f) => f.leaderIds)).toHaveLength(22);
 });
 test("legacy links are reversible and do not grant deck eligibility", () => {
-  expect(legacyToReference.size).toBe(84);
-  expect(referenceToLegacy.size).toBe(84);
-  expect(catalogue.filter((c) => c.legacyId)).toHaveLength(84);
+  expect(legacyToReference.size).toBe(176);
+  expect(referenceToLegacy.size).toBe(176);
+  expect(catalogue.filter((c) => c.legacyId)).toHaveLength(176);
   for (const c of [...availableCards(), ...leaders]) {
     expect(legacyToReference.get(c.id)).toBe(c.referenceId);
     expect(referenceToLegacy.get(c.referenceId)).toBe(c.id);
@@ -71,8 +71,8 @@ test("legacy links are reversible and do not grant deck eligibility", () => {
 });
 test("unavailable compound abilities, token links and reference searches remain visible", () => {
   const c = catalogue.find((x) => x.referenceId === "sk_cerys")!;
-  expect(c.legacyId).toBeUndefined();
-  expect(unsupported.has("Muster (Shield Maidens)")).toBe(true);
+  expect(c.legacyId).toBe("sk_cerys");
+  expect(unsupported.has("Muster (Shield Maidens)")).toBe(false);
   expect(matches(c, "shield maidens")).toBe(true);
   expect(
     matches(

@@ -1,5 +1,12 @@
 # Card abilities
 
+## 9.7A unit coverage
+
+Hero immunity does not suppress outgoing Spy, Medic, Agile, Morale or Muster effects. Cerys calls bonded Shield Maidens. Darkness calls only Darkness. Gaunter calls Darkness. Arachas and Behemoth share a group across rows. Muster uses hand and deck only.
+
+Schirru, Toad and Villentretenmerth use the enemy row threshold of 10. Clan Dimun Pirate checks both boards. Ties use one effective-strength snapshot before removals. Dandelion and Draig Bon-Dhu double other ordinary units in their row without stacking Horn multipliers. Cow and Kambi summon Bovine Defense Force and Hemdall respectively on destruction or cleanup before a continuing round.
+
+
 ## 9.6 leader selection
 
 Choose independently for each seat after choosing decks. The original five defaults remain valid. Auto-pick evaluates the CPU deck. All 22 leaders have typed effects in packages/game-engine/leaders.ts. The faction split is 5 each for Northern Realms, Monsters, Nilfgaard and Scoia'tael, and 2 for Skellige.

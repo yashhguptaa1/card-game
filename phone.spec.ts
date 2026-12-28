@@ -233,7 +233,9 @@ test("deck builder on portrait", async ({ page }) => {
   await page.getByLabel("Search").fill("Yarp");
   await page.getByLabel("Faction").selectOption("Northern Realms");
   await page.getByLabel("Rarity").selectOption("common");
-  await page.getByLabel("Row").selectOption({ label: "Close Combat" });
+  await page
+    .getByRole("combobox", { name: "Row", exact: true })
+    .selectOption({ label: "Close Combat" });
   await page.getByLabel("Ability").selectOption("Standard");
   await expect(page.locator("article")).toHaveCount(1);
   await page.locator(".entry").tap();
@@ -437,7 +439,7 @@ test("read-only collection filters unsupported cards and preserves setup", async
   await page
     .getByRole("combobox", { name: "Faction", exact: true })
     .selectOption("Skellige");
-  await page.getByLabel("Search catalogue").fill("sk_cerys");
+  await page.getByLabel("Search catalogue").fill("sk_ermion");
   await expect(count).toHaveText("1 of 185 entries");
   await page.locator(".record summary").click();
   await expect(page.locator(".record")).toContainText("Unsupported ability");

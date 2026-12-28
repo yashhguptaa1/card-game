@@ -1,5 +1,12 @@
 # Wild Hunt reference audit
 
+## 9.7A unit coverage
+
+The master sheet supplies unit fields, links and trigger descriptions. The engine reuses existing row thresholds, immunity and seeded Muster rules. Workbook consistency does not settle edge cases.
+
+Provisional decisions include counting Pirate itself for global Scorch, allowing a special Horn to double its unit counterpart, and symmetric Arachas summons. Decoy returns the source without summoning. Summoned tokens cannot be returned with Decoy and disappear on removal. Avenger summons enter Close Combat after cleanup unless the match ended. Retaining a source prevents cleanup activation. Generated tokens have independent IDs and do not count toward collectible conservation. The CPU evaluates immediate effects and estimates future Avenger value without inspecting opponent hands.
+
+
 ## 9.6 leader evidence and limits
 
 Compared the supplied workbook leader entries with [Prima's Wild Hunt Complete Edition guide](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types). The catalogue mapping lists the identities and the typed definitions record the implemented targets. Neither list assigns group summoning to a leader. Muster remains a unit trigger.

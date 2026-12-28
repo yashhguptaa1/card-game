@@ -22,6 +22,7 @@ export function ordinaryTarget(card: Card) {
   return card.type === "unit" && !card.hero;
 }
 export type Field = {
+  discard?: Card[];
   leader?: LeaderId;
   cancelled?: boolean;
   doubleSpies?: boolean;
@@ -33,10 +34,12 @@ export type Field = {
 export function strength(board: Unit[], index: number, field?: Field) {
   const unit = board[index];
   if (!ordinaryTarget(unit)) return unit.power;
+  let horn = false;
   let morale = 0,
     bonds = 0;
   board.forEach((ally, i) => {
     if (ally.row !== unit.row) return;
+    if (i !== index && ally.abilities.includes("Commander's Horn")) horn = true;
     if (i !== index && ally.abilities.includes("Morale Boost")) morale++;
     if (
       unit.bondGroup &&
@@ -53,7 +56,7 @@ export function strength(board: Unit[], index: number, field?: Field) {
   return (
     (base * Math.max(1, bonds) + morale) *
     (field?.doubleSpies && unit.abilities.includes("Spy") ? 2 : 1) *
-    (field?.horns.includes(unit.row) ? 2 : 1)
+    (horn || field?.horns.includes(unit.row) ? 2 : 1)
   );
 }
 export const total = (board: Unit[], field?: Field) =>
@@ -297,7 +300,7 @@ export function choices(
   }
   if (card.special === "Decoy")
     return field.board.flatMap((unit, target) =>
-      ordinaryTarget(unit)
+      ordinaryTarget(unit) && !token(unit)
         ? [
             {
               target,
@@ -325,6 +328,52 @@ export function choices(
 function unplace({ row, owner, ...card }: Unit) {
   return card;
 }
+// Summons have their own identities and never enter collection zones.
+function token(c: Card) {
+  return c.id === "sk_hemdall" || c.id === "neu_bovine_defense_force";
+}
+function avenge(field: Field, card: Card) {
+  if (!card.abilities.includes("Summon Avenger")) return;
+  const hero = card.id === "sk_kambi",
+    id = hero ? "sk_hemdall" : "neu_bovine_defense_force";
+  field.board.push({
+    id,
+    referenceId: id,
+    name: hero ? "Hemdall" : "Bovine Defense Force",
+    type: "unit",
+    hero,
+    power: hero ? 11 : 8,
+    abilities: [],
+    row: "Melee",
+    eligibleRows: ["Melee"],
+    limit: 0,
+    rarity: hero ? "legendary" : "rare",
+    faction: card.faction,
+    instanceId: card.instanceId + "-token-" + field.board.filter(token).length,
+  });
+}
+function destroy(field: Field, targets: Unit[], discard: Card[]) {
+  field.board = field.board.filter((c) => !targets.includes(c));
+  for (const c of targets) {
+    if (!token(c)) discard.push(unplace(c));
+    avenge(field, c);
+  }
+}
+function burnAll(own: Field, enemy: Field, spent: Card[], removed: Card[]) {
+  const fields = [own, enemy];
+  const values = fields.map((f) =>
+    f.board.map((c, i) => (ordinaryTarget(c) ? strength(f.board, i, f) : -1)),
+  );
+  const max = Math.max(-1, ...values.flat());
+  if (max >= 0)
+    fields.forEach((f, i) =>
+      destroy(
+        f,
+        f.board.filter((_, j) => values[i][j] === max),
+        i === 0 ? spent : removed,
+      ),
+    );
+}
 // Only called with an engine-validated choice or a generated CPU candidate.
 export function resolve(card: Card, choice: Choice, own: Field, enemy: Field) {
   const spent: (Card & { owner?: Side })[] = [],
@@ -333,27 +382,13 @@ export function resolve(card: Card, choice: Choice, own: Field, enemy: Field) {
   if (!card.special) own.board.push({ ...card, row: choice.row! });
   else if (card.special === "Decoy") {
     const unit = own.board[choice.target!];
-    returned = unplace(unit);
+    if (!token(unit)) returned = unplace(unit);
     own.board[choice.target!] = { ...card, row: unit.row };
   } else {
     spent.push(card);
     if (card.special === "Commander's Horn") own.horns.push(choice.row!);
     else if (card.special === "Scorch") {
-      const fields = [own, enemy];
-      const values = fields.map((f) =>
-        f.board.map((unit, i) =>
-          ordinaryTarget(unit) ? strength(f.board, i, f) : -1,
-        ),
-      );
-      const max = Math.max(-1, ...values.flat());
-      if (max >= 0)
-        fields.forEach((f, s) => {
-          f.board = f.board.filter((unit, i) => {
-            if (values[s][i] !== max) return true;
-            (s === 0 ? spent : removed).push(unplace(unit));
-            return false;
-          });
-        });
+      burnAll(own, enemy, spent, removed);
     } else
       for (const f of [own, enemy]) {
         if (card.special === "Clear Weather") f.weather = [];
@@ -364,6 +399,16 @@ export function resolve(card: Card, choice: Choice, own: Field, enemy: Field) {
       }
   }
   return { spent, removed, returned };
+}
+function recruits(source: Card, candidate: Card) {
+  // Shield Maidens only have Tight Bond. This one-way call is independent of their group.
+  if (source.id === "sk_cerys")
+    return candidate.id === "sk_clan_drummond_shield_maiden";
+  return (
+    !!source.musterGroup &&
+    candidate.musterGroup === source.musterGroup &&
+    candidate.id !== "neu_gaunter_odimm"
+  );
 }
 export function deploy(
   card: Card,
@@ -412,11 +457,16 @@ export function deploy(
       continue;
     }
     own.board.push({ ...unit, row });
+    const opposing = enemy.discard ?? [];
+    if (unit.abilities.includes("Global Scorch"))
+      burnAll(own, enemy, zones.discard, opposing);
+    if (unit.abilities.some((a) => a.startsWith("Row Scorch")))
+      destroy(enemy, scorchTargets(enemy, row), opposing);
     if (!unit.musterGroup) continue;
     const names: string[] = [];
     for (const zone of [zones.hand, zones.pile]) {
       for (let j = zone.length - 1; j >= 0; j--) {
-        if (zone[j].musterGroup !== unit.musterGroup) continue;
+        if (!recruits(unit, zone[j])) continue;
         const [ally] = zone.splice(j, 1);
         own.board.push({ ...ally, row: ally.eligibleRows[0] });
         names.push(ally.name);
@@ -548,9 +598,7 @@ export function applyLeader(
   }
   if (option.burn) {
     const targets = scorchTargets(enemy, option.burn);
-    enemy.board = enemy.board.filter((c) => !targets.includes(c));
-    if ("discard" in enemy)
-      (enemy.discard as Card[]).push(...targets.map(unplace));
+    destroy(enemy, targets, enemy.discard ?? []);
   } else if (own.leader) {
     const kind = leaders.find((l) => l.id === own.leader)?.effect.kind;
     if (kind === "clear") {
@@ -775,7 +823,8 @@ export function act(state: Match, a: Action, now: number) {
           player.board.push(unit);
           continue;
         }
-        player.discard.push(unplace(unit));
+        if (!token(unit)) player.discard.push(unplace(unit));
+        if (!finished) avenge(player, unit);
       }
     for (const player of m.players) {
       player.weather = [];
