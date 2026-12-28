@@ -35,7 +35,7 @@ const specials = [
   "Decoy",
 ] as const;
 export type Card = {
-  special?: (typeof specials)[number];
+  special?: (typeof specials)[number] | "Mardroeme" | "Skellige Storm";
   id: string;
   referenceId: string;
   name: string;
@@ -50,6 +50,8 @@ export type Card = {
   musterGroup?: string;
   bondGroup?: string;
   abilities: (
+    | "Mardroeme"
+    | "Berserker"
     | "Spy"
     | "Medic"
     | "Muster"
@@ -198,6 +200,23 @@ const catalogue = new Map(
   factions.flatMap(starterDeck).map((card) => [card.id, card]),
 );
 
+for (const [id, special, faction] of [
+  ["sk_mardroeme", "Mardroeme", "Skellige"],
+  ["neu_skellige_storm", "Skellige Storm", "Neutral"],
+] as const)
+  catalogue.set(id, {
+    id,
+    ...naming(id),
+    special,
+    faction,
+    type: "special",
+    hero: false,
+    power: 0,
+    abilities: [],
+    eligibleRows: [],
+    rarity: "rare",
+    limit: 3,
+  });
 for (const unit of additions)
   catalogue.set(unit.id, {
     ...unit,

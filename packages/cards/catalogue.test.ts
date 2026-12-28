@@ -42,9 +42,9 @@ test("all references have distinct IDs, typed values and source categories", () 
   expect(factionProfiles.flatMap((f) => f.leaderIds)).toHaveLength(22);
 });
 test("legacy links are reversible and do not grant deck eligibility", () => {
-  expect(legacyToReference.size).toBe(176);
-  expect(referenceToLegacy.size).toBe(176);
-  expect(catalogue.filter((c) => c.legacyId)).toHaveLength(176);
+  expect(legacyToReference.size).toBe(181);
+  expect(referenceToLegacy.size).toBe(181);
+  expect(catalogue.filter((c) => c.legacyId)).toHaveLength(181);
   for (const c of [...availableCards(), ...leaders]) {
     expect(legacyToReference.get(c.id)).toBe(c.referenceId);
     expect(referenceToLegacy.get(c.referenceId)).toBe(c.id);

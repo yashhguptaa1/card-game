@@ -3510,7 +3510,7 @@
     "Character_Art_Description": "Skellige cultist warrior wearing bearskin pelt.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Berserker_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Vanguard",
-    "playableId": null,
+    "playableId": "sk_berserker",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3760,7 +3760,7 @@
     "Character_Art_Description": "Druid Ermion (Mousesack) in white hooded robes with staff.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Ermion_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "sk_ermion",
     "available": false,
     "collectibleCopies": 1,
     "verification": {
@@ -3860,7 +3860,7 @@
     "Character_Art_Description": "Young bear-cult initiate preparing for transformation.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Young_Berserker_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana",
-    "playableId": null,
+    "playableId": "sk_young_berserker",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -3985,7 +3985,7 @@
     "Character_Art_Description": "Glowing hallucinogenic Mardroeme mushrooms on mossy ground.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Mardroeme_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Any Row (Special)",
-    "playableId": null,
+    "playableId": "sk_mardroeme",
     "available": false,
     "collectibleCopies": 3,
     "verification": {
@@ -4655,7 +4655,7 @@
     "Character_Art_Description": "Furious ocean tempest crashing against Skellige cliffs.",
     "Card_Image_Reference_URL": "https://witcher.fandom.com/wiki/Skellige_Storm_%28gwent_card%29",
     "Gwenime_Row_Mapping": "Arcana & Sovereign",
-    "playableId": null,
+    "playableId": "neu_skellige_storm",
     "available": false,
     "collectibleCopies": 3,
     "verification": {

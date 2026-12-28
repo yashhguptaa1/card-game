@@ -424,7 +424,7 @@ test("failed artwork keeps its layout and recovers on faction switch", async ({
   await expect(page.getByRole("dialog")).toContainText("Yarpen Zigrin");
 });
 
-test("read-only collection filters unsupported cards and preserves setup", async ({
+test("read-only collection filters playable cards and preserves setup", async ({
   page,
 }) => {
   await page.goto("/");
@@ -442,7 +442,7 @@ test("read-only collection filters unsupported cards and preserves setup", async
   await page.getByLabel("Search catalogue").fill("sk_ermion");
   await expect(count).toHaveText("1 of 185 entries");
   await page.locator(".record summary").click();
-  await expect(page.locator(".record")).toContainText("Unsupported ability");
+  await expect(page.locator(".record")).toContainText("Playable");
   await expect(page.getByRole("button", { name: /Add / })).toHaveCount(0);
   await page.getByText("Reset filters").click();
   await page

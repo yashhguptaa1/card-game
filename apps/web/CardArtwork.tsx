@@ -12,11 +12,15 @@ export function CardArtwork({
   const { referenceId, faction } = card;
   const [failed, setFailed] = useState("");
   const symbol =
-    faction === "Monsters"
-      ? "\u2666"
-      : faction === "Northern Realms"
-        ? "\u265c"
-        : "\u2726";
+    referenceId === "neu_skellige_storm"
+      ? "\u26a1"
+      : faction === "Skellige"
+        ? "\u2693"
+        : faction === "Monsters"
+          ? "\u2666"
+          : faction === "Northern Realms"
+            ? "\u265c"
+            : "\u2726";
   const src = import.meta.env.BASE_URL + "cards/" + referenceId + ".webp";
   return (
     <span

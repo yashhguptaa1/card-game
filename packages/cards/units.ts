@@ -5,6 +5,33 @@ export const additions: Omit<
   "type" | "rarity" | "name" | "referenceId"
 >[] = [
   {
+    id: "sk_ermion",
+    faction: "Skellige",
+    hero: true,
+    power: 8,
+    eligibleRows: ["Ranged"],
+    abilities: ["Mardroeme"],
+    limit: 1,
+  },
+  {
+    id: "sk_berserker",
+    faction: "Skellige",
+    hero: false,
+    power: 4,
+    eligibleRows: ["Melee"],
+    abilities: ["Berserker"],
+    limit: 1,
+  },
+  {
+    id: "sk_young_berserker",
+    faction: "Skellige",
+    hero: false,
+    power: 2,
+    eligibleRows: ["Ranged"],
+    abilities: ["Berserker"],
+    limit: 3,
+  },
+  {
     id: "nr_esterad_thyssen",
     faction: "Northern Realms",
     power: 10,

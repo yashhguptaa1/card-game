@@ -37,6 +37,7 @@ export function chooseLeader(deck: Card[]) {
           c.special &&
           [
             "Biting Frost",
+            "Skellige Storm",
             "Torrential Rain",
             "Impenetrable Fog",
             "Clear Weather",
@@ -73,6 +74,10 @@ export function mulligan(
         else if (
           card.special &&
           card.special !== "Scorch" &&
+          !(
+            card.special === "Mardroeme" &&
+            hand.some((c) => c.abilities.includes("Berserker"))
+          ) &&
           card.special !== "Commander's Horn"
         )
           priority = 5;
@@ -102,6 +107,8 @@ export function publicField(
   {
     board,
     horns,
+    mardroeme,
+    storm,
     weather,
     discard,
     faction,
@@ -118,6 +125,8 @@ export function publicField(
   return {
     board,
     horns,
+    mardroeme,
+    storm,
     weather,
     discard,
     faction,
@@ -148,6 +157,8 @@ function copy(f: Field) {
     randomMedic: f.randomMedic,
     board: [...f.board],
     horns: [...f.horns],
+    mardroeme: [...(f.mardroeme ?? [])],
+    storm: f.storm,
     weather: [...f.weather],
   };
 }
@@ -383,7 +394,15 @@ export function choose(
   if (level === "Easy") {
     if (lead >= 10) return pass;
     for (const [index, card] of p.hand.entries()) {
-      const option = choices(card, p)[0];
+      const options = choices(card, p);
+      const option =
+        card.special === "Mardroeme"
+          ? (options.find((o) =>
+              p.board.some(
+                (c) => c.row === o.row && c.abilities.includes("Berserker"),
+              ),
+            ) ?? options[0])
+          : options[0];
       if (option)
         return {
           kind: "play",

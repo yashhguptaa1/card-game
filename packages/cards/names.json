@@ -702,5 +702,25 @@
   "neu_olgierd_von_everec": {
     "referenceId": "neu_olgierd_von_everec",
     "name": "Olgierd von Everec"
+  },
+  "sk_berserker": {
+    "referenceId": "sk_berserker",
+    "name": "Berserker"
+  },
+  "sk_ermion": {
+    "referenceId": "sk_ermion",
+    "name": "Ermion"
+  },
+  "sk_young_berserker": {
+    "referenceId": "sk_young_berserker",
+    "name": "Young Berserker"
+  },
+  "sk_mardroeme": {
+    "referenceId": "sk_mardroeme",
+    "name": "Mardroeme"
+  },
+  "neu_skellige_storm": {
+    "referenceId": "neu_skellige_storm",
+    "name": "Skellige Storm"
   }
 }

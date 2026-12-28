@@ -1,5 +1,10 @@
 # Card abilities
 
+## 9.7B transformations and Storm
+
+Mardroeme occupies one free friendly row slot until cleanup. Play it before or after deploying Berserkers. Ermion is an 8-point Ranged Hero who supplies that effect without spending the slot. Close Combat Berserker becomes a 14-point Vildkaarl with Morale Boost. Young Berserkers become 8-point Ranged Vildkaarls with Tight Bond. Forms use their own artwork IDs and retain the original instance. Skellige Storm applies weather to Ranged and Siege on both sides. Existing immunity, King Bran and clearing rules apply.
+
+
 ## 9.7A unit coverage
 
 Hero immunity does not suppress outgoing Spy, Medic, Agile, Morale or Muster effects. Cerys calls bonded Shield Maidens. Darkness calls only Darkness. Gaunter calls Darkness. Arachas and Behemoth share a group across rows. Muster uses hand and deck only.

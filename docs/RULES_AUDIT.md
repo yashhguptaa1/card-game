@@ -1,5 +1,12 @@
 # Wild Hunt reference audit
 
+## 9.7B transformations and Storm
+
+The supplied master sheet defines the three Skellige units, two new deck effects and four zero-copy tokens. [Prima's Wild Hunt Complete Edition guide](https://primagames.com/eguides/the-witcher-3-wild-hunt-the-complete-edition-eguide/gwent/card-unit-and-ability-types) corroborates the two transformed strengths and abilities, Ermion?s Ranged restriction, and Storm?s two rows. The guide advises pairing a revived Berserker with Mardroeme. Its three-young example gives 24 base points. Existing Tight Bond scoring yields 72 effective points before other effects.
+
+Provisional interactions include applying a persistent effect to later deployments, including Medics, sharing the Horn slot with special Mardroeme, and reverting the form to the original collectible on Decoy, Scorch or round cleanup. No extra copy is created. Decoy can target transformed units but not independent Avenger summons. Storm overlaps other weather without stacking. Eredin can select Storm, while named single-weather searches retain their original restrictions.
+
+
 ## 9.7A unit coverage
 
 The master sheet supplies unit fields, links and trigger descriptions. The engine reuses existing row thresholds, immunity and seeded Muster rules. Workbook consistency does not settle edge cases.

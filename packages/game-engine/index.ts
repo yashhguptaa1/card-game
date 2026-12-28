@@ -17,7 +17,7 @@ import {
 } from "./leaders";
 export type Side = 0 | 1;
 export const other = (s: Side): Side => (s === 0 ? 1 : 0);
-export type Unit = Card & { row: Row; owner?: Side };
+export type Unit = Card & { row: Row; source?: Card; owner?: Side };
 export function ordinaryTarget(card: Card) {
   return card.type === "unit" && !card.hero;
 }
@@ -30,6 +30,8 @@ export type Field = {
   board: Unit[];
   weather: Row[];
   horns: Row[];
+  mardroeme?: Row[];
+  storm?: boolean;
 };
 export function strength(board: Unit[], index: number, field?: Field) {
   const unit = board[index];
@@ -315,9 +317,17 @@ export function choices(
           ]
         : [],
     );
+  if (card.special === "Mardroeme")
+    return rows
+      .filter(
+        (row) => !field.horns.includes(row) && !field.mardroeme?.includes(row),
+      )
+      .map((row) => ({ row, label: "Transform on " + rowName(row) }));
   if (card.special === "Commander's Horn")
     return rows
-      .filter((row) => !field.horns.includes(row))
+      .filter(
+        (row) => !field.horns.includes(row) && !field.mardroeme?.includes(row),
+      )
       .map((row) => ({ row, label: "Double " + rowName(row) }));
   if (card.special) return [{ label: "Play " + card.name }];
   return card.eligibleRows.map((row) => ({
@@ -325,8 +335,34 @@ export function choices(
     label: "Play to " + rowName(row),
   }));
 }
-function unplace({ row, owner, ...card }: Unit) {
-  return card;
+// Replace the face, preserving the original collectible for every zone exit.
+function transform(field: Field, row: Row) {
+  if (
+    !field.mardroeme?.includes(row) &&
+    !field.board.some((c) => c.row === row && c.abilities.includes("Mardroeme"))
+  )
+    return;
+  field.board = field.board.map((unit): Unit => {
+    if (unit.row !== row || !unit.abilities.includes("Berserker")) return unit;
+    const young = unit.id === "sk_young_berserker";
+    const id = young
+      ? "sk_transformed_young_vildkaarl"
+      : "sk_transformed_vildkaarl";
+    return {
+      ...unit,
+      source: unplace(unit),
+      id,
+      referenceId: id,
+      limit: 0,
+      name: young ? "Transformed Young Vildkaarl" : "Transformed Vildkaarl",
+      power: young ? 8 : 14,
+      abilities: young ? ["Tight Bond"] : ["Morale Boost"],
+      ...(young ? { bondGroup: "transform_young_vildkaarl" } : {}),
+    };
+  });
+}
+function unplace({ row, owner, source, ...card }: Unit) {
+  return source ?? card;
 }
 // Summons have their own identities and never enter collection zones.
 function token(c: Card) {
@@ -387,12 +423,21 @@ export function resolve(card: Card, choice: Choice, own: Field, enemy: Field) {
   } else {
     spent.push(card);
     if (card.special === "Commander's Horn") own.horns.push(choice.row!);
-    else if (card.special === "Scorch") {
+    else if (card.special === "Mardroeme") {
+      own.mardroeme = [...(own.mardroeme ?? []), choice.row!];
+      transform(own, choice.row!);
+    } else if (card.special === "Scorch") {
       burnAll(own, enemy, spent, removed);
     } else
       for (const f of [own, enemy]) {
-        if (card.special === "Clear Weather") f.weather = [];
-        else {
+        if (card.special === "Clear Weather") {
+          f.weather = [];
+          f.storm = false;
+        } else if (card.special === "Skellige Storm") {
+          f.storm = true;
+          for (const row of ["Ranged", "Siege"] as const)
+            if (!f.weather.includes(row)) f.weather.push(row);
+        } else {
           const row = rows.find((r) => weatherNames[r] === card.special)!;
           if (!f.weather.includes(row)) f.weather.push(row);
         }
@@ -457,6 +502,7 @@ export function deploy(
       continue;
     }
     own.board.push({ ...unit, row });
+    transform(own, row);
     const opposing = enemy.discard ?? [];
     if (unit.abilities.includes("Global Scorch"))
       burnAll(own, enemy, zones.discard, opposing);
@@ -528,13 +574,15 @@ export function leaderOptions(
         .filter((c) =>
           effect.row
             ? c.special === weatherNames[effect.row]
-            : c.special === "Clear Weather" ||
+            : c.special === "Skellige Storm" ||
+              c.special === "Clear Weather" ||
               (!!c.special && Object.values(weatherNames).includes(c.special)),
         )
         .map((c) => ({ weatherId: c.id, label: "Play " + c.name }))
         .sort((a, b) => a.label.localeCompare(b.label));
     case "horn":
-      return p.horns.includes(effect.row) ||
+      return p.mardroeme?.includes(effect.row) ||
+        p.horns.includes(effect.row) ||
         !p.board.some((c) => c.row === effect.row && ordinaryTarget(c))
         ? []
         : [{ row: effect.row, label: "Double " + rowName(effect.row) }];
@@ -604,6 +652,7 @@ export function applyLeader(
     if (kind === "clear") {
       own.weather = [];
       enemy.weather = [];
+      own.storm = enemy.storm = false;
     }
     if (kind === "agile") own.board = optimize(own);
   }
@@ -829,6 +878,8 @@ export function act(state: Match, a: Action, now: number) {
     for (const player of m.players) {
       player.weather = [];
       player.horns = [];
+      player.mardroeme = [];
+      player.storm = false;
     }
     if (!finished && m.history.length === 2) reviveSkellige(m);
     events.push(...m.bonuses);

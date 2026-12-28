@@ -15,7 +15,7 @@ const filters = {
   Ability: (c: Entry) => c.abilities,
   Expansion: (c: Entry) => [c.expansion],
   Status: (c: Entry) => [
-    c.legacyId ? "Playable" : "Reference only",
+    ...(c.legacyId ? ["Playable"] : []),
     c.hero ? "Hero" : "Non-Hero",
     c.collectible ? "Collectible" : "Token",
     ...(c.abilities.some((a) => unsupported.has(a))
@@ -107,7 +107,7 @@ export default function Catalogue({ back }: { back: () => void }) {
       {cards.map((c) => (
         <details key={c.referenceId} className="record">
           <summary>
-            {c.legacyId ? (
+            {c.legacyId || !c.collectible ? (
               <CardArtwork
                 card={{ referenceId: c.referenceId, faction: c.faction }}
               />
@@ -126,7 +126,9 @@ export default function Catalogue({ back }: { back: () => void }) {
                 ? "Playable"
                 : c.collectible
                   ? "Reference only"
-                  : "Token"}
+                  : c.referenceId.includes("transformed")
+                    ? "Transformation only"
+                    : "Summon only"}
             </em>
           </summary>
           <p>
