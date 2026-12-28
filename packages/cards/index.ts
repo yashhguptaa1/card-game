@@ -1,3 +1,4 @@
+import { additions } from "./units";
 import { rosters } from "./rosters";
 import bindings from "./names.json";
 export const factions = [
@@ -49,7 +50,19 @@ export type Card = {
   musterGroup?: string;
   bondGroup?: string;
   abilities: (
-    "Spy" | "Medic" | "Muster" | "Tight Bond" | "Morale Boost" | "Agile"
+    | "Spy"
+    | "Medic"
+    | "Muster"
+    | "Tight Bond"
+    | "Morale Boost"
+    | "Agile"
+    | "Row Scorch (Close)"
+    | "Row Scorch (Ranged)"
+    | "Row Scorch (Siege)"
+    | "Global Scorch"
+    | "Summon Avenger"
+    | "Commander's Horn"
+    | "Muster (Shield Maidens)"
   )[];
 };
 const unitsById: Record<
@@ -185,6 +198,13 @@ const catalogue = new Map(
   factions.flatMap(starterDeck).map((card) => [card.id, card]),
 );
 
+for (const unit of additions)
+  catalogue.set(unit.id, {
+    ...unit,
+    ...naming(unit.id),
+    type: "unit",
+    rarity: unit.hero ? "legendary" : unit.abilities.length ? "rare" : "common",
+  });
 export function availableCards(): Card[] {
   return structuredClone([...catalogue.values()]).map(
     ({ instanceId, ...card }) => card,
