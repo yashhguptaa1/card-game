@@ -17,7 +17,7 @@ test("workbook references are unique, inert and separate from playable definitio
   expect(byId.size).toBe(185);
   expect(byId.has("TOTALS")).toBe(false);
   expect(records.every((r) => !r.available)).toBe(true);
-  expect(records.filter((r) => r.playableId)).toHaveLength(67);
+  expect(records.filter((r) => r.playableId)).toHaveLength(84);
   expect(availableCards()).toHaveLength(62);
   for (const item of [...availableCards(), ...leaders]) {
     const reference = byId.get(item.referenceId);
@@ -36,7 +36,7 @@ test("workbook references are unique, inert and separate from playable definitio
     "Skellige",
   ]);
   expect(rowName("Melee")).toBe("Close Combat");
-  expect(leaders).toHaveLength(5);
+  expect(leaders).toHaveLength(22);
   expect(leaders.slice(0, 2).map((l) => l.id)).toEqual(["solenne", "cinder"]);
 });
 test("legacy IDs keep list order, copies, names and gameplay", () => {

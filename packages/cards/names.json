@@ -116,12 +116,12 @@
     "name": "Decoy"
   },
   "solenne": {
-    "referenceId": "nr_foltest_the_siegemaster",
-    "name": "Foltest: The Siegemaster"
+    "name": "Foltest: The Siegemaster",
+    "referenceId": "nr_foltest_the_siegemaster"
   },
   "cinder": {
-    "referenceId": "mo_eredin_king_of_the_wild_hunt",
-    "name": "Eredin: King of the Wild Hunt"
+    "name": "Eredin: King of the Wild Hunt",
+    "referenceId": "mo_eredin_king_of_the_wild_hunt"
   },
   "ng_letho_of_gulet": {
     "name": "Letho of Gulet",
@@ -266,5 +266,73 @@
   "sk_king_bran": {
     "name": "King Bran",
     "referenceId": "sk_king_bran"
+  },
+  "nr_foltest_king_of_temeria": {
+    "name": "Foltest: King of Temeria",
+    "referenceId": "nr_foltest_king_of_temeria"
+  },
+  "nr_foltest_lord_commander_of_the_north": {
+    "name": "Foltest: Lord Commander of the North",
+    "referenceId": "nr_foltest_lord_commander_of_the_north"
+  },
+  "nr_foltest_son_of_medell": {
+    "name": "Foltest: Son of Medell",
+    "referenceId": "nr_foltest_son_of_medell"
+  },
+  "nr_foltest_the_steel_forged": {
+    "name": "Foltest: The Steel-Forged",
+    "referenceId": "nr_foltest_the_steel_forged"
+  },
+  "ng_emhyr_var_emreis_emperor_of_nilfgaard": {
+    "name": "Emhyr var Emreis: Emperor of Nilfgaard",
+    "referenceId": "ng_emhyr_var_emreis_emperor_of_nilfgaard"
+  },
+  "ng_emhyr_var_emreis_invader_of_the_north": {
+    "name": "Emhyr var Emreis: Invader of the North",
+    "referenceId": "ng_emhyr_var_emreis_invader_of_the_north"
+  },
+  "ng_emhyr_var_emreis_the_relentless": {
+    "name": "Emhyr var Emreis: The Relentless",
+    "referenceId": "ng_emhyr_var_emreis_the_relentless"
+  },
+  "ng_emhyr_var_emreis_the_white_flame": {
+    "name": "Emhyr var Emreis: The White Flame",
+    "referenceId": "ng_emhyr_var_emreis_the_white_flame"
+  },
+  "st_francesca_findabair_daisy_of_the_valley": {
+    "name": "Francesca Findabair: Daisy of the Valley",
+    "referenceId": "st_francesca_findabair_daisy_of_the_valley"
+  },
+  "st_francesca_findabair_hope_of_the_aen_seidhe": {
+    "name": "Francesca Findabair: Hope of the Aen Seidhe",
+    "referenceId": "st_francesca_findabair_hope_of_the_aen_seidhe"
+  },
+  "st_francesca_findabair_pureblood_elf": {
+    "name": "Francesca Findabair: Pureblood Elf",
+    "referenceId": "st_francesca_findabair_pureblood_elf"
+  },
+  "st_francesca_findabair_queen_of_dol_blathanna": {
+    "name": "Francesca Findabair: Queen of Dol Blathanna",
+    "referenceId": "st_francesca_findabair_queen_of_dol_blathanna"
+  },
+  "mo_eredin_breacc_glas_the_treacherous": {
+    "name": "Eredin Bréacc Glas: The Treacherous",
+    "referenceId": "mo_eredin_breacc_glas_the_treacherous"
+  },
+  "mo_eredin_bringer_of_death": {
+    "name": "Eredin: Bringer of Death",
+    "referenceId": "mo_eredin_bringer_of_death"
+  },
+  "mo_eredin_commander_of_the_red_riders": {
+    "name": "Eredin: Commander of the Red Riders",
+    "referenceId": "mo_eredin_commander_of_the_red_riders"
+  },
+  "mo_eredin_destroyer_of_worlds": {
+    "name": "Eredin: Destroyer of Worlds",
+    "referenceId": "mo_eredin_destroyer_of_worlds"
+  },
+  "sk_crach_an_craite": {
+    "name": "Crach an Craite",
+    "referenceId": "sk_crach_an_craite"
   }
 }

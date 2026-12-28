@@ -472,3 +472,44 @@ test("five starter pairs, opening choice and passive leader on portrait", async 
     375,
   );
 });
+
+test("select independent mirror leaders, inspect and cancel a tutor", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(crypto, "getRandomValues", {
+      value: (a: Uint32Array) => {
+        a[0] = 17;
+        return a;
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.getByLabel("Your deck").selectOption("1");
+  await page
+    .getByLabel("Your leader")
+    .selectOption("mo_eredin_destroyer_of_worlds");
+  await page
+    .getByLabel("CPU leader")
+    .selectOption("mo_eredin_bringer_of_death");
+  await page.getByRole("button", { name: /Inspect .*Destroyer/ }).click();
+  await expect(page.getByRole("dialog")).toContainText("Discard two");
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  await page.getByText("Deal cards").click();
+  await expect(page.locator(".leaders")).toContainText("Bringer of Death");
+  await page.getByText("Confirm").click();
+  const leader = page.getByRole("button", { name: /Eredin/ });
+  await leader.click();
+  const dialog = page.getByRole("dialog");
+  await dialog.locator("fieldset button").first().click();
+  await dialog.getByText("Cancel").click();
+  await leader.click();
+  await expect(dialog.locator("[aria-pressed=true]")).toHaveCount(0);
+  await dialog.locator("fieldset button").first().click();
+  await dialog.locator("fieldset button").nth(1).click();
+  await dialog
+    .getByRole("button", { name: /^Draw / })
+    .first()
+    .click();
+  await expect(leader).toContainText("Used");
+});
