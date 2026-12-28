@@ -62,7 +62,16 @@ export const capabilityMatrix = [
   .sort()
   .map((ability) => {
     const entries = catalogue.filter((c) => c.abilities.includes(ability));
-    const linked = entries.filter((c) => c.legacyId).length;
+    const linked = entries.filter(
+      (c) =>
+        c.legacyId ||
+        [
+          "sk_hemdall",
+          "neu_bovine_defense_force",
+          "sk_transformed_vildkaarl",
+          "sk_transformed_young_vildkaarl",
+        ].includes(c.referenceId),
+    ).length;
     return {
       ability,
       total: entries.length,

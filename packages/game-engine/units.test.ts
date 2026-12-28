@@ -164,7 +164,6 @@ function expanded(f: Faction) {
     ...all.filter(
       (c) =>
         c.id === c.referenceId &&
-        c.type === "unit" &&
         (c.faction === f || c.faction === "Neutral") &&
         !starterDeck(f).some((d) => d.id === c.id),
     ),
@@ -192,7 +191,7 @@ test("expanded seeded decks finish across all 25 pairings without losing collect
         m.players
           .flatMap((p) =>
             [...p.hand, ...p.pile, ...p.board, ...p.discard]
-              .filter((c) => c.limit > 0)
+              .filter((c) => c.limit > 0 || "source" in c)
               .map((c) => c.instanceId),
           )
           .sort();
