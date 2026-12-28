@@ -1,5 +1,30 @@
 # Decisions
 
+## 9.8 compatibility and CPU evaluation
+
+Keep existing deck limits separate from collectible quantities. A change could invalidate saved decks and starter lists. The exact 24 exceptions are pinned in audit.test.ts. A weather search acts on a definition ID, so duplicate physical copies share a choice and only one instance moves. Record notices after resolving automatic actions so they reflect the final state.
+
+Paired expanded-deck benchmark, seeds 98000 through 98024. For each of 25 ordered faction pairs, play each difficulty pair twice with levels swapped across seats. Default leaders and strategic mulligans. Check the original collectible instance multiset after both confirmations and every turn. Replace hidden hand information and reverse pile order at opening to check decision stability. Independent strategy tests also vary hidden identities.
+
+150 games completed in 3,755 turns. Results below are wins, losses and draws for the first difficulty.
+
+| Pair | W | L | D |
+|---|---:|---:|---:|
+| Easy vs Normal | 19 | 29 | 2 |
+| Normal vs Hard | 25 | 25 | 0 |
+| Hard vs Easy | 31 | 17 | 2 |
+
+Isolated local Vitest run, milliseconds per choose call, excluding rendering and the UI delay.
+
+| Level | Calls | Mean | p95 | Max |
+|---|---:|---:|---:|---:|
+| Easy | 1239 | 0.007 | 0.016 | 0.256 |
+| Normal | 1245 | 0.060 | 0.154 | 0.978 |
+| Hard | 1271 | 0.545 | 1.362 | 3.365 |
+
+No demonstrated Hard advantage over Normal here. Hard samples starter-based replies, which can miss custom-deck threats. The sample uses one seed per ordered pair, default leaders and finite expanded lists. Timing varies by host and does not measure physical mobile hardware.
+
+
 ## Confirmed by Yash
 - Version 1 follows Witcher 3 Gwent closely, with three rows per player.
 - Version 1 uses Witcher 3 character names as references. Version 2 uses

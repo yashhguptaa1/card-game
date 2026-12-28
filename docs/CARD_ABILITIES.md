@@ -1,5 +1,10 @@
 # Card abilities
 
+## 9.8 search and round feedback
+
+Eredin offers one choice per distinct weather card in the deck. Choosing Storm spends one copy even with three available. Its two rows resolve together. Automatic passes now distinguish an empty hand from a hand with no legal move. Round and match endings are included in the action history.
+
+
 ## 9.7B transformations and Storm
 
 Mardroeme occupies one free friendly row slot until cleanup. Play it before or after deploying Berserkers. Ermion is an 8-point Ranged Hero who supplies that effect without spending the slot. Close Combat Berserker becomes a 14-point Vildkaarl with Morale Boost. Young Berserkers become 8-point Ranged Vildkaarls with Tight Bond. Forms use their own artwork IDs and retain the original instance. Skellige Storm applies weather to Ranged and Siege on both sides. Existing immunity, King Bran and clearing rules apply.

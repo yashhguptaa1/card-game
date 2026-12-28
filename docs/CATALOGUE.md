@@ -1,4 +1,36 @@
-# Complete reference catalogue (9.7B)
+# Complete reference catalogue (9.8)
+
+## 9.8 workbook comparison
+
+All 185 unique master IDs matched the JSON export across 16 fields (2,960 comparisons, no mismatches). Engine tests check 159 playable deck definitions in legal contexts, 22 leader effect mappings and four token exclusions. The following deck maximums differ from the collectible counts in the workbook. These are compatibility decisions. No saved IDs or limits changed.
+
+| ID | Name | Deck maximum | Workbook copies |
+|---|---|---:|---:|
+| eira | Ves | 2 | 1 |
+| mira | Yarpen Zigrin | 3 | 1 |
+| sora | Dethmold | 3 | 1 |
+| nyra | Trebuchet | 3 | 2 |
+| yuna | Dun Banner Medic | 2 | 1 |
+| kiri | Kaedweni Siege Expert | 2 | 3 |
+| luma | Thaler | 2 | 1 |
+| st_havekar_healer | Havekar Healer | 1 | 3 |
+| tala | Fiend | 2 | 1 |
+| vera | Werewolf | 2 | 1 |
+| rhea | Botchling | 3 | 1 |
+| lyra | Grave Hag | 2 | 1 |
+| fia | Wyvern | 2 | 1 |
+| juno | Earth Elemental | 2 | 1 |
+| zuri | Ice Giant | 2 | 1 |
+| asha | Harpy | 3 | 1 |
+| sk_war_longship | War Longship | 2 | 3 |
+| horn | Commander's Horn | 1 | 3 |
+| decoy | Decoy | 1 | 3 |
+| scorch | Scorch | 1 | 3 |
+| frost | Biting Frost | 1 | 3 |
+| fog | Impenetrable Fog | 1 | 3 |
+| rain | Torrential Rain | 1 | 3 |
+| clear | Clear Weather | 1 | 3 |
+
 
 Open **Browse catalogue** in Match setup. Search by name, reference ID, old ID, group or ability. Combine faction, category, row, ability, expansion and status filters. Open an entry for rules, group and quantity. Status distinguishes collectibles, summons and transformations. The separate deck builder still offers only the existing playable cards.
 
